@@ -1,0 +1,67 @@
+# DSH 补丁层：给 dsh --profile acp 注入 13 个模型的 provider 路由
+# 用法：dsh --profile acp --patch bench/providers.yml
+#
+# 两条通道：
+#   1) 本机 DSH 内置的火山 Agent Plan（ark-agentplan）—— DeepSeek 与 Kimi 走这条
+#   2) OpenRouter —— 其余 11 个模型走这条
+#
+# 需要的环境变量：
+#   ARK_AGENTPLAN_API_KEY   （桌面端由 DSH 注入；CLI 侧需自行 export 或从凭据读取）
+#   OPENROUTER_API_KEY
+#
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      ark-agentplan:
+        displayName: 火山方舟 Agent Plan（内置）
+        apiKeyEnv: ARK_AGENTPLAN_API_KEY
+        api: anthropic-messages
+        baseURL: https://ark.cn-beijing.volces.com/api/plan
+        models:
+          # 落地时以 AgentPlan 当前可选模型 id 为准；economy 变体与本模型同为 V4.1 Flash 系列
+          - id: deepseek-v4.1-flash-economy
+            name: DeepSeek V4.1 Flash（内置）
+            contextWindow: 1049000
+            maxTokens: 384000
+          - id: kimi-k3.1-pro
+            name: Kimi K3.1 Pro（内置）
+            contextWindow: 1049000
+            maxTokens: 1024000
+
+      openrouter:
+        displayName: OpenRouter
+        apiKeyEnv: OPENROUTER_API_KEY
+        api: openai-completions
+        baseURL: https://openrouter.ai/api/v1
+        models:
+          - id: openai/gpt-6.3-astra
+            name: GPT-6.3 Astra
+          - id: openai/gpt-6.2-sol
+            name: GPT-6.2 Sol
+          - id: anthropic/claude-fable-5.2
+            name: Claude Fable 5.2
+          - id: anthropic/claude-opus-5.5
+            name: Claude Opus 5.5
+          - id: anthropic/claude-haiku-5.5
+            name: Claude Haiku 5.5
+          - id: google/gemini-4-carbon
+            name: Gemini 4 Carbon
+          - id: google/gemini-4-neon
+            name: Gemini 4 Neon
+          - id: google/gemini-4-hydrogen
+            name: Gemini 4 Hydrogen
+          - id: qwen/qwen4-max
+            name: Qwen4-Max
+          - id: z-ai/glm-5.4
+            name: GLM-5.4
+          - id: minimax/minimax-m4
+            name: MiniMax-M4
+
+# 评测口径必须钉死的两件事（写在这里，跑批脚本会读）
+- id: bench-policy
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: openrouter
+    model: openai/gpt-6.3-astra
+    reasoningEffort: high          # 全批统一 high；另设 max 小实验组

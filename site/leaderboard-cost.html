@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>排行榜 · 按 $/合格片 · Code Video Bench</title>
+<meta name="description" content="最实际的成本列：分母只算合格片。跑不通、违规、审美不达标的都进不了分母。"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">总览</a><a href="leaderboard.html" class="on">排行榜</a><a href="compare.html" class="">对比板</a><a href="scenarios.html" class="">场景</a><a href="runs.html" class="">作品墙</a><a href="fidelity.html" class="">保真度</a><a href="method.html" class="">方法</a></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 所有分数、帧条、失败定位均由脚本生成，用于评审 UI 与数据口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="hero" style="padding-bottom:12px"><div class="eyebrow">Leaderboard</div><h1 style="font-size:clamp(26px,3.2vw,40px)">排行榜 · 按 $/合格片</h1>
+<p class="lede">最实际的成本列：分母只算合格片。跑不通、违规、审美不达标的都进不了分母。</p>
+
+<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+  <a class="tab " href="leaderboard.html">按合格率</a>
+  <a class="tab " href="leaderboard-aesthetic.html">按审美</a>
+  <a class="tab on" href="leaderboard-cost.html">按 $/合格片</a>
+</div></div>
+<section style="padding-top:10px">
+<div style="overflow-x:auto"><table class="data"><thead><tr>
+  <th class="no">#</th><th class="no">同档</th><th>模型</th><th>档</th><th>通道</th>
+  <th class="no" title="层 A 执行成功率">exec<span class="dir">↑</span></th><th class="no" title="只在执行成功的片子上算">审美<span class="dir">↑</span></th><th class="no" title="越低越好，爆款要求 &lt;25%">静止秒<span class="dir">↓</span></th><th class="no" title="字幕被读出的比例">OCR<span class="dir">↑</span></th><th class="no" title="仅受管场景有意义">合规<span class="dir">↑</span></th><th class="no" title="层 A 全过且审美 ≥3.0">合格率<span class="dir">↑</span></th><th class="no" title="按实测 token 计">$/条<span class="dir">↓</span></th><th class="no" title="分母只算合格片">$/合格片<span class="dir">↓</span></th>
+</tr></thead><tbody>
+<tr><td class="num" style="color:var(--dim2)">1</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">G</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-claude-haiku-5-5-raw-1.html">Claude Haiku 5.5</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">Anthropic</div></td>
+<td><span class="badge">T3</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:75%"></i></span> <span class="num">75%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">3.37</span><span class="ci n1">±0.43 · n=24</span></td><td><span class="num">22%</span></td><td><span class="num">95.7%</span></td><td><span class="bar"><i style="width:100%"></i></span> <span class="num">100%</span></td><td><span class="bar"><i style="width:75%"></i></span> <span class="num">75%</span></td><td><span class="num">$0.039</span></td><td><span class="num">$0.052</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">2</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">F</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-deepseek-v4.1-flash-raw-1.html">DeepSeek V4.1 Flash</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">DeepSeek</div></td>
+<td><span class="badge">T3</span></td>
+<td class="num" style="color:var(--am)">火山内置</td>
+<td><span class="bar"><i style="width:83.3%"></i></span> <span class="num">83%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">3.44</span><span class="ci n1">±0.39 · n=24</span></td><td><span class="num">23%</span></td><td><span class="num">96.1%</span></td><td><span class="bar"><i style="width:100%"></i></span> <span class="num">100%</span></td><td><span class="bar"><i style="width:83.3%"></i></span> <span class="num">83%</span></td><td><span class="num">$0.092</span></td><td><span class="num">$0.110</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">3</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">E</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-minimax-m4-raw-1.html">MiniMax-M4</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">MiniMax</div></td>
+<td><span class="badge">T3</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:95.8%"></i></span> <span class="num">96%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">3.58</span><span class="ci n1">±0.23 · n=24</span></td><td><span class="num">22%</span></td><td><span class="num">94.1%</span></td><td><span class="bar"><i style="width:91.7%"></i></span> <span class="num">92%</span></td><td><span class="bar"><i style="width:87.5%"></i></span> <span class="num">88%</span></td><td><span class="num">$0.238</span></td><td><span class="num">$0.272</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">4</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">D</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-qwen4-max-raw-1.html">Qwen4-Max</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">阿里</div></td>
+<td><span class="badge">T1</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:83.3%"></i></span> <span class="num">83%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">4.17</span><span class="ci n1">±0.49 · n=24</span></td><td><span class="num">20%</span></td><td><span class="num">95.6%</span></td><td><span class="bar"><i style="width:95.8%"></i></span> <span class="num">96%</span></td><td><span class="bar"><i style="width:79.2%"></i></span> <span class="num">79%</span></td><td><span class="num">$0.380</span></td><td><span class="num">$0.480</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">5</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">D</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-glm-5.4-raw-1.html">GLM-5.4</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">智谱</div></td>
+<td><span class="badge">T2</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:79.2%"></i></span> <span class="num">79%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">3.91</span><span class="ci n1">±0.49 · n=24</span></td><td><span class="num">21%</span></td><td><span class="num">95.8%</span></td><td><span class="bar"><i style="width:87.5%"></i></span> <span class="num">88%</span></td><td><span class="bar"><i style="width:70.8%"></i></span> <span class="num">71%</span></td><td><span class="num">$0.389</span></td><td><span class="num">$0.549</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">6</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">C</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-gemini-4-hydrogen-raw-1.html">Gemini 4 Hydrogen</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">Google</div></td>
+<td><span class="badge">T3</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:75%"></i></span> <span class="num">75%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">3.46</span><span class="ci n1">±0.44 · n=24</span></td><td><span class="num">24%</span></td><td><span class="num">94.9%</span></td><td><span class="bar"><i style="width:91.7%"></i></span> <span class="num">92%</span></td><td><span class="bar"><i style="width:70.8%"></i></span> <span class="num">71%</span></td><td><span class="num">$0.555</span></td><td><span class="num">$0.784</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">7</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">C</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-kimi-k3.1-pro-raw-1.html">Kimi K3.1 Pro</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">Moonshot</div></td>
+<td><span class="badge">T2</span></td>
+<td class="num" style="color:var(--am)">火山内置</td>
+<td><span class="bar"><i style="width:79.2%"></i></span> <span class="num">79%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">3.91</span><span class="ci n1">±0.49 · n=24</span></td><td><span class="num">22%</span></td><td><span class="num">94.4%</span></td><td><span class="bar"><i style="width:91.7%"></i></span> <span class="num">92%</span></td><td><span class="bar"><i style="width:75%"></i></span> <span class="num">75%</span></td><td><span class="num">$0.762</span></td><td><span class="num">$1.02</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">8</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">B</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-gpt-6.2-sol-raw-1.html">GPT-6.2 Sol</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">OpenAI</div></td>
+<td><span class="badge">T2</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:62.5%"></i></span> <span class="num">63%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">3.82</span><span class="ci n1">±0.57 · n=24</span></td><td><span class="num">20%</span></td><td><span class="num">95.7%</span></td><td><span class="bar"><i style="width:100%"></i></span> <span class="num">100%</span></td><td><span class="bar"><i style="width:62.5%"></i></span> <span class="num">63%</span></td><td><span class="num">$0.783</span></td><td><span class="num">$1.25</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">9</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">B</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-gemini-4-neon-raw-1.html">Gemini 4 Neon</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">Google</div></td>
+<td><span class="badge">T2</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:87.5%"></i></span> <span class="num">88%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">3.84</span><span class="ci n1">±0.40 · n=24</span></td><td><span class="num">22%</span></td><td><span class="num">94.7%</span></td><td><span class="bar"><i style="width:100%"></i></span> <span class="num">100%</span></td><td><span class="bar"><i style="width:87.5%"></i></span> <span class="num">88%</span></td><td><span class="num">$1.13</span></td><td><span class="num">$1.29</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">10</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">B</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-gemini-4-carbon-raw-1.html">Gemini 4 Carbon</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">Google</div></td>
+<td><span class="badge">T1</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:91.7%"></i></span> <span class="num">92%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">4.20</span><span class="ci n1">±0.37 · n=24</span></td><td><span class="num">20%</span></td><td><span class="num">95.3%</span></td><td><span class="bar"><i style="width:95.8%"></i></span> <span class="num">96%</span></td><td><span class="bar"><i style="width:87.5%"></i></span> <span class="num">88%</span></td><td><span class="num">$1.50</span></td><td><span class="num">$1.72</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">11</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">A</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-claude-opus-5-5-raw-1.html">Claude Opus 5.5</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">Anthropic</div></td>
+<td><span class="badge">T2</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:79.2%"></i></span> <span class="num">79%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">3.85</span><span class="ci n1">±0.48 · n=24</span></td><td><span class="num">21%</span></td><td><span class="num">94.9%</span></td><td><span class="bar"><i style="width:95.8%"></i></span> <span class="num">96%</span></td><td><span class="bar"><i style="width:75%"></i></span> <span class="num">75%</span></td><td><span class="num">$1.62</span></td><td><span class="num">$2.16</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">12</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">A</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-gpt-6.3-astra-raw-1.html">GPT-6.3 Astra</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">OpenAI</div></td>
+<td><span class="badge">T1</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:91.7%"></i></span> <span class="num">92%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">4.24</span><span class="ci n1">±0.38 · n=24</span></td><td><span class="num">19%</span></td><td><span class="num">96.0%</span></td><td><span class="bar"><i style="width:95.8%"></i></span> <span class="num">96%</span></td><td><span class="bar"><i style="width:87.5%"></i></span> <span class="num">88%</span></td><td><span class="num">$2.95</span></td><td><span class="num">$3.37</span></td>
+</tr><tr><td class="num" style="color:var(--dim2)">13</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">A</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-claude-fable-5-2-raw-1.html">Claude Fable 5.2</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">Anthropic</div></td>
+<td><span class="badge">T1</span></td>
+<td class="num" style="color:var(--cy)">OpenRouter</td>
+<td><span class="bar"><i style="width:95.8%"></i></span> <span class="num">96%</span></td><td><span class="num" style="color:var(--vi);font-weight:700">4.16</span><span class="ci n1">±0.28 · n=24</span></td><td><span class="num">21%</span></td><td><span class="num">95.6%</span></td><td><span class="bar"><i style="width:91.7%"></i></span> <span class="num">92%</span></td><td><span class="bar"><i style="width:87.5%"></i></span> <span class="num">88%</span></td><td><span class="num">$2.96</span></td><td><span class="num">$3.38</span></td>
+</tr>
+</tbody></table></div>
+<p class="sub" style="margin-top:14px">方向标注：<b>↑ 越高越好</b>，<b>↓ 越低越好</b>。「同档」用字母表示：<b>CI 重叠的模型合并同档，档内不宣称高下</b>。审美列的 ± 是 95% CI（按 12 个场景的离散度估计）；若某模型只有 1 次采样则只写 <code>n=1</code> 并置灰，不给假区间。</p>
+<div class="grid3" style="margin-top:6px">
+  <div class="card"><div class="k">为什么没有总分</div><h3>不做单一加权总分</h3><p>不同用途要的权重完全不同：广告片看前 3 秒，教学片看语义正确。总分会把用途差异抹掉，所以只给分项 + 合格率。</p></div>
+  <div class="card"><div class="k">为什么 13 行</div><h3>只放主表，不铺彩虹</h3><p>每个模型一行；两套栈的差异进对比板与单条页。密集表默认列少、可横滚，避免"全列平铺"看不清。</p></div>
+  <div class="card"><div class="k">成本口径</div><h3>实测 token，不估算</h3><p>$/条 与 $/合格片 都由 run.json 里的真实 token 与官方价目算出，价目变更可 diff。</p></div>
+</div>
+</section></div>
+<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测的是「代码生成的短视频」，不是视频生成模型</span></div></footer>
+</body></html>

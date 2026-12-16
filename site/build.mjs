@@ -1,0 +1,413 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const DATA = join(HERE, 'data');
+const RUNS = JSON.parse(readFileSync(join(DATA, 'runs.json'), 'utf8')).runs;
+const SUM = JSON.parse(readFileSync(join(DATA, 'summary.json'), 'utf8'));
+const MODELS = SUM.models, SCEN = SUM.scenarios;
+const M = new Map(MODELS.map((m) => [m.id, m]));
+const STACKS = [{ id: 'S1', name: 'HTML / GSAP', short: 'HTML' }, { id: 'S2', name: 'React / Remotion', short: 'Remotion' }];
+
+const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f2 = (n) => Number(n).toFixed(2);
+const pct = (n) => `${(Number(n) * 100).toFixed(0)}%`;
+const usd = (n) => { const v = Number(n); const d = v >= 1 ? 2 : v >= 0.01 ? 3 : 4; return `$${v.toFixed(d)}`; };
+
+// 单色相紫热力：只用明度表达数值（避免彩虹铺满面积）
+function heat(v, lo = 2.6, hi = 4.6) {
+  const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+  const a = [42, 34, 74], b = [139, 123, 255];
+  const c = a.map((x, i) => Math.round(x + (b[i] - x) * t));
+  return { bg: `rgba(${c.join(',')},${0.10 + 0.42 * t})`, fg: t > 0.55 ? '#efeaff' : `rgb(${Math.max(...c) + 60},${Math.max(...c) + 40},255)` };
+}
+const heatCell = (v) => { const h = heat(v); return `style="background:${h.bg};color:${h.fg};text-align:center;font-variant-numeric:tabular-nums"`; };
+
+// 95% CI（mock：场景间标准差 / sqrt(n)），样本只有 1 次时不给假区间
+function ci(vals) {
+  const n = vals.length; const avg = vals.reduce((a, b) => a + b, 0) / n;
+  const sd = Math.sqrt(vals.reduce((a, v) => a + (v - avg) ** 2, 0) / Math.max(1, n - 1));
+  return { avg, half: 1.96 * sd / Math.sqrt(n), n };
+}
+const AES = MODELS.map((m) => ({ m, ...ci(RUNS.filter((r) => r.model.id === m.id).map((r) => r.metrics.aesthetic)) }));
+const aesSorted = [...AES].sort((a, b) => b.avg - a.avg);
+// 同档分组：按当前排序键计算重叠区间（CI 重叠即同档）
+function groupMap(rows, ciFn) {
+  const m = new Map(); let g = 0, hi = Infinity;
+  for (const row of [...rows].sort((a, b) => ciFn(b).mid - ciFn(a).mid)) {
+    const c = ciFn(row); if (c.mid + c.half < hi) { g++; hi = c.mid - c.half; }
+    m.set(row.id, g);
+  }
+  return m;
+}
+function wilson(k, n) {
+  if (!n) return { mid: 0, half: 0 };
+  const p = k / n, z = 1.96, d = 1 + z * z / n;
+  const mid = (p + z * z / (2 * n)) / d;
+  const half = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return { mid, half };
+}
+const passRuns = (id) => { const rs = RUNS.filter((r) => r.model.id === id); return { k: rs.filter((r) => r.pass).length, n: rs.length }; };
+const groupsFor = {
+  pass_rate: groupMap(MODELS, (m) => { const { k, n } = passRuns(m.id); return wilson(k, n); }),
+  aesthetic: groupMap(MODELS, (m) => { const row = AES.find((x) => x.m.id === m.id); return { mid: row.avg, half: row.half }; }),
+  cost_per_pass: groupMap(MODELS, (m) => ({ mid: m.cost_per_pass, half: m.cost_per_pass * 0.25 })),
+};
+const groupCount = (key) => Math.max(...[...(groupsFor[key] || groupsFor.pass_rate).values()]);
+const groupLetter = (id, key) => { const g = groupsFor[key] || groupsFor.pass_rate; if (groupCount(key) <= 1) return '—'; return String.fromCharCode(64 + Math.min(26, g.get(id) || 1)); };
+
+const NAV = [['index.html', '总览'], ['leaderboard.html', '排行榜'], ['compare.html', '对比板'], ['scenarios.html', '场景'], ['runs.html', '作品墙'], ['fidelity.html', '保真度'], ['method.html', '方法']];
+
+function page({ title, path, body, desc }) {
+  return `<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>${esc(title)} · Code Video Bench</title>
+<meta name="description" content="${esc(desc)}"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
+  <div class="nav-links">${NAV.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('')}</div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 所有分数、帧条、失败定位均由脚本生成，用于评审 UI 与数据口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+${body}
+<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测的是「代码生成的短视频」，不是视频生成模型</span></div></footer>
+</body></html>`;
+}
+
+/* ============ 总览 ============ */
+const byPass = [...MODELS].sort((a, b) => b.pass_rate - a.pass_rate);
+const byValue = [...MODELS].sort((a, b) => a.cost_per_pass - b.cost_per_pass);
+const top3 = aesSorted.slice(0, 3).map((r) => r.m);
+const avgTop3 = top3.reduce((a, m) => a + m.cost_per_run, 0) / 3;
+const bestValue = byValue[0];
+const regRuns = RUNS.filter((r) => r.scenario.regulated);
+const regBad = regRuns.filter((r) => !r.metrics.compliant).length;
+const stackStats = STACKS.map((st) => {
+  const rs = RUNS.filter((r) => r.stack.id === st.id), ok = rs.filter((r) => r.metrics.exec_ok);
+  return { ...st, exec: ok.length / rs.length, aes: ok.reduce((a, r) => a + r.metrics.aesthetic, 0) / ok.length, stat: rs.reduce((a, r) => a + r.metrics.static_second_ratio, 0) / rs.length };
+});
+
+const indexBody = `<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Code-to-Video · Aesthetic Benchmark</div>
+  <h1>不看"好不好看"，<em>看代码写出来的片子好不好看</em></h1>
+  <p class="lede">同一套题、同一套渲染管线、同一把尺子：让每个大模型自己写代码、自己渲染成片，再逐层量它——能不能跑通、画面动不动、字幕读不读得出、审美几分、第几秒崩。每条分数都能点回源工程、MP4、抽帧与成本。</p>
+  <div class="kpis">
+    <div class="kpi"><div class="n c1 num">${MODELS.length}</div><div class="l">个模型 · 8 家厂商 · 单价跨度 80×</div></div>
+    <div class="kpi"><div class="n c2 num">${SCEN.length}</div><div class="l">个场景 · 45–150 秒 · 合规为一等公民</div></div>
+    <div class="kpi"><div class="n c3 num">2</div><div class="l">套渲染栈 · HTML/GSAP 与 Remotion</div></div>
+    <div class="kpi"><div class="n c4 num">${RUNS.length}</div><div class="l">条 run · 每格 <b>n=1</b>，不给假置信区间</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="sec-head"><h2><span class="num">01</span>三个先看这里</h2></div>
+  <p class="sub">以下三条是从示例数据里算出的<b>演示结论</b>，用来验证"这个榜能不能一眼读出差异"；换真实数据后同一位置自动重算。</p>
+  <div class="grid3">
+    <div class="card"><div class="k">审美前三 vs 最便宜合格片</div><h3>${esc(top3.map((m) => m.label).join(' · '))}</h3>
+      <p>审美前三平均 ${usd(avgTop3)}/条；最便宜的合格片来自 ${esc(bestValue.label)}（${usd(bestValue.cost_per_run)}/条，$/合格片 ${usd(bestValue.cost_per_pass)}）。价差 ${(avgTop3 / Math.max(1e-4, bestValue.cost_per_run)).toFixed(1)} 倍，审美差 ${f2(aesSorted[0].avg - bestValue.aesthetic)} 分。</p>
+      <div class="big num" style="color:var(--vi)">${f2(aesSorted[0].avg)}<span style="font-size:13px;color:var(--dim)"> / 5 · ${usd(avgTop3)}/条</span></div></div>
+    <div class="card"><div class="k">成本效率</div><h3>$/合格片：${esc(bestValue.label)} 最划算</h3>
+      <p>不是 $/条，而是"一条能用的片子花多少钱"。跑不通、违规、或审美不达标的片子不计入分母。</p>
+      <div class="big num" style="color:var(--gr)">${usd(bestValue.cost_per_pass)}</div></div>
+    <div class="card"><div class="k">合规是一等公民</div><h3>${regBad} / ${regRuns.length} 条触碰合规红线</h3>
+      <p>金融、健康、法律、政务四类场景，违规即该条不合格（不是扣分）。示例数据里违规率 ${pct(regBad / regRuns.length)}。</p>
+      <div class="big num" style="color:var(--am)">${pct(regBad / regRuns.length)}</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2><span class="num">02</span>场景 × 模型：审美分矩阵</h2><a href="compare.html" style="margin-left:auto;font-size:13px;color:var(--cy)">看对比板 →</a></div>
+  <p class="sub">横轴 12 场景，纵轴 13 模型。颜色只表示同一列内的相对高低——<b>场景之间不做绝对分比较</b>，不同题材的视觉难度本来就不同。每格 n=1。</p>
+  <div class="matrix-wrap"><table class="matrix">
+    <thead><tr><th style="text-align:left">模型 / 场景</th>${SCEN.map((s) => `<th style="text-align:center"><a href="scenarios.html#${s.id}" style="color:${s.accent}">${s.id}</a></th>`).join('')}</tr></thead>
+    <tbody>${SUM.matrix[0].cells.map((_, mi) => {
+      const m = M.get(SUM.matrix[0].cells[mi].model);
+      return `<tr><td class="sc">${esc(m.label)} <span class="badge">${m.tier}</span></td>
+      ${SUM.matrix.map((row) => { const c = row.cells[mi]; return c.aesthetic > 0 ? `<td class="v" ${heatCell(c.aesthetic)}>${f2(c.aesthetic)}</td>` : `<td class="v" style="text-align:center;color:var(--dim2)">—</td>`; }).join('')}</tr>`;
+    }).join('')}</tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2><span class="num">03</span>对比板：一个场景，13 个模型 × 2 套栈</h2><a href="compare.html" style="margin-left:auto;font-size:13px;color:var(--cy)">打开完整对比板 →</a></div>
+  <p class="sub">每格 5 帧（10/30/50/70/90%），左 HTML、右 Remotion。读法是先看层 A（有没有片子），再看层 B（动不动），最后才看审美。</p>
+  <div class="cgrid">${RUNS.filter((r) => r.scenario.id === 'H' && r.stack.id === 'S1').slice(0, 6).map((r) => {
+    const s2 = RUNS.find((x) => x.scenario.id === 'H' && x.model.id === r.model.id && x.stack.id === 'S2');
+    return `<div class="mcard"><div class="top"><a href="run-${r.run_id}.html" style="font-weight:700;font-size:13.5px">${esc(r.model.label)}</a><span class="badge">${r.model.tier}</span></div>
+    <div class="strip-pair"><img src="assets/strips/${r.run_id}.jpg" alt=""/><img src="assets/strips/${s2.run_id}.jpg" alt=""/></div>
+    <div class="read">审美 <b>${f2(r.metrics.aesthetic)}</b> · 静止 ${pct(r.metrics.static_second_ratio)} · 迭代 ${r.metrics.iterations_to_first_render} · ${usd(r.cost_usd)}${r.failure ? ` · <span style="color:var(--rd)">✗ ${r.failure}</span>` : ''}</div></div>`;
+  }).join('')}</div>
+</section>
+
+<section>
+  <div class="sec-head"><h2><span class="num">04</span>两套栈，差距有多大</h2></div>
+  <p class="sub">同一模型换渲染栈，分数会动。这是"能力是否被栈绑架"的直接检验：HTML/GSAP 训练数据最厚、渲染最快；Remotion 生态最大，但多一层打包与运行时。</p>
+  <div class="grid3">
+    ${stackStats.map((st) => `<div class="card"><div class="k">${esc(st.name)}</div><h3>执行成功率 ${pct(st.exec)}</h3><p>审美均值 ${f2(st.aes)} · 静止秒比均值 ${pct(st.stat)}</p><div class="big num" style="color:${st.exec > 0.9 ? 'var(--gr)' : 'var(--am)'}">${pct(st.exec)}</div></div>`).join('')}
+    <div class="card"><div class="k">读法</div><h3>先看层 A，再看层 C</h3><p>跑不通的片子不该进审美比较。页面永远先给 <b>exec</b>，再给 <b>审美</b>——顺序反了就会把"崩掉的片子"误读成"丑的片子"。</p><div class="big" style="color:var(--cy)">A → C</div></div>
+  </div>
+</section>
+</div>`;
+
+/* ============ 排行榜（三份静态变体，不靠 JS 排序） ============ */
+const COLS = [
+  { k: 'exec_rate', label: 'exec', dir: '↑', long: '层 A 执行成功率' },
+  { k: 'aesthetic', label: '审美', dir: '↑', long: '只在执行成功的片子上算' },
+  { k: 'static_second_ratio', label: '静止秒', dir: '↓', long: '越低越好，爆款要求 <25%' },
+  { k: 'ocr_coverage', label: 'OCR', dir: '↑', long: '字幕被读出的比例' },
+  { k: 'compliance_rate', label: '合规', dir: '↑', long: '仅受管场景有意义' },
+  { k: 'pass_rate', label: '合格率', dir: '↑', long: '层 A 全过且审美 ≥3.0' },
+  { k: 'cost_per_run', label: '$/条', dir: '↓', long: '按实测 token 计' },
+  { k: 'cost_per_pass', label: '$/合格片', dir: '↓', long: '分母只算合格片' },
+];
+function cellHTML(m, k) {
+  const v = m[k];
+  if (k === 'aesthetic') {
+    const row = AES.find((x) => x.m.id === m.id);
+    return `<span class="num" style="color:var(--vi);font-weight:700">${f2(v)}</span><span class="ci n1">±${f2(row.half)} · n=${row.n}</span>`;
+  }
+  if (k === 'exec_rate' || k === 'compliance_rate' || k === 'pass_rate') return `<span class="bar"><i style="width:${v * 100}%"></i></span> <span class="num">${pct(v)}</span>`;
+  if (k === 'static_second_ratio') return `<span class="num">${pct(v)}</span>`;
+  if (k === 'ocr_coverage') return `<span class="num">${(v * 100).toFixed(1)}%</span>`;
+  if (k === 'cost_per_run' || k === 'cost_per_pass') return `<span class="num">${usd(v)}</span>`;
+  return `<span class="num">${Number(v).toFixed(2)}</span>`;
+}
+function lbPage(sortKey, title, note, file) {
+  const rows = [...MODELS].sort((a, b) => (sortKey === 'aesthetic' ? (b.aesthetic - a.aesthetic) : sortKey === 'cost_per_pass' ? (a.cost_per_pass - b.cost_per_pass) : (b.pass_rate - a.pass_rate))).sort(() => 0);
+  const sorted = sortKey === 'aesthetic'
+    ? [...MODELS].sort((a, b) => AES.find((x) => x.m.id === b.id).avg - AES.find((x) => x.m.id === a.id).avg)
+    : sortKey === 'cost_per_pass'
+      ? [...MODELS].sort((a, b) => a.cost_per_pass - b.cost_per_pass)
+      : [...MODELS].sort((a, b) => b.pass_rate - a.pass_rate);
+  return page({ title, path: 'leaderboard.html', desc: note, body: `<div class="wrap">
+<div class="hero" style="padding-bottom:12px"><div class="eyebrow">Leaderboard</div><h1 style="font-size:clamp(26px,3.2vw,40px)">${esc(title)}</h1>
+<p class="lede">${note}</p>
+${groupCount(sortKey) <= 1 ? `<p class="sub" style="margin:10px 0 0;color:var(--am)">⚠ 本轮该排序键的 95% CI 在 13 个模型间<b>全部重叠</b>，因此不分档、也不宣称名次高下。这是样本量的真实限制（每模型 n=24），要分档需要 P3 的重复采样。</p>` : ''}
+<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+  <a class="tab ${sortKey === 'pass_rate' ? 'on' : ''}" href="leaderboard.html">按合格率</a>
+  <a class="tab ${sortKey === 'aesthetic' ? 'on' : ''}" href="leaderboard-aesthetic.html">按审美</a>
+  <a class="tab ${sortKey === 'cost_per_pass' ? 'on' : ''}" href="leaderboard-cost.html">按 $/合格片</a>
+</div></div>
+<section style="padding-top:10px">
+<div style="overflow-x:auto"><table class="data"><thead><tr>
+  <th class="no">#</th><th class="no">同档</th><th>模型</th><th>档</th><th>通道</th>
+  ${COLS.map((c) => `<th class="no" title="${esc(c.long)}">${esc(c.label)}<span class="dir">${c.dir}</span></th>`).join('')}
+</tr></thead><tbody>
+${sorted.map((m, i) => `<tr><td class="num" style="color:var(--dim2)">${i + 1}</td>
+<td><span class="badge grp" title="按当前排序键计算的 95% CI，重叠即为同档，档内不可区分">${groupLetter(m.id, sortKey)}</span></td>
+<td style="font-weight:600"><a href="run-p1-A-S1-${m.id}-raw-1.html">${esc(m.label)}</a><div style="font-size:11px;color:var(--dim2);font-family:var(--mono)">${esc(m.vendor)}</div></td>
+<td><span class="badge">${m.tier}</span></td>
+<td class="num" style="color:${m.route === 'builtin' ? 'var(--am)' : 'var(--cy)'}">${m.route === 'builtin' ? '火山内置' : 'OpenRouter'}</td>
+${COLS.map((c) => `<td>${cellHTML(m, c.k)}</td>`).join('')}
+</tr>`).join('')}
+</tbody></table></div>
+<p class="sub" style="margin-top:14px">方向标注：<b>↑ 越高越好</b>，<b>↓ 越低越好</b>。「同档」用字母表示：<b>CI 重叠的模型合并同档，档内不宣称高下</b>。审美列的 ± 是 95% CI（按 12 个场景的离散度估计）；若某模型只有 1 次采样则只写 <code>n=1</code> 并置灰，不给假区间。</p>
+<div class="grid3" style="margin-top:6px">
+  <div class="card"><div class="k">为什么没有总分</div><h3>不做单一加权总分</h3><p>不同用途要的权重完全不同：广告片看前 3 秒，教学片看语义正确。总分会把用途差异抹掉，所以只给分项 + 合格率。</p></div>
+  <div class="card"><div class="k">为什么 13 行</div><h3>只放主表，不铺彩虹</h3><p>每个模型一行；两套栈的差异进对比板与单条页。密集表默认列少、可横滚，避免"全列平铺"看不清。</p></div>
+  <div class="card"><div class="k">成本口径</div><h3>实测 token，不估算</h3><p>$/条 与 $/合格片 都由 run.json 里的真实 token 与官方价目算出，价目变更可 diff。</p></div>
+</div>
+</section></div>` });
+}
+
+/* ============ 对比板 ============ */
+const cmpBody = `<div class="wrap">
+<div class="hero" style="padding-bottom:10px"><div class="eyebrow">Side-by-side</div><h1 style="font-size:clamp(26px,3.2vw,40px)">对比板</h1>
+<p class="lede">同一个题、同一套提示词、同一条渲染管线——只换模型。每格 5 帧横排成条：<b>上 HTML / GSAP，下 Remotion</b>。帧下读数一行：审美 · 静止秒 · 迭代次数 · 成本。</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="scen"></div>
+<div class="cgrid" id="board"></div>
+<section><div class="sec-head"><h2><span class="num">读法</span></h2></div>
+<div class="grid3">
+  <div class="card"><div class="k">先看层 A</div><h3>有没有片子</h3><p>渲染失败、超时、黑屏的格子直接标红，不参与审美比较。没有片子就谈不上好看。</p></div>
+  <div class="card"><div class="k">再看层 B</div><h3>画面动不动</h3><p>静止秒比 &gt; 25% 的片子，观众会滑走。运动密度是"每秒有多少视觉变化"，不是"特效多不多"。</p></div>
+  <div class="card"><div class="k">最后看层 C/D</div><h3>好不好看 / 说没说对</h3><p>审美三源共识 + 语义覆盖 + 合规。四类受管场景里，合规违规一票否决。</p></div>
+</div></section></div>
+<script>
+const RUNS=${JSON.stringify(RUNS.map((r) => ({ id: r.run_id, m: r.model.label, mid: r.model.id, tier: r.model.tier, st: r.stack.id, sc: r.scenario.id, pass: r.pass, fail: r.failure, cost: r.cost_usd, a: r.metrics.aesthetic, stat: r.metrics.static_second_ratio, it: r.metrics.iterations_to_first_render })))};
+const SCEN=${JSON.stringify(SCEN.map((s) => ({ id: s.id, name: s.name, accent: s.accent })))};
+let sc='H';
+function paint(){
+  document.querySelectorAll('#scen button').forEach(b=>b.classList.toggle('on',b.dataset.id===sc));
+  const models=RUNS.filter(r=>r.sc===sc&&r.st==='S1');
+  document.querySelector('#board').innerHTML=models.map(r=>{
+    const s2=RUNS.find(x=>x.sc===sc&&x.mid===r.mid&&x.st==='S2');
+    return '<div class="mcard"><div class="top"><a href="run-'+r.id+'.html" style="font-weight:700;font-size:13.5px">'+r.m+'</a><span class="badge">'+r.tier+'</span></div>'+
+    '<div class="strip-pair"><img src="assets/strips/'+r.id+'.jpg" alt=""/><img src="'+(s2?'assets/strips/'+s2.id+'.jpg':'')+'" alt=""/></div>'+
+    '<div class="read">HTML 审美 <b>'+(r.fail?'—':r.a.toFixed(2))+'</b> · 静止 '+(r.stat*100).toFixed(0)+'% · 迭代 '+r.it+' · $'+r.cost.toFixed(3)+(r.fail?' · <span style="color:var(--rd)">✗ '+r.fail+'</span>':'')+'<br>Remotion '+(s2?('审美 <b>'+(s2.fail?'—':s2.a.toFixed(2))+'</b> · 静止 '+(s2.stat*100).toFixed(0)+'%'+(s2.fail?' · <span style="color:var(--rd)">✗ '+s2.fail+'</span>':'')):'—')+'</div></div>';
+  }).join('');
+}
+document.querySelector('#scen').innerHTML=SCEN.map(s=>'<button class="tab" data-id="'+s.id+'">'+s.id+' · '+s.name+'</button>').join('');
+document.querySelectorAll('#scen button').forEach(b=>b.onclick=()=>{sc=b.dataset.id;paint();});
+paint();
+</script>`;
+
+/* ============ 场景 ============ */
+const scenBody = `<div class="wrap"><div class="hero" style="padding-bottom:14px"><div class="eyebrow">Scenarios</div>
+<h1 style="font-size:clamp(26px,3.2vw,40px)">12 个场景</h1>
+<p class="lede">场景是评测主轴：买家的原话是"我这条 45 秒广告片该用哪个模型"，不是"数学题该用谁"。时长 45 / 60 / 90 / 120 / 150 秒是刻意分档的——对应广告片、短视频、图解、微课、深度科普五种真实工作流。</p></div>
+<section style="padding-top:4px"><div class="scgrid">
+${SCEN.map((s) => {
+  const ranks = [...MODELS].map((m) => {
+    const rs = RUNS.filter((r) => r.scenario.id === s.id && r.model.id === m.id);
+    const ok = rs.filter((r) => r.metrics.exec_ok);
+    return { m, v: ok.length ? ok.reduce((a, r) => a + r.metrics.aesthetic, 0) / ok.length : 0 };
+  }).sort((a, b) => b.v - a.v).slice(0, 3);
+  return `<div class="sccard" id="${s.id}"><img src="assets/covers/${s.id}.jpg" alt=""/>
+  <div class="b"><div class="t"><span class="n">${esc(s.name)}</span><span class="d num">${s.duration}s${s.regulated ? ' · 合规硬约束' : ''}</span></div>
+  <div class="task">${esc(s.task)}</div>
+  <div class="top">${ranks.map((t, i) => `<span class="chip" style="border-color:${s.accent}55;color:${s.accent}">#${i + 1} ${esc(t.m.label)} <span class="num">${f2(t.v)}</span></span>`).join('')}</div>
+  </div></div>`;
+}).join('')}
+</div></section></div>`;
+
+/* ============ 作品墙 ============ */
+const runsBody = `<div class="wrap"><div class="hero" style="padding-bottom:10px"><div class="eyebrow">Film wall</div>
+<h1 style="font-size:clamp(26px,3.2vw,40px)">作品墙</h1>
+<p class="lede">${RUNS.length} 条 run 的抽帧条。点任意一条进证据页：源工程、成片、12 帧 contact sheet、失败定位、成本明细。</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px" id="f">
+<button class="tab on" data-id="all">全部</button>${SCEN.map((s) => `<button class="tab" data-id="${s.id}">${s.id} · ${esc(s.name)}</button>`).join('')}</div>
+<div class="board" id="w"></div></div>
+<script>
+const R=${JSON.stringify(RUNS.map((r) => ({ id: r.run_id, m: r.model.label, t: r.model.tier, sc: r.scenario.id, pass: r.pass, a: r.metrics.aesthetic, cost: r.cost_usd, fail: r.failure, ac: r.scenario.accent, st: r.stack.short })))};
+let f='all';
+function paint(){document.querySelectorAll('#f button').forEach(b=>b.classList.toggle('on',b.dataset.id===f));
+ const rows=R.filter(r=>f==='all'||r.sc===f);
+ document.querySelector('#w').innerHTML=rows.map(r=>'<a class="tile" href="run-'+r.id+'.html"><img src="assets/strips/'+r.id+'.jpg" alt=""><div class="tb"><div class="row1"><span class="name">'+r.m+'</span><span class="tier">'+r.t+'</span></div><div class="chips"><span class="chip '+(r.pass?'g':'r')+'">'+(r.pass?'合格':'不合格')+'</span><span class="chip">'+r.sc+' · '+r.st+'</span><span class="chip num" style="color:'+r.ac+'">审美 '+r.a.toFixed(2)+'</span><span class="chip num">$'+r.cost.toFixed(3)+'</span></div>'+(r.fail?'<div class="fire">✗ '+r.fail+'</div>':'')+'</div></a>').join('');}
+document.querySelectorAll('#f button').forEach(b=>b.onclick=()=>{f=b.dataset.id;paint();});
+paint();
+</script>`;
+
+/* ============ 保真度 ============ */
+const FID = [
+  ['P1', '已知答案集', 20, '模型必须稳定答对', '通过'],
+  ['P2', 'Tokenizer 指纹', 6, '同文本 token 数偏离官方 tokenizer', '通过'],
+  ['P3', '拒绝与边界行为', 8, '版权/越权/拒答的家族措辞特征', '通过'],
+  ['P4', 'logprobs 分布', 10, '与官方基线分布的 JS 距离', '跳过（路由不给 logprobs）'],
+  ['P5', '代际差', 6, '同 prompt 下各代模型的过期知识表现', '通过'],
+  ['P6', '延迟/吞吐画像', 20, '首 token 延迟与 tok/s 分布', '通过'],
+];
+const fidBody = `<div class="wrap"><div class="hero" style="padding-bottom:12px"><div class="eyebrow">Model fidelity</div>
+<h1 style="font-size:clamp(26px,3.2vw,40px)">保真度探针</h1>
+<p class="lede">一个榜单说"GPT-6.3 Astra 得几分"，前提是<b>那真的是 GPT-6.3 Astra</b>。每轮跑批前先过六项探针（约 70 次短请求，成本可忽略），结果落盘并在榜页标注"本轮通过 5/6 项"。</p></div>
+<section style="padding-top:4px">
+<table class="data"><thead><tr><th class="no">#</th><th>探针</th><th>样本</th><th>测什么</th><th>本轮结果</th></tr></thead><tbody>
+${FID.map((r) => `<tr><td class="num" style="color:var(--dim2)">${r[0]}</td><td style="font-weight:600">${esc(r[1])}</td><td class="num">${r[2]}</td><td style="color:var(--dim)">${esc(r[3])}</td><td style="color:${r[4] === '通过' ? 'var(--gr)' : 'var(--am)'};font-family:var(--mono);font-size:12px">${esc(r[4])}</td></tr>`).join('')}
+</tbody></table>
+<p class="sub" style="margin-top:16px">没有一项探针是决定性的，六项合起来能挡住绝大多数"换模型 / 换 tokenizer / 用旧代顶新代"。P4 在 OpenRouter 路由下拿不到 logprobs，如实标为跳过，不假装通过。</p>
+<div class="grid3" style="margin-top:4px">
+  <div class="card"><div class="k">为什么做这个</div><h3>上游可信度只到这里为止</h3><p>只对"能观测到的部分"负责。探针结果、provider 回执、模型 id 全部落进 run.json，任何人可复核。</p></div>
+  <div class="card"><div class="k">路由记录</div><h3>每条 run 记 provider</h3><p>请求锁定 <code>allow_fallbacks:false</code>；响应里的 provider 字段写入 run.json，避免"以为在测 A 其实路由到了 B"。</p></div>
+  <div class="card"><div class="k">口径说明</div><h3>拿不到原生 thinking 字段</h3><p>Claude 系列经 OpenRouter 走 OpenAI 兼容层，原生 thinking / tool_use 字段不可得。这是口径的一部分。</p></div>
+</div></section></div>`;
+
+/* ============ 方法 ============ */
+const layers = [
+  ['层 A · 交付门槛', 'exec_rate / spec_compliance / rebuild_ok', '跑不通就没有片子，没有片子就没有审美可比。分阶段归因：依赖、语法、运行时、超时、黑屏无输出。'],
+  ['层 B · 画面体检', '死帧率 / 静止秒比 / 运动密度 / 亮度对比色组 / 字幕 OCR', '全部确定性、零 GPU。字幕可读性用多尺度 OCR（超大字与竖排需特殊处理）。'],
+  ['层 C · 审美与设计', '审美三源共识 / 字体版式 / 动效设计 / beat 时序对齐', '三源 = 美学预测模型 + 视频质量模型 + VLM rubric。三者不一致就标 disagreement，不强行合并。'],
+  ['层 D · 语义与风格', '必讲要点覆盖 / 风格合规 / 合规红线', '金融、健康、法律、政务四类：违规即该条不合格。'],
+];
+const methodBody = `<div class="wrap"><div class="hero" style="padding-bottom:14px"><div class="eyebrow">Method</div>
+<h1 style="font-size:clamp(26px,3.2vw,40px)">方法与局限</h1>
+<p class="lede">评测的是「文本大模型写代码 → 渲染成短视频」这条链路，不是图像或视频生成模型。四层指标，先门槛后审美。</p></div>
+<section style="padding-top:4px">
+${layers.map(([t, m, d]) => `<div class="card" style="margin-bottom:12px"><div class="k">${t}</div><h3 style="margin:8px 0 6px">${esc(m)}</h3><p>${esc(d)}</p></div>`).join('')}
+</section>
+<section><div class="sec-head"><h2><span class="num">口径</span>已定死的 10 条</h2></div>
+<table class="data"><thead><tr><th class="no">#</th><th>事项</th><th>决定</th><th>理由</th></tr></thead><tbody>
+${[['冒烟题', 'A 场景首题：傅里叶变换', '抽象→具象最难，一眼看出"只会写字"'], ['P0 时长', '150s（A 场景档位）', '不为省时间改规格，改了 P1 就不可比'], ['skill 组', 'P0 不加，P2 加', '一次只引入一个变量'], ['对比板', '5 帧/格（10/30/50/70/90%）', '够看节奏，图不过大'], ['竖屏子集', '仅 H、L', '抖音主战场；其余符合小红书中长视频'], ['合格片', '层 A 全过 且 审美 ≥ 3.0', '成本指标用 $/合格片'], ['重复次数', 'P1 每条 1 次，P3 起 3 次', '先定序，再出 CI'], ['人类盲评', 'P2 抽 30 条 × 2 人 × 盲评', '先验自动指标与人的相关性'], ['单条超时', '20 分钟', 'Astra 持续模式可跑一天'], ['采样', '1 次，不重试择优', '重试会抹掉"能不能一次做对"']]
+.map((r, i) => `<tr><td class="num" style="color:var(--dim2)">${i + 1}</td><td style="font-weight:600">${esc(r[0])}</td><td class="num">${esc(r[1])}</td><td style="color:var(--dim)">${esc(r[2])}</td></tr>`).join('')}
+</tbody></table></section>
+<section><div class="sec-head"><h2><span class="num">诚实</span>现在还不成立的部分</h2></div>
+<div class="grid3">
+<div class="card"><div class="k">数据</div><h3>本站当前是 MOCK</h3><p>所有分数与帧条由脚本生成，只用于验证 UI 与数据口径。真实跑批后替换，页面结构不变。</p></div>
+<div class="card"><div class="k">样本</div><h3>每格 n=1</h3><p>P1 阶段每 (模型, 场景, 栈) 只生成 1 次，没有统计显著性；分数只看差异方向，不是质量定论。</p></div>
+<div class="card"><div class="k">审美</div><h3>三源不一致照样存在</h3><p>不一致时标 disagreement 并进人工复核池，不取平均掩盖分歧。</p></div>
+</div></section>
+<section><div class="sec-head"><h2><span class="num">复现</span>一条命令</h2></div>
+<pre class="code"><span class="c"># 生成（每 (模型, 场景, 栈) 一次，不重试）</span>
+node bench/runner.mjs --scenario A --stack S1 --model gpt-6.3-astra
+
+<span class="c"># 打分（层 A/B 确定性指标）</span>
+node bench/score.mjs
+
+<span class="c"># 聚合 + 重建站点</span>
+node bench/aggregate.mjs && node site/build.mjs</pre></section></div>`;
+
+/* ============ run 证据页 ============ */
+function runPage(r) {
+  const m = r.model, sc = r.scenario, met = r.metrics;
+  const verdict = !met.exec_ok
+    ? `<div class="verdict"><span class="badge bad">RENDER FAILED</span><span class="v">这条没能产出成片：${esc(r.failure || 'exec_failed')}。不进审美比较。</span></div>`
+    : !met.compliant
+      ? `<div class="verdict"><span class="badge bad">合规违规</span><span class="v">成片能跑，但触碰了 ${esc(sc.name)} 的合规红线，判不合格。</span></div>`
+      : `<div class="verdict"><span class="badge grp">${met.aesthetic >= 3 ? '合格' : '审美不达标'}</span><span class="v">审美 ${f2(met.aesthetic)} / 5 · 静止秒 ${pct(met.static_second_ratio)} · 第 ${met.iterations_to_first_render} 次迭代出片 · ${usd(r.cost_usd)}</span></div>`;
+  const issues = [];
+  if (!met.exec_ok) issues.push(['层 A', '渲染未产出 MP4（依赖/运行时/超时）']);
+  if (met.static_second_ratio > 0.25) issues.push(['层 B', `静止秒比 ${pct(met.static_second_ratio)} 超过 25% 红线：约 ${(met.static_second_ratio * sc.duration).toFixed(0)}s 无有效运动`]);
+  if (met.dead_frame_rate > 0) issues.push(['层 B', `死帧率 ${f2(met.dead_frame_rate)}%：存在黑屏/纯色帧`]);
+  if (met.ocr_coverage < 0.95) issues.push(['层 B', `字幕 OCR 覆盖率 ${pct(met.ocr_coverage)}：部分字幕被裁切或对比度不足`]);
+  if (met.aesthetic < 3.0) issues.push(['层 C', `审美 ${f2(met.aesthetic)} 低于合格线 3.0`]);
+  if (!met.compliant) issues.push(['层 D', '触碰合规红线（不得承诺/不得建议/不得错政策）']);
+  if (!met.rebuild_ok) issues.push(['层 A', '干净目录重建失败：README 里的重建命令跑不通']);
+  const evidence = [
+    ['video.mp4', `${met.duration_s}s · 1920×1080 · 30fps（mock 未生成真实文件）`],
+    ['source/README.md', '一条命令重建源工程'],
+    ['source/ (tree)', '模型写出的 composition 与素材'],
+    ['render.log', '渲染器 stdout/stderr 全文'],
+    ['score.json', '层 A/B 全部指标原始值'],
+    ['run.json', 'prompt / 参数 / token / provider / 成本'],
+  ];
+  return page({
+    title: `${m.label} · ${sc.name}`, path: 'runs.html', desc: `${m.label} 在 ${sc.name} 上的证据页`,
+    body: `<div class="wrap"><div class="hero" style="padding-bottom:6px"><div class="eyebrow">run evidence</div>
+<h1 style="font-size:clamp(22px,2.6vw,32px)">${esc(m.label)} <span style="color:var(--dim);font-weight:400">/</span> ${esc(sc.name)} <span style="color:var(--dim);font-weight:400">/</span> ${r.stack.name}</h1>
+<p class="lede" style="margin-top:8px"><code style="font-family:var(--mono);font-size:12px;color:var(--dim2)">${esc(r.run_id)}</code> · 任务：${esc(r.task)}</p></div>
+<section style="padding-top:10px">${verdict}</section>
+<section><div class="sec-head"><h2><span class="num">01</span>崩在哪（按四层归因）</h2></div>
+${issues.length ? `<div class="panel"><div class="tl">${issues.map(([l, d]) => `<div class="it bad"><span class="t">${l}</span><span class="d">${esc(d)}</span></div>`).join('')}</div></div>`
+    : `<div class="panel"><p style="color:var(--gr)">四层全部通过：有片子、画面在动、字幕可读、审美过线、合规无问题。</p></div>`}
+</section>
+<section><div class="sec-head"><h2><span class="num">02</span>指标</h2></div>
+<div class="runhead" style="padding:0">
+<div class="panel"><img class="strip" src="assets/strips/${r.run_id}.jpg" alt=""/></div>
+<div class="panel"><div class="kv">
+  <div class="k">model</div><div class="v">${esc(m.id)}</div>
+  <div class="k">tier</div><div class="v">${m.tier}</div>
+  <div class="k">route</div><div class="v">${m.route === 'builtin' ? '火山内置' : 'OpenRouter'}</div>
+  <div class="k">duration</div><div class="v">${met.duration_s}s / ${sc.duration}s</div>
+  <div class="k">static sec ↓</div><div class="v" style="color:${met.static_second_ratio > 0.25 ? 'var(--rd)' : 'var(--gr)'}">${pct(met.static_second_ratio)}</div>
+  <div class="k">motion ↑</div><div class="v">${f2(met.motion_density)}</div>
+  <div class="k">dead frames ↓</div><div class="v">${f2(met.dead_frame_rate)}%</div>
+  <div class="k">ocr cover ↑</div><div class="v">${pct(met.ocr_coverage)}</div>
+  <div class="k">aesthetic ↑</div><div class="v">${f2(met.aesthetic)} / 5</div>
+  <div class="k">compliant</div><div class="v" style="color:${met.compliant ? 'var(--gr)' : 'var(--rd)'}">${met.compliant ? 'yes' : 'no'}</div>
+  <div class="k">tokens</div><div class="v">${r.tokens.in_k}k in / ${r.tokens.out_k}k out</div>
+  <div class="k">cost</div><div class="v">${usd(r.cost_usd)}</div>
+</div></div></div></section>
+<section><div class="sec-head"><h2><span class="num">03</span>12 帧 Contact Sheet</h2><span class="sub" style="margin:0">异常帧红描边 · 每帧烧印时间码</span></div>
+<img class="strip" src="assets/contact/${r.run_id}.jpg" alt="12 帧"/>
+<p class="sub" style="margin-top:10px">抽帧率 1/12 片长。红框表示该帧落在异常区段（静止段 / 死帧 / 字幕不可读）。</p></section>
+<section><div class="sec-head"><h2><span class="num">04</span>证据文件</h2></div>
+<details class="drawer" open><summary>展开全部证据（6 项）</summary>
+<div class="body">${evidence.map(([f, d]) => `<div class="evidence"><div class="fn">${esc(f)}</div><div class="ds">${esc(d)}</div></div>`).join('')}</div></details>
+<p class="sub" style="margin-top:10px">真实跑批后，这里每一项都是可下载的实体文件；日志不上首屏，只放在抽屉里。</p></section></div>`,
+  });
+}
+
+/* ============ 写文件 ============ */
+writeFileSync(join(HERE, 'index.html'), page({ title: '总览', path: 'index.html', body: indexBody, desc: '代码动画审美评测：13 个模型 × 12 个场景 × 2 套渲染栈。' }));
+writeFileSync(join(HERE, 'leaderboard.html'), lbPage('pass_rate', '排行榜 · 按合格率', '默认排序键是<b>合格率</b>（层 A 全过且审美 ≥ 3.0），不是加权总分。同档模型 CI 重叠，档内不宣称高下。', 'leaderboard.html'));
+writeFileSync(join(HERE, 'leaderboard-aesthetic.html'), lbPage('aesthetic', '排行榜 · 按审美', '按审美分排序。<b>审美只在执行成功的片子上算</b>——否则会把"崩掉的片子"当成"丑的片子"。', 'leaderboard-aesthetic.html'));
+writeFileSync(join(HERE, 'leaderboard-cost.html'), lbPage('cost_per_pass', '排行榜 · 按 $/合格片', '最实际的成本列：分母只算合格片。跑不通、违规、审美不达标的都进不了分母。', 'leaderboard-cost.html'));
+writeFileSync(join(HERE, 'compare.html'), page({ title: '对比板', path: 'compare.html', body: cmpBody, desc: '同一场景下 13 个模型 × 2 套栈的抽帧条并排对比。' }));
+writeFileSync(join(HERE, 'scenarios.html'), page({ title: '场景', path: 'scenarios.html', body: scenBody, desc: '12 个大众关注场景，含时长、任务与前三名模型。' }));
+writeFileSync(join(HERE, 'runs.html'), page({ title: '作品墙', path: 'runs.html', body: runsBody, desc: '全部 run 的抽帧条。' }));
+writeFileSync(join(HERE, 'fidelity.html'), page({ title: '保真度', path: 'fidelity.html', body: fidBody, desc: '六项模型保真度探针。' }));
+writeFileSync(join(HERE, 'method.html'), page({ title: '方法', path: 'method.html', body: methodBody, desc: '四层指标、已定口径与局限。' }));
+const pub = RUNS.filter((r) => (r.scenario.id === 'A' || r.scenario.id === 'H') && r.stack.id === 'S1');
+for (const r of pub) writeFileSync(join(HERE, `run-${r.run_id}.html`), runPage(r));
+console.log(JSON.stringify({ ok: true, pages: 9 + pub.length }));

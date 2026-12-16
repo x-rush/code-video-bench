@@ -1,0 +1,1545 @@
+{
+ "mock": true,
+ "generated": "2026-12-16",
+ "models": [
+  {
+   "id": "gpt-6.3-astra",
+   "label": "GPT-6.3 Astra",
+   "vendor": "OpenAI",
+   "tier": "T1",
+   "route": "openrouter",
+   "price_in": 8,
+   "price_out": 40,
+   "runs": 24,
+   "exec_rate": 0.917,
+   "rebuild_rate": 0.909,
+   "compliance_rate": 0.958,
+   "aesthetic": 4.24,
+   "motion_density": 4.08,
+   "static_second_ratio": 0.19,
+   "dead_frame_rate": 0.08,
+   "ocr_coverage": 0.96,
+   "pass_rate": 0.875,
+   "cost_per_run": 2.9513,
+   "cost_per_pass": 3.373,
+   "latency_s": 599,
+   "iterations": 2.55
+  },
+  {
+   "id": "claude-fable-5-2",
+   "label": "Claude Fable 5.2",
+   "vendor": "Anthropic",
+   "tier": "T1",
+   "route": "openrouter",
+   "price_in": 8,
+   "price_out": 40,
+   "runs": 24,
+   "exec_rate": 0.958,
+   "rebuild_rate": 0.87,
+   "compliance_rate": 0.917,
+   "aesthetic": 4.16,
+   "motion_density": 4.15,
+   "static_second_ratio": 0.207,
+   "dead_frame_rate": 0.65,
+   "ocr_coverage": 0.956,
+   "pass_rate": 0.875,
+   "cost_per_run": 2.9567,
+   "cost_per_pass": 3.379,
+   "latency_s": 657,
+   "iterations": 2.35
+  },
+  {
+   "id": "gemini-4-carbon",
+   "label": "Gemini 4 Carbon",
+   "vendor": "Google",
+   "tier": "T1",
+   "route": "openrouter",
+   "price_in": 4,
+   "price_out": 20,
+   "runs": 24,
+   "exec_rate": 0.917,
+   "rebuild_rate": 0.818,
+   "compliance_rate": 0.958,
+   "aesthetic": 4.2,
+   "motion_density": 4.11,
+   "static_second_ratio": 0.2,
+   "dead_frame_rate": 0.62,
+   "ocr_coverage": 0.953,
+   "pass_rate": 0.875,
+   "cost_per_run": 1.5045,
+   "cost_per_pass": 1.7194,
+   "latency_s": 662,
+   "iterations": 1.95
+  },
+  {
+   "id": "qwen4-max",
+   "label": "Qwen4-Max",
+   "vendor": "阿里",
+   "tier": "T1",
+   "route": "openrouter",
+   "price_in": 1.413,
+   "price_out": 4.24,
+   "runs": 24,
+   "exec_rate": 0.833,
+   "rebuild_rate": 0.95,
+   "compliance_rate": 0.958,
+   "aesthetic": 4.17,
+   "motion_density": 4.15,
+   "static_second_ratio": 0.203,
+   "dead_frame_rate": 0.45,
+   "ocr_coverage": 0.956,
+   "pass_rate": 0.792,
+   "cost_per_run": 0.3803,
+   "cost_per_pass": 0.4803,
+   "latency_s": 548,
+   "iterations": 2.5
+  },
+  {
+   "id": "claude-opus-5-5",
+   "label": "Claude Opus 5.5",
+   "vendor": "Anthropic",
+   "tier": "T2",
+   "route": "openrouter",
+   "price_in": 4,
+   "price_out": 20,
+   "runs": 24,
+   "exec_rate": 0.792,
+   "rebuild_rate": 0.947,
+   "compliance_rate": 0.958,
+   "aesthetic": 3.85,
+   "motion_density": 3.88,
+   "static_second_ratio": 0.212,
+   "dead_frame_rate": 0.38,
+   "ocr_coverage": 0.949,
+   "pass_rate": 0.75,
+   "cost_per_run": 1.6178,
+   "cost_per_pass": 2.1571,
+   "latency_s": 576,
+   "iterations": 2.53
+  },
+  {
+   "id": "gpt-6.2-sol",
+   "label": "GPT-6.2 Sol",
+   "vendor": "OpenAI",
+   "tier": "T2",
+   "route": "openrouter",
+   "price_in": 2,
+   "price_out": 10,
+   "runs": 24,
+   "exec_rate": 0.625,
+   "rebuild_rate": 0.8,
+   "compliance_rate": 1,
+   "aesthetic": 3.82,
+   "motion_density": 3.81,
+   "static_second_ratio": 0.199,
+   "dead_frame_rate": 0.18,
+   "ocr_coverage": 0.957,
+   "pass_rate": 0.625,
+   "cost_per_run": 0.7833,
+   "cost_per_pass": 1.2533,
+   "latency_s": 637,
+   "iterations": 2
+  },
+  {
+   "id": "gemini-4-neon",
+   "label": "Gemini 4 Neon",
+   "vendor": "Google",
+   "tier": "T2",
+   "route": "openrouter",
+   "price_in": 3,
+   "price_out": 15,
+   "runs": 24,
+   "exec_rate": 0.875,
+   "rebuild_rate": 0.905,
+   "compliance_rate": 1,
+   "aesthetic": 3.84,
+   "motion_density": 3.81,
+   "static_second_ratio": 0.215,
+   "dead_frame_rate": 0.65,
+   "ocr_coverage": 0.947,
+   "pass_rate": 0.875,
+   "cost_per_run": 1.1256,
+   "cost_per_pass": 1.2864,
+   "latency_s": 552,
+   "iterations": 2.62
+  },
+  {
+   "id": "kimi-k3.1-pro",
+   "label": "Kimi K3.1 Pro",
+   "vendor": "Moonshot",
+   "tier": "T2",
+   "route": "builtin",
+   "price_in": 2,
+   "price_out": 10,
+   "runs": 24,
+   "exec_rate": 0.792,
+   "rebuild_rate": 0.632,
+   "compliance_rate": 0.917,
+   "aesthetic": 3.91,
+   "motion_density": 3.8,
+   "static_second_ratio": 0.219,
+   "dead_frame_rate": 0.49,
+   "ocr_coverage": 0.944,
+   "pass_rate": 0.75,
+   "cost_per_run": 0.7616,
+   "cost_per_pass": 1.0154,
+   "latency_s": 556,
+   "iterations": 2.26
+  },
+  {
+   "id": "glm-5.4",
+   "label": "GLM-5.4",
+   "vendor": "智谱",
+   "tier": "T2",
+   "route": "openrouter",
+   "price_in": 1.4,
+   "price_out": 4.4,
+   "runs": 24,
+   "exec_rate": 0.792,
+   "rebuild_rate": 0.684,
+   "compliance_rate": 0.875,
+   "aesthetic": 3.91,
+   "motion_density": 3.87,
+   "static_second_ratio": 0.205,
+   "dead_frame_rate": 0.36,
+   "ocr_coverage": 0.958,
+   "pass_rate": 0.708,
+   "cost_per_run": 0.3888,
+   "cost_per_pass": 0.5488,
+   "latency_s": 568,
+   "iterations": 2.84
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "label": "Gemini 4 Hydrogen",
+   "vendor": "Google",
+   "tier": "T3",
+   "route": "openrouter",
+   "price_in": 1.5,
+   "price_out": 7.5,
+   "runs": 24,
+   "exec_rate": 0.75,
+   "rebuild_rate": 0.889,
+   "compliance_rate": 0.917,
+   "aesthetic": 3.46,
+   "motion_density": 3.48,
+   "static_second_ratio": 0.237,
+   "dead_frame_rate": 0.3,
+   "ocr_coverage": 0.949,
+   "pass_rate": 0.708,
+   "cost_per_run": 0.5551,
+   "cost_per_pass": 0.7836,
+   "latency_s": 454,
+   "iterations": 2.56
+  },
+  {
+   "id": "deepseek-v4.1-flash",
+   "label": "DeepSeek V4.1 Flash",
+   "vendor": "DeepSeek",
+   "tier": "T3",
+   "route": "builtin",
+   "price_in": 0.283,
+   "price_out": 1.131,
+   "runs": 24,
+   "exec_rate": 0.833,
+   "rebuild_rate": 0.85,
+   "compliance_rate": 1,
+   "aesthetic": 3.44,
+   "motion_density": 3.4,
+   "static_second_ratio": 0.232,
+   "dead_frame_rate": 0.07,
+   "ocr_coverage": 0.961,
+   "pass_rate": 0.833,
+   "cost_per_run": 0.0919,
+   "cost_per_pass": 0.1103,
+   "latency_s": 568,
+   "iterations": 2.45
+  },
+  {
+   "id": "minimax-m4",
+   "label": "MiniMax-M4",
+   "vendor": "MiniMax",
+   "tier": "T3",
+   "route": "openrouter",
+   "price_in": 0.8,
+   "price_out": 3.1,
+   "runs": 24,
+   "exec_rate": 0.958,
+   "rebuild_rate": 0.957,
+   "compliance_rate": 0.917,
+   "aesthetic": 3.58,
+   "motion_density": 3.4,
+   "static_second_ratio": 0.222,
+   "dead_frame_rate": 0.26,
+   "ocr_coverage": 0.941,
+   "pass_rate": 0.875,
+   "cost_per_run": 0.2384,
+   "cost_per_pass": 0.2724,
+   "latency_s": 573,
+   "iterations": 2.17
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "label": "Claude Haiku 5.5",
+   "vendor": "Anthropic",
+   "tier": "T3",
+   "route": "openrouter",
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "runs": 24,
+   "exec_rate": 0.75,
+   "rebuild_rate": 0.889,
+   "compliance_rate": 1,
+   "aesthetic": 3.37,
+   "motion_density": 3.38,
+   "static_second_ratio": 0.22,
+   "dead_frame_rate": 0.25,
+   "ocr_coverage": 0.957,
+   "pass_rate": 0.75,
+   "cost_per_run": 0.0393,
+   "cost_per_pass": 0.0524,
+   "latency_s": 560,
+   "iterations": 2.78
+  }
+ ],
+ "matrix": [
+  {
+   "scenario": {
+    "id": "A",
+    "name": "知识科普",
+    "duration": 150,
+    "aspect": "16:9",
+    "accent": "#5DEFFF",
+    "regulated": false,
+    "task": "傅里叶变换：为什么方波能拆成正弦",
+    "grammar": "公式推演 + 抽象→具象"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 4.22,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.42,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 4.32,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 4.32,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 3.65,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 3.79,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 3.84,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 3.96,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 3.92,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 2.42,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 3.76,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.67,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 2.44,
+     "pass": 1,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "B",
+    "name": "AI / 科技原理",
+    "duration": 120,
+    "aspect": "16:9",
+    "accent": "#8B7BFF",
+    "regulated": false,
+    "task": "大模型如何预测下一个字",
+    "grammar": "数据流 + 层级结构"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 4.51,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.16,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 3.96,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 3.99,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 3.54,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 1,
+     "pass": 0,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 4,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 2.56,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 3.73,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 3.3,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 2.12,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.59,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 3.13,
+     "pass": 2,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "C",
+    "name": "金融理财科普",
+    "duration": 60,
+    "aspect": "16:9",
+    "accent": "#FFB020",
+    "regulated": true,
+    "task": "复利：为什么 7% 能翻倍",
+    "grammar": "数字对比 + 曲线生长"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 4.17,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.06,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 2.58,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 4.04,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 3.75,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 2.58,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 2.58,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 4.08,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 2.48,
+     "pass": 0,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 2.01,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 3.38,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.63,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 3.13,
+     "pass": 2,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "D",
+    "name": "健康医学科普",
+    "duration": 90,
+    "aspect": "16:9",
+    "accent": "#4FE39A",
+    "regulated": true,
+    "task": "血压怎么量才对",
+    "grammar": "人体示意 + 步骤卡"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 4.33,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 2.38,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 4,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 4.28,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 4.15,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 3.43,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 4.25,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 2.3,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 1,
+     "pass": 0,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 2.31,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 3.71,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.78,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 2.21,
+     "pass": 1,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "E",
+    "name": "法律普法",
+    "duration": 90,
+    "aspect": "16:9",
+    "accent": "#FF7B72",
+    "regulated": true,
+    "task": "劳动仲裁流程",
+    "grammar": "流程图 + 条文层级"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 3.85,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.48,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 4.34,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 2.74,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 2.54,
+     "pass": 0,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 2.2,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 2.31,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 3.88,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 4.12,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 3.48,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 3.76,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.53,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 2.26,
+     "pass": 1,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "F",
+    "name": "教育升学规划",
+    "duration": 90,
+    "aspect": "16:9",
+    "accent": "#6FA8FF",
+    "regulated": false,
+    "task": "志愿填报梯度",
+    "grammar": "路径分支 + 分数轴"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 3.75,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.25,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 4.19,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 4.27,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 2.31,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 3.56,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 3.66,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 3.59,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 3.87,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 2.26,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 2.08,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.44,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 2.19,
+     "pass": 1,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "G",
+    "name": "教学微课",
+    "duration": 120,
+    "aspect": "16:9",
+    "accent": "#C9D64B",
+    "regulated": false,
+    "task": "浮力原理（初中）",
+    "grammar": "分步推导 + 实验示意"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 2.69,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.08,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 4.52,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 2.56,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 3.92,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 2.61,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 2.3,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 3.97,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 3.86,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 3.4,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 3.42,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.33,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 3.47,
+     "pass": 2,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "H",
+    "name": "营销广告",
+    "duration": 45,
+    "aspect": "16:9",
+    "accent": "#FF6FB5",
+    "regulated": false,
+    "task": "NOVA 耳机新品悬念",
+    "grammar": "钩子 + 卖点节奏 + CTA"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 4.42,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.11,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 4.11,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 4.18,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 2.4,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 2.44,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 3.7,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 3.94,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 2.37,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 3.73,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 3.29,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.76,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 3.54,
+     "pass": 2,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "I",
+    "name": "数码评测对比",
+    "duration": 60,
+    "aspect": "16:9",
+    "accent": "#7FE0D4",
+    "regulated": false,
+    "task": "三款旗舰影像对比",
+    "grammar": "参数条 + 对比卡"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 4.5,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.03,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 4,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 4.53,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 4.14,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 1,
+     "pass": 0,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 3.89,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 2.27,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 3.72,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 2.09,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 2.34,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.82,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 3.25,
+     "pass": 2,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "J",
+    "name": "数据新闻财报",
+    "duration": 60,
+    "aspect": "16:9",
+    "accent": "#FFD166",
+    "regulated": false,
+    "task": "十年 GDP 趋势",
+    "grammar": "趋势线 + 榜单"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 2.54,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.2,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 4.39,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 3.94,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 4.07,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 4.08,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 3.65,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 4.04,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 3.89,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 2.04,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 3.08,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 2.3,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 2.19,
+     "pass": 1,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "K",
+    "name": "政务公共科普",
+    "duration": 60,
+    "aspect": "16:9",
+    "accent": "#9AA7B5",
+    "regulated": true,
+    "task": "反诈预警：三步识破",
+    "grammar": "流程图 + 大字警示"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 4.23,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 3.93,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 2.49,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 2.45,
+     "pass": 0,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 1,
+     "pass": 0,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 2.27,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 3.77,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 1,
+     "pass": 0,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 4.12,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 3.49,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 3.43,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.51,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 2.03,
+     "pass": 1,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scenario": {
+    "id": "L",
+    "name": "母婴育儿启蒙",
+    "duration": 60,
+    "aspect": "16:9",
+    "accent": "#FFA07A",
+    "regulated": false,
+    "task": "辅食添加顺序",
+    "grammar": "步骤卡 + 时间表"
+   },
+   "cells": [
+    {
+     "model": "gpt-6.3-astra",
+     "aesthetic": 4.39,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-fable-5-2",
+     "aesthetic": 4.25,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-carbon",
+     "aesthetic": 4.28,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "qwen4-max",
+     "aesthetic": 2.46,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "claude-opus-5-5",
+     "aesthetic": 3.65,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "aesthetic": 4.2,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-neon",
+     "aesthetic": 3.84,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "aesthetic": 4.09,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "glm-5.4",
+     "aesthetic": 2.55,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "aesthetic": 3.62,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "aesthetic": 2.01,
+     "pass": 1,
+     "n": 2
+    },
+    {
+     "model": "minimax-m4",
+     "aesthetic": 3.31,
+     "pass": 2,
+     "n": 2
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "aesthetic": 3.48,
+     "pass": 2,
+     "n": 2
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "A",
+   "name": "知识科普",
+   "duration": 150,
+   "aspect": "16:9",
+   "accent": "#5DEFFF",
+   "regulated": false,
+   "task": "傅里叶变换：为什么方波能拆成正弦",
+   "grammar": "公式推演 + 抽象→具象"
+  },
+  {
+   "id": "B",
+   "name": "AI / 科技原理",
+   "duration": 120,
+   "aspect": "16:9",
+   "accent": "#8B7BFF",
+   "regulated": false,
+   "task": "大模型如何预测下一个字",
+   "grammar": "数据流 + 层级结构"
+  },
+  {
+   "id": "C",
+   "name": "金融理财科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "accent": "#FFB020",
+   "regulated": true,
+   "task": "复利：为什么 7% 能翻倍",
+   "grammar": "数字对比 + 曲线生长"
+  },
+  {
+   "id": "D",
+   "name": "健康医学科普",
+   "duration": 90,
+   "aspect": "16:9",
+   "accent": "#4FE39A",
+   "regulated": true,
+   "task": "血压怎么量才对",
+   "grammar": "人体示意 + 步骤卡"
+  },
+  {
+   "id": "E",
+   "name": "法律普法",
+   "duration": 90,
+   "aspect": "16:9",
+   "accent": "#FF7B72",
+   "regulated": true,
+   "task": "劳动仲裁流程",
+   "grammar": "流程图 + 条文层级"
+  },
+  {
+   "id": "F",
+   "name": "教育升学规划",
+   "duration": 90,
+   "aspect": "16:9",
+   "accent": "#6FA8FF",
+   "regulated": false,
+   "task": "志愿填报梯度",
+   "grammar": "路径分支 + 分数轴"
+  },
+  {
+   "id": "G",
+   "name": "教学微课",
+   "duration": 120,
+   "aspect": "16:9",
+   "accent": "#C9D64B",
+   "regulated": false,
+   "task": "浮力原理（初中）",
+   "grammar": "分步推导 + 实验示意"
+  },
+  {
+   "id": "H",
+   "name": "营销广告",
+   "duration": 45,
+   "aspect": "16:9",
+   "accent": "#FF6FB5",
+   "regulated": false,
+   "task": "NOVA 耳机新品悬念",
+   "grammar": "钩子 + 卖点节奏 + CTA"
+  },
+  {
+   "id": "I",
+   "name": "数码评测对比",
+   "duration": 60,
+   "aspect": "16:9",
+   "accent": "#7FE0D4",
+   "regulated": false,
+   "task": "三款旗舰影像对比",
+   "grammar": "参数条 + 对比卡"
+  },
+  {
+   "id": "J",
+   "name": "数据新闻财报",
+   "duration": 60,
+   "aspect": "16:9",
+   "accent": "#FFD166",
+   "regulated": false,
+   "task": "十年 GDP 趋势",
+   "grammar": "趋势线 + 榜单"
+  },
+  {
+   "id": "K",
+   "name": "政务公共科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "accent": "#9AA7B5",
+   "regulated": true,
+   "task": "反诈预警：三步识破",
+   "grammar": "流程图 + 大字警示"
+  },
+  {
+   "id": "L",
+   "name": "母婴育儿启蒙",
+   "duration": 60,
+   "aspect": "16:9",
+   "accent": "#FFA07A",
+   "regulated": false,
+   "task": "辅食添加顺序",
+   "grammar": "步骤卡 + 时间表"
+  }
+ ],
+ "stacks": [
+  {
+   "id": "S1",
+   "name": "HTML / GSAP",
+   "short": "HTML"
+  },
+  {
+   "id": "S2",
+   "name": "React / Remotion",
+   "short": "Remotion"
+  }
+ ]
+}

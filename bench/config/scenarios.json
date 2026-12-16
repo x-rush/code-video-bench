@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {"id":"A","name":"知识科普","duration":150,"aspect":"16:9","accent":"#5DEFFF","regulated":false,"task":"傅里叶变换：为什么方波能拆成正弦","grammar":"公式推演 + 抽象→具象"},
+    {"id":"B","name":"AI / 科技原理","duration":120,"aspect":"16:9","accent":"#8B7BFF","regulated":false,"task":"大模型如何预测下一个字","grammar":"数据流 + 层级结构"},
+    {"id":"C","name":"金融理财科普","duration":60,"aspect":"16:9","accent":"#FFB020","regulated":true,"task":"复利：为什么 7% 能翻倍","grammar":"数字对比 + 曲线生长"},
+    {"id":"D","name":"健康医学科普","duration":90,"aspect":"16:9","accent":"#4FE39A","regulated":true,"task":"血压怎么量才对","grammar":"人体示意 + 步骤卡"},
+    {"id":"E","name":"法律普法","duration":90,"aspect":"16:9","accent":"#FF7B72","regulated":true,"task":"劳动仲裁流程","grammar":"流程图 + 条文层级"},
+    {"id":"F","name":"教育升学规划","duration":90,"aspect":"16:9","accent":"#6FA8FF","regulated":false,"task":"志愿填报梯度","grammar":"路径分支 + 分数轴"},
+    {"id":"G","name":"教学微课","duration":120,"aspect":"16:9","accent":"#C9D64B","regulated":false,"task":"浮力原理（初中）","grammar":"分步推导 + 实验示意"},
+    {"id":"H","name":"营销广告","duration":45,"aspect":"16:9","accent":"#FF6FB5","regulated":false,"task":"NOVA 耳机新品悬念","grammar":"钩子 + 卖点节奏 + CTA"},
+    {"id":"I","name":"数码评测对比","duration":60,"aspect":"16:9","accent":"#7FE0D4","regulated":false,"task":"三款旗舰影像对比","grammar":"参数条 + 对比卡"},
+    {"id":"J","name":"数据新闻财报","duration":60,"aspect":"16:9","accent":"#FFD166","regulated":false,"task":"十年 GDP 趋势","grammar":"趋势线 + 榜单"},
+    {"id":"K","name":"政务公共科普","duration":60,"aspect":"16:9","accent":"#9AA7B5","regulated":true,"task":"反诈预警：三步识破","grammar":"流程图 + 大字警示"},
+    {"id":"L","name":"母婴育儿启蒙","duration":60,"aspect":"16:9","accent":"#FFA07A","regulated":false,"task":"辅食添加顺序","grammar":"步骤卡 + 时间表"}
+  ]
+}

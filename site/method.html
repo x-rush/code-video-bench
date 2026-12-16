@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>方法 · Code Video Bench</title>
+<meta name="description" content="四层指标、已定口径与局限。"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">总览</a><a href="leaderboard.html" class="">排行榜</a><a href="compare.html" class="">对比板</a><a href="scenarios.html" class="">场景</a><a href="runs.html" class="">作品墙</a><a href="fidelity.html" class="">保真度</a><a href="method.html" class="on">方法</a></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 所有分数、帧条、失败定位均由脚本生成，用于评审 UI 与数据口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap"><div class="hero" style="padding-bottom:14px"><div class="eyebrow">Method</div>
+<h1 style="font-size:clamp(26px,3.2vw,40px)">方法与局限</h1>
+<p class="lede">评测的是「文本大模型写代码 → 渲染成短视频」这条链路，不是图像或视频生成模型。四层指标，先门槛后审美。</p></div>
+<section style="padding-top:4px">
+<div class="card" style="margin-bottom:12px"><div class="k">层 A · 交付门槛</div><h3 style="margin:8px 0 6px">exec_rate / spec_compliance / rebuild_ok</h3><p>跑不通就没有片子，没有片子就没有审美可比。分阶段归因：依赖、语法、运行时、超时、黑屏无输出。</p></div><div class="card" style="margin-bottom:12px"><div class="k">层 B · 画面体检</div><h3 style="margin:8px 0 6px">死帧率 / 静止秒比 / 运动密度 / 亮度对比色组 / 字幕 OCR</h3><p>全部确定性、零 GPU。字幕可读性用多尺度 OCR（超大字与竖排需特殊处理）。</p></div><div class="card" style="margin-bottom:12px"><div class="k">层 C · 审美与设计</div><h3 style="margin:8px 0 6px">审美三源共识 / 字体版式 / 动效设计 / beat 时序对齐</h3><p>三源 = 美学预测模型 + 视频质量模型 + VLM rubric。三者不一致就标 disagreement，不强行合并。</p></div><div class="card" style="margin-bottom:12px"><div class="k">层 D · 语义与风格</div><h3 style="margin:8px 0 6px">必讲要点覆盖 / 风格合规 / 合规红线</h3><p>金融、健康、法律、政务四类：违规即该条不合格。</p></div>
+</section>
+<section><div class="sec-head"><h2><span class="num">口径</span>已定死的 10 条</h2></div>
+<table class="data"><thead><tr><th class="no">#</th><th>事项</th><th>决定</th><th>理由</th></tr></thead><tbody>
+<tr><td class="num" style="color:var(--dim2)">1</td><td style="font-weight:600">冒烟题</td><td class="num">A 场景首题：傅里叶变换</td><td style="color:var(--dim)">抽象→具象最难，一眼看出&quot;只会写字&quot;</td></tr><tr><td class="num" style="color:var(--dim2)">2</td><td style="font-weight:600">P0 时长</td><td class="num">150s（A 场景档位）</td><td style="color:var(--dim)">不为省时间改规格，改了 P1 就不可比</td></tr><tr><td class="num" style="color:var(--dim2)">3</td><td style="font-weight:600">skill 组</td><td class="num">P0 不加，P2 加</td><td style="color:var(--dim)">一次只引入一个变量</td></tr><tr><td class="num" style="color:var(--dim2)">4</td><td style="font-weight:600">对比板</td><td class="num">5 帧/格（10/30/50/70/90%）</td><td style="color:var(--dim)">够看节奏，图不过大</td></tr><tr><td class="num" style="color:var(--dim2)">5</td><td style="font-weight:600">竖屏子集</td><td class="num">仅 H、L</td><td style="color:var(--dim)">抖音主战场；其余符合小红书中长视频</td></tr><tr><td class="num" style="color:var(--dim2)">6</td><td style="font-weight:600">合格片</td><td class="num">层 A 全过 且 审美 ≥ 3.0</td><td style="color:var(--dim)">成本指标用 $/合格片</td></tr><tr><td class="num" style="color:var(--dim2)">7</td><td style="font-weight:600">重复次数</td><td class="num">P1 每条 1 次，P3 起 3 次</td><td style="color:var(--dim)">先定序，再出 CI</td></tr><tr><td class="num" style="color:var(--dim2)">8</td><td style="font-weight:600">人类盲评</td><td class="num">P2 抽 30 条 × 2 人 × 盲评</td><td style="color:var(--dim)">先验自动指标与人的相关性</td></tr><tr><td class="num" style="color:var(--dim2)">9</td><td style="font-weight:600">单条超时</td><td class="num">20 分钟</td><td style="color:var(--dim)">Astra 持续模式可跑一天</td></tr><tr><td class="num" style="color:var(--dim2)">10</td><td style="font-weight:600">采样</td><td class="num">1 次，不重试择优</td><td style="color:var(--dim)">重试会抹掉&quot;能不能一次做对&quot;</td></tr>
+</tbody></table></section>
+<section><div class="sec-head"><h2><span class="num">诚实</span>现在还不成立的部分</h2></div>
+<div class="grid3">
+<div class="card"><div class="k">数据</div><h3>本站当前是 MOCK</h3><p>所有分数与帧条由脚本生成，只用于验证 UI 与数据口径。真实跑批后替换，页面结构不变。</p></div>
+<div class="card"><div class="k">样本</div><h3>每格 n=1</h3><p>P1 阶段每 (模型, 场景, 栈) 只生成 1 次，没有统计显著性；分数只看差异方向，不是质量定论。</p></div>
+<div class="card"><div class="k">审美</div><h3>三源不一致照样存在</h3><p>不一致时标 disagreement 并进人工复核池，不取平均掩盖分歧。</p></div>
+</div></section>
+<section><div class="sec-head"><h2><span class="num">复现</span>一条命令</h2></div>
+<pre class="code"><span class="c"># 生成（每 (模型, 场景, 栈) 一次，不重试）</span>
+node bench/runner.mjs --scenario A --stack S1 --model gpt-6.3-astra
+
+<span class="c"># 打分（层 A/B 确定性指标）</span>
+node bench/score.mjs
+
+<span class="c"># 聚合 + 重建站点</span>
+node bench/aggregate.mjs && node site/build.mjs</pre></section></div>
+<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测的是「代码生成的短视频」，不是视频生成模型</span></div></footer>
+</body></html>

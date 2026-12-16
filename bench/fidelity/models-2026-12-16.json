@@ -1,0 +1,145 @@
+{
+ "generated": "2026-12-16",
+ "mode": "free",
+ "models": [
+  {
+   "model": "gpt-6.3-astra",
+   "route": "openrouter",
+   "id": "openai/gpt-6.3-astra",
+   "in_router": true,
+   "price_in_official": 8,
+   "price_out_official": 40,
+   "price_in_router": 8,
+   "price_out_router": 40,
+   "warning": null
+  },
+  {
+   "model": "claude-fable-5-2",
+   "route": "openrouter",
+   "id": "anthropic/claude-fable-5.2",
+   "in_router": true,
+   "price_in_official": 8,
+   "price_out_official": 40,
+   "price_in_router": 8,
+   "price_out_router": 40,
+   "warning": null
+  },
+  {
+   "model": "gemini-4-carbon",
+   "route": "openrouter",
+   "id": "google/gemini-4-carbon",
+   "in_router": true,
+   "price_in_official": 4,
+   "price_out_official": 20,
+   "price_in_router": 4,
+   "price_out_router": 20,
+   "warning": null
+  },
+  {
+   "model": "qwen4-max",
+   "route": "openrouter",
+   "id": "qwen/qwen4-max",
+   "in_router": true,
+   "price_in_official": 1.413,
+   "price_out_official": 4.24,
+   "price_in_router": 1.425,
+   "price_out_router": 4.275,
+   "warning": null
+  },
+  {
+   "model": "claude-opus-5-5",
+   "route": "openrouter",
+   "id": "anthropic/claude-opus-5.5",
+   "in_router": true,
+   "price_in_official": 4,
+   "price_out_official": 20,
+   "price_in_router": 4,
+   "price_out_router": 20,
+   "warning": null
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "route": "openrouter",
+   "id": "openai/gpt-6.2-sol",
+   "in_router": true,
+   "price_in_official": 2,
+   "price_out_official": 10,
+   "price_in_router": 2,
+   "price_out_router": 10,
+   "warning": null
+  },
+  {
+   "model": "gemini-4-neon",
+   "route": "openrouter",
+   "id": "google/gemini-4-neon",
+   "in_router": true,
+   "price_in_official": 3,
+   "price_out_official": 15,
+   "price_in_router": 3,
+   "price_out_router": 15,
+   "warning": null
+  },
+  {
+   "model": "kimi-k3.1-pro",
+   "route": "builtin",
+   "in_router": null,
+   "note": "走 DSH 内置 Agent Plan，不在 OpenRouter 校验范围"
+  },
+  {
+   "model": "glm-5.4",
+   "route": "openrouter",
+   "id": "z-ai/glm-5.4",
+   "in_router": true,
+   "price_in_official": 1.4,
+   "price_out_official": 4.4,
+   "price_in_router": 1.4,
+   "price_out_router": 4.4,
+   "warning": null
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "route": "openrouter",
+   "id": "google/gemini-4-hydrogen",
+   "in_router": true,
+   "price_in_official": 1.5,
+   "price_out_official": 7.5,
+   "price_in_router": 1.5,
+   "price_out_router": 7.5,
+   "warning": null
+  },
+  {
+   "model": "deepseek-v4.1-flash",
+   "route": "builtin",
+   "in_router": null,
+   "note": "走 DSH 内置 Agent Plan，不在 OpenRouter 校验范围"
+  },
+  {
+   "model": "minimax-m4",
+   "route": "openrouter",
+   "id": "minimax/minimax-m4",
+   "in_router": true,
+   "price_in_official": 0.8,
+   "price_out_official": 3.1,
+   "price_in_router": 0.8,
+   "price_out_router": 3.1,
+   "warning": null
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "route": "openrouter",
+   "id": "anthropic/claude-haiku-5.5",
+   "in_router": true,
+   "price_in_official": 0.1,
+   "price_out_official": 0.5,
+   "price_in_router": 0.1,
+   "price_out_router": 0.5,
+   "warning": null
+  }
+ ],
+ "summary": {
+  "checked": 11,
+  "missing": 0,
+  "price_warnings": 0,
+  "builtin": 2
+ }
+}

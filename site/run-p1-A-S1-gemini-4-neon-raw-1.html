@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Gemini 4 Neon · 知识科普 · Code Video Bench</title>
+<meta name="description" content="Gemini 4 Neon 在 知识科普 上的证据页"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">总览</a><a href="leaderboard.html" class="">排行榜</a><a href="compare.html" class="">对比板</a><a href="scenarios.html" class="">场景</a><a href="runs.html" class="on">作品墙</a><a href="fidelity.html" class="">保真度</a><a href="method.html" class="">方法</a></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 所有分数、帧条、失败定位均由脚本生成，用于评审 UI 与数据口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap"><div class="hero" style="padding-bottom:6px"><div class="eyebrow">run evidence</div>
+<h1 style="font-size:clamp(22px,2.6vw,32px)">Gemini 4 Neon <span style="color:var(--dim);font-weight:400">/</span> 知识科普 <span style="color:var(--dim);font-weight:400">/</span> HTML / GSAP</h1>
+<p class="lede" style="margin-top:8px"><code style="font-family:var(--mono);font-size:12px;color:var(--dim2)">p1-A-S1-gemini-4-neon-raw-1</code> · 任务：傅里叶变换：为什么方波能拆成正弦</p></div>
+<section style="padding-top:10px"><div class="verdict"><span class="badge grp">合格</span><span class="v">审美 3.56 / 5 · 静止秒 16% · 第 4 次迭代出片 · $1.34</span></div></section>
+<section><div class="sec-head"><h2><span class="num">01</span>崩在哪（按四层归因）</h2></div>
+<div class="panel"><div class="tl"><div class="it bad"><span class="t">层 B</span><span class="d">死帧率 1.50%：存在黑屏/纯色帧</span></div><div class="it bad"><span class="t">层 B</span><span class="d">字幕 OCR 覆盖率 89%：部分字幕被裁切或对比度不足</span></div><div class="it bad"><span class="t">层 A</span><span class="d">干净目录重建失败：README 里的重建命令跑不通</span></div></div></div>
+</section>
+<section><div class="sec-head"><h2><span class="num">02</span>指标</h2></div>
+<div class="runhead" style="padding:0">
+<div class="panel"><img class="strip" src="assets/strips/p1-A-S1-gemini-4-neon-raw-1.jpg" alt=""/></div>
+<div class="panel"><div class="kv">
+  <div class="k">model</div><div class="v">gemini-4-neon</div>
+  <div class="k">tier</div><div class="v">T2</div>
+  <div class="k">route</div><div class="v">OpenRouter</div>
+  <div class="k">duration</div><div class="v">145.59s / 150s</div>
+  <div class="k">static sec ↓</div><div class="v" style="color:var(--gr)">16%</div>
+  <div class="k">motion ↑</div><div class="v">3.76</div>
+  <div class="k">dead frames ↓</div><div class="v">1.50%</div>
+  <div class="k">ocr cover ↑</div><div class="v">89%</div>
+  <div class="k">aesthetic ↑</div><div class="v">3.56 / 5</div>
+  <div class="k">compliant</div><div class="v" style="color:var(--gr)">yes</div>
+  <div class="k">tokens</div><div class="v">141k in / 61k out</div>
+  <div class="k">cost</div><div class="v">$1.34</div>
+</div></div></div></section>
+<section><div class="sec-head"><h2><span class="num">03</span>12 帧 Contact Sheet</h2><span class="sub" style="margin:0">异常帧红描边 · 每帧烧印时间码</span></div>
+<img class="strip" src="assets/contact/p1-A-S1-gemini-4-neon-raw-1.jpg" alt="12 帧"/>
+<p class="sub" style="margin-top:10px">抽帧率 1/12 片长。红框表示该帧落在异常区段（静止段 / 死帧 / 字幕不可读）。</p></section>
+<section><div class="sec-head"><h2><span class="num">04</span>证据文件</h2></div>
+<details class="drawer" open><summary>展开全部证据（6 项）</summary>
+<div class="body"><div class="evidence"><div class="fn">video.mp4</div><div class="ds">145.59s · 1920×1080 · 30fps（mock 未生成真实文件）</div></div><div class="evidence"><div class="fn">source/README.md</div><div class="ds">一条命令重建源工程</div></div><div class="evidence"><div class="fn">source/ (tree)</div><div class="ds">模型写出的 composition 与素材</div></div><div class="evidence"><div class="fn">render.log</div><div class="ds">渲染器 stdout/stderr 全文</div></div><div class="evidence"><div class="fn">score.json</div><div class="ds">层 A/B 全部指标原始值</div></div><div class="evidence"><div class="fn">run.json</div><div class="ds">prompt / 参数 / token / provider / 成本</div></div></div></details>
+<p class="sub" style="margin-top:10px">真实跑批后，这里每一项都是可下载的实体文件；日志不上首屏，只放在抽屉里。</p></section></div>
+<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测的是「代码生成的短视频」，不是视频生成模型</span></div></footer>
+</body></html>

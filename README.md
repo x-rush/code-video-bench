@@ -25,6 +25,29 @@
 学术上已有 Code2Video（Manim 教学片）、DataMagic（数据视频）、FrontierVideo（专业品牌片交付）——都**不做审美主评**或**明确留给人工**。
 本项目把审美做成主分（三源共识），并输出**"第 X 秒、哪个元素、出了什么问题"**的时序定位表，这是现有工作公认的空白。
 
+## 站点（静态，纯 HTML/CSS，无框架）
+
+```bash
+node bench/mock/gen.mjs        # 生成 mock 数据（确定性）
+python3 bench/mock/strips.py   # 生成抽帧条与场景封面
+python3 bench/mock/contact.py  # 生成 12 帧 contact sheet
+node site/build.mjs            # 生成 35 个页面
+cd site && python3 -m http.server 8820
+```
+
+页面：`index` 总览 · `leaderboard` 排行榜（按合格率/审美/$合格片 三份静态变体）· `compare` 对比板（13 模型 × 2 栈）· `scenarios` 12 场景 · `runs` 作品墙 · `run-*` 证据页（结论→崩点→指标→12 帧 contact sheet→证据抽屉）· `fidelity` 保真度探针 · `method` 方法与口径。
+
+**当前站内是 MOCK 数据**：所有分数与帧条由脚本绘制，页面上有黄色横幅标注，不代表任何真实模型表现。跑批后由 `bench/score.mjs` + `bench/aggregate.mjs` 产出同结构数据替换。
+
+## 跑批脚手架（已就位，不需要 API key）
+
+| 文件 | 作用 |
+|---|---|
+| `bench/config/models.json` | 13 个模型：档位、官方价、通道、发布日 |
+| `bench/config/scenarios.json` | 12 个场景：时长、画幅、accents、任务、是否受管 |
+| `bench/providers.yml` | DSH ACP 补丁：内置 Agent Plan（DeepSeek/Kimi）+ OpenRouter（其余 11）|
+| `bench/fidelity.mjs` | 保真度探针；`--free` 不花钱校验在架与报价（已通过 11/11）|
+
 ## 交付形态（规划）
 
 - 每条 run：源工程 + MP4 + script.md + run.json（prompt / 参数 / token / 成本 / 渲染日志）
