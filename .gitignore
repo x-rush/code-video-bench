@@ -1,0 +1,10 @@
+node_modules/
+*.log
+
+# 原始产物与成片体积大，不入库（可由 runner 复跑重建）
+runs/**/out/*.mp4
+runs/**/out/frames/
+runs/**/work/node_modules/
+
+# 抽帧/对比图目录可由脚本重建
+compare/*.jpg
