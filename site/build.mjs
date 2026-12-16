@@ -256,9 +256,8 @@ ${SCEN.map((s) => {
     return { m, v: ok.length ? ok.reduce((a, r) => a + r.metrics.aesthetic, 0) / ok.length : 0 };
   }).sort((a, b) => b.v - a.v).slice(0, 3);
   return `<div class="sccard" id="${s.id}"><img src="assets/covers/${s.id}.jpg" alt=""/>
-  <div class="b"><div class="t"><span class="n">${esc(s.name)}</span><span class="d num">${s.duration}s${s.regulated ? ' · 合规硬约束' : ''}</span></div>
-  <div class="task">${esc(s.task)}</div>
-  <div class="top">${ranks.map((t, i) => `<span class="chip" style="border-color:${s.accent}55;color:${s.accent}">#${i + 1} ${esc(t.m.label)} <span class="num">${f2(t.v)}</span></span>`).join('')}</div>
+  <div class="b"><div class="t"><span class="d num" style="color:var(--dim)">${s.duration}s · ${s.aspect}${s.regulated ? ' · 合规硬约束' : ''}</span><a href="compare.html" class="d" style="color:var(--cy)">看对比 →</a></div>
+  <div class="top" style="margin-top:8px">${ranks.map((t, i) => `<span class="chip" style="border-color:${s.accent}55;color:${s.accent}">#${i + 1} ${esc(t.m.label)} <span class="num">${f2(t.v)}</span></span>`).join('')}</div>
   </div></div>`;
 }).join('')}
 </div></section></div>`;
