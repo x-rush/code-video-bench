@@ -41,6 +41,19 @@
     "aesthetic": 4.49,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.81,
+    "signals": {
+     "A1": 3.24,
+     "A2": 3.92,
+     "A3": 3.67,
+     "A4": 3.73,
+     "E1": 3.66,
+     "E2": 3.63,
+     "E3": 4,
+     "T1": 3.99,
+     "T2": 3.7,
+     "T3": 3.05
+    },
     "latency_s": 790
    },
    "tokens": {
@@ -92,6 +105,19 @@
     "aesthetic": 3.96,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.7,
+    "signals": {
+     "A1": 3.42,
+     "A2": 4.08,
+     "A3": 3.95,
+     "A4": 3.41,
+     "E1": 3.2,
+     "E2": 3.12,
+     "E3": 3.59,
+     "T1": 4.28,
+     "T2": 3.4,
+     "T3": 3.83
+    },
     "latency_s": 749
    },
    "tokens": {
@@ -143,6 +169,19 @@
     "aesthetic": 4.43,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.61,
+    "signals": {
+     "A1": 3.78,
+     "A2": 3.32,
+     "A3": 3.68,
+     "A4": 3.52,
+     "E1": 3.34,
+     "E2": 2.7,
+     "E3": 3.97,
+     "T1": 3.87,
+     "T2": 3.09,
+     "T3": 3.45
+    },
     "latency_s": 829
    },
    "tokens": {
@@ -194,6 +233,19 @@
     "aesthetic": 4.59,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.69,
+    "signals": {
+     "A1": 3.63,
+     "A2": 3.43,
+     "A3": 2.98,
+     "A4": 3.66,
+     "E1": 3.65,
+     "E2": 2.76,
+     "E3": 3.97,
+     "T1": 4.09,
+     "T2": 3.72,
+     "T3": 3.87
+    },
     "latency_s": 468
    },
    "tokens": {
@@ -245,6 +297,19 @@
     "aesthetic": 4.14,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 4.08,
+    "signals": {
+     "A1": 3.24,
+     "A2": 4.11,
+     "A3": 4,
+     "A4": 3.9,
+     "E1": 3.43,
+     "E2": 3.62,
+     "E3": 3.75,
+     "T1": 3.94,
+     "T2": 3.43,
+     "T3": 3.31
+    },
     "latency_s": 390
    },
    "tokens": {
@@ -296,6 +361,19 @@
     "aesthetic": 4.19,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 4.15,
+    "signals": {
+     "A1": 3.49,
+     "A2": 3.78,
+     "A3": 3.9,
+     "A4": 4.01,
+     "E1": 3.89,
+     "E2": 3.79,
+     "E3": 4.07,
+     "T1": 3.88,
+     "T2": 3.12,
+     "T3": 3.2
+    },
     "latency_s": 902
    },
    "tokens": {
@@ -347,6 +425,19 @@
     "aesthetic": 4.23,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 4.03,
+    "signals": {
+     "A1": 3.5,
+     "A2": 3.8,
+     "A3": 3.37,
+     "A4": 3.77,
+     "E1": 3.6,
+     "E2": 2.9,
+     "E3": 4.32,
+     "T1": 4.17,
+     "T2": 3.2,
+     "T3": 3.48
+    },
     "latency_s": 706
    },
    "tokens": {
@@ -398,6 +489,19 @@
     "aesthetic": 4.43,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 4.04,
+    "signals": {
+     "A1": 3.85,
+     "A2": 3.92,
+     "A3": 3.75,
+     "A4": 3.94,
+     "E1": 3.03,
+     "E2": 2.84,
+     "E3": 4.07,
+     "T1": 4.41,
+     "T2": 3.28,
+     "T3": 3.84
+    },
     "latency_s": 299
    },
    "tokens": {
@@ -449,6 +553,19 @@
     "aesthetic": 3.75,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 4.01,
+    "signals": {
+     "A1": 3.42,
+     "A2": 4.12,
+     "A3": 3.4,
+     "A4": 3.7,
+     "E1": 3.99,
+     "E2": 2.87,
+     "E3": 3.85,
+     "T1": 3.55,
+     "T2": 3.87,
+     "T3": 2.95
+    },
     "latency_s": 849
    },
    "tokens": {
@@ -500,6 +617,19 @@
     "aesthetic": 3.95,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 4.07,
+    "signals": {
+     "A1": 3.54,
+     "A2": 3.52,
+     "A3": 4.11,
+     "A4": 3.79,
+     "E1": 3.45,
+     "E2": 3.6,
+     "E3": 3.79,
+     "T1": 4.24,
+     "T2": 3.21,
+     "T3": 3.42
+    },
     "latency_s": 318
    },
    "tokens": {
@@ -551,6 +681,19 @@
     "aesthetic": 3.72,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.87,
+    "signals": {
+     "A1": 3.62,
+     "A2": 4.15,
+     "A3": 3.62,
+     "A4": 3.5,
+     "E1": 3.68,
+     "E2": 3.3,
+     "E3": 3.89,
+     "T1": 3.98,
+     "T2": 3.29,
+     "T3": 3.7
+    },
     "latency_s": 647
    },
    "tokens": {
@@ -602,6 +745,19 @@
     "aesthetic": 3.79,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.98,
+    "signals": {
+     "A1": 3.5,
+     "A2": 4.08,
+     "A3": 3.56,
+     "A4": 3.66,
+     "E1": 3.75,
+     "E2": 3.78,
+     "E3": 4.08,
+     "T1": 3.68,
+     "T2": 3.91,
+     "T3": 4.01
+    },
     "latency_s": 669
    },
    "tokens": {
@@ -653,6 +809,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 553
    },
    "tokens": {
@@ -704,6 +873,19 @@
     "aesthetic": 4.38,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.78,
+    "signals": {
+     "A1": 3.99,
+     "A2": 3.8,
+     "A3": 3.59,
+     "A4": 3.33,
+     "E1": 3.79,
+     "E2": 2.83,
+     "E3": 4.16,
+     "T1": 3.66,
+     "T2": 3.18,
+     "T3": 2.97
+    },
     "latency_s": 395
    },
    "tokens": {
@@ -755,6 +937,19 @@
     "aesthetic": 4.44,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.95,
+    "signals": {
+     "A1": 3.85,
+     "A2": 4.13,
+     "A3": 4.06,
+     "A4": 3.66,
+     "E1": 3.75,
+     "E2": 2.75,
+     "E3": 4.24,
+     "T1": 3.96,
+     "T2": 3.8,
+     "T3": 3.95
+    },
     "latency_s": 282
    },
    "tokens": {
@@ -806,6 +1001,19 @@
     "aesthetic": 4.39,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.81,
+    "signals": {
+     "A1": 3.32,
+     "A2": 3.48,
+     "A3": 3.02,
+     "A4": 3.71,
+     "E1": 3.52,
+     "E2": 3.59,
+     "E3": 4.14,
+     "T1": 3.98,
+     "T2": 3.88,
+     "T3": 3.54
+    },
     "latency_s": 693
    },
    "tokens": {
@@ -857,6 +1065,19 @@
     "aesthetic": 4.4,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.81,
+    "signals": {
+     "A1": 4.03,
+     "A2": 3.55,
+     "A3": 3.67,
+     "A4": 3.72,
+     "E1": 3.17,
+     "E2": 3.42,
+     "E3": 4.31,
+     "T1": 4.23,
+     "T2": 3.07,
+     "T3": 3.62
+    },
     "latency_s": 645
    },
    "tokens": {
@@ -908,6 +1129,19 @@
     "aesthetic": 4.6,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.97,
+    "signals": {
+     "A1": 4.01,
+     "A2": 3.49,
+     "A3": 4.08,
+     "A4": 3.97,
+     "E1": 3.61,
+     "E2": 3.63,
+     "E3": 4.33,
+     "T1": 4.18,
+     "T2": 3.95,
+     "T3": 3.24
+    },
     "latency_s": 488
    },
    "tokens": {
@@ -959,6 +1193,19 @@
     "aesthetic": 4.07,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.74,
+    "signals": {
+     "A1": 3.54,
+     "A2": 3.9,
+     "A3": 3.66,
+     "A4": 3.37,
+     "E1": 3.13,
+     "E2": 3.13,
+     "E3": 4.33,
+     "T1": 3.91,
+     "T2": 3.89,
+     "T3": 3.18
+    },
     "latency_s": 439
    },
    "tokens": {
@@ -1010,6 +1257,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 679
    },
    "tokens": {
@@ -1061,6 +1321,19 @@
     "aesthetic": 3.91,
     "compliant": false,
     "iterations_to_first_render": 2,
+    "weighted_score": 2.81,
+    "signals": {
+     "A1": 3.45,
+     "A2": 4.07,
+     "A3": 3.91,
+     "A4": 3.61,
+     "E1": 3.55,
+     "E2": 3.1,
+     "E3": 3.77,
+     "T1": 3.74,
+     "T2": 2.92,
+     "T3": 3.69
+    },
     "latency_s": 846
    },
    "tokens": {
@@ -1112,6 +1385,19 @@
     "aesthetic": 4.55,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.99,
+    "signals": {
+     "A1": 3.77,
+     "A2": 3.26,
+     "A3": 3.08,
+     "A4": 4.03,
+     "E1": 3.5,
+     "E2": 3.05,
+     "E3": 3.97,
+     "T1": 3.74,
+     "T2": 3.61,
+     "T3": 3.83
+    },
     "latency_s": 736
    },
    "tokens": {
@@ -1163,6 +1449,19 @@
     "aesthetic": 4.3,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.84,
+    "signals": {
+     "A1": 3.57,
+     "A2": 3.52,
+     "A3": 3.91,
+     "A4": 3.61,
+     "E1": 3.5,
+     "E2": 3.6,
+     "E3": 4.19,
+     "T1": 3.29,
+     "T2": 3.81,
+     "T3": 2.76
+    },
     "latency_s": 412
    },
    "tokens": {
@@ -1214,6 +1513,19 @@
     "aesthetic": 4.49,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.84,
+    "signals": {
+     "A1": 3.25,
+     "A2": 3.69,
+     "A3": 3.52,
+     "A4": 3.81,
+     "E1": 3.02,
+     "E2": 3.68,
+     "E3": 4.18,
+     "T1": 3.91,
+     "T2": 4.02,
+     "T3": 3.41
+    },
     "latency_s": 616
    },
    "tokens": {
@@ -1265,6 +1577,19 @@
     "aesthetic": 4.48,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.63,
+    "signals": {
+     "A1": 3.36,
+     "A2": 3.41,
+     "A3": 3.27,
+     "A4": 3.72,
+     "E1": 3.54,
+     "E2": 3.53,
+     "E3": 3.69,
+     "T1": 3.41,
+     "T2": 3.45,
+     "T3": 3.03
+    },
     "latency_s": 633
    },
    "tokens": {
@@ -1316,6 +1641,19 @@
     "aesthetic": 4.35,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.7,
+    "signals": {
+     "A1": 3.72,
+     "A2": 3.49,
+     "A3": 3.3,
+     "A4": 3.81,
+     "E1": 3.66,
+     "E2": 2.73,
+     "E3": 4.03,
+     "T1": 3.99,
+     "T2": 3.47,
+     "T3": 3.53
+    },
     "latency_s": 365
    },
    "tokens": {
@@ -1367,6 +1705,19 @@
     "aesthetic": 3.72,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.78,
+    "signals": {
+     "A1": 3.74,
+     "A2": 3.89,
+     "A3": 4,
+     "A4": 3.73,
+     "E1": 3.55,
+     "E2": 3.08,
+     "E3": 3.63,
+     "T1": 3.67,
+     "T2": 3.7,
+     "T3": 3.7
+    },
     "latency_s": 900
    },
    "tokens": {
@@ -1418,6 +1769,19 @@
     "aesthetic": 4.59,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.91,
+    "signals": {
+     "A1": 4.06,
+     "A2": 3.6,
+     "A3": 4.06,
+     "A4": 3.41,
+     "E1": 3.96,
+     "E2": 3.44,
+     "E3": 4.32,
+     "T1": 3.99,
+     "T2": 3.49,
+     "T3": 3.28
+    },
     "latency_s": 885
    },
    "tokens": {
@@ -1469,6 +1833,19 @@
     "aesthetic": 4.08,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.9,
+    "signals": {
+     "A1": 3.38,
+     "A2": 3.3,
+     "A3": 3.66,
+     "A4": 3.31,
+     "E1": 3.41,
+     "E2": 2.71,
+     "E3": 3.88,
+     "T1": 4.05,
+     "T2": 3.65,
+     "T3": 3.49
+    },
     "latency_s": 711
    },
    "tokens": {
@@ -1520,6 +1897,19 @@
     "aesthetic": 4.04,
     "compliant": false,
     "iterations_to_first_render": 2,
+    "weighted_score": 2.88,
+    "signals": {
+     "A1": 3.94,
+     "A2": 3.77,
+     "A3": 3.22,
+     "A4": 3.69,
+     "E1": 3.71,
+     "E2": 3.58,
+     "E3": 3.89,
+     "T1": 3.51,
+     "T2": 3.73,
+     "T3": 3.87
+    },
     "latency_s": 816
    },
    "tokens": {
@@ -1571,6 +1961,19 @@
     "aesthetic": 3.77,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 4.02,
+    "signals": {
+     "A1": 3.2,
+     "A2": 3.99,
+     "A3": 3.12,
+     "A4": 3.96,
+     "E1": 3.33,
+     "E2": 3.66,
+     "E3": 3.71,
+     "T1": 4.18,
+     "T2": 3.64,
+     "T3": 3.61
+    },
     "latency_s": 248
    },
    "tokens": {
@@ -1622,6 +2025,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 932
    },
    "tokens": {
@@ -1673,6 +2089,19 @@
     "aesthetic": 4.52,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 4.03,
+    "signals": {
+     "A1": 3.48,
+     "A2": 3.85,
+     "A3": 3.56,
+     "A4": 3.65,
+     "E1": 3.48,
+     "E2": 3.43,
+     "E3": 3.74,
+     "T1": 3.7,
+     "T2": 3.99,
+     "T3": 3.64
+    },
     "latency_s": 471
    },
    "tokens": {
@@ -1724,6 +2153,19 @@
     "aesthetic": 4.44,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 4.07,
+    "signals": {
+     "A1": 3.28,
+     "A2": 3.72,
+     "A3": 3.94,
+     "A4": 3.84,
+     "E1": 3.5,
+     "E2": 2.8,
+     "E3": 4.2,
+     "T1": 4.29,
+     "T2": 4.03,
+     "T3": 4.05
+    },
     "latency_s": 642
    },
    "tokens": {
@@ -1775,6 +2217,19 @@
     "aesthetic": 3.89,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.84,
+    "signals": {
+     "A1": 3.63,
+     "A2": 4.19,
+     "A3": 3.25,
+     "A4": 3.6,
+     "E1": 3.57,
+     "E2": 2.93,
+     "E3": 3.8,
+     "T1": 4.09,
+     "T2": 3.6,
+     "T3": 3.94
+    },
     "latency_s": 775
    },
    "tokens": {
@@ -1826,6 +2281,19 @@
     "aesthetic": 4.61,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.93,
+    "signals": {
+     "A1": 3.78,
+     "A2": 3.89,
+     "A3": 3.28,
+     "A4": 3.93,
+     "E1": 3.48,
+     "E2": 3.88,
+     "E3": 4.3,
+     "T1": 3.88,
+     "T2": 3.64,
+     "T3": 3.18
+    },
     "latency_s": 609
    },
    "tokens": {
@@ -1877,6 +2345,19 @@
     "aesthetic": 4.34,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.93,
+    "signals": {
+     "A1": 3.9,
+     "A2": 3.37,
+     "A3": 3.72,
+     "A4": 4.03,
+     "E1": 3.75,
+     "E2": 3.53,
+     "E3": 4.11,
+     "T1": 4.18,
+     "T2": 3.57,
+     "T3": 2.92
+    },
     "latency_s": 878
    },
    "tokens": {
@@ -1928,6 +2409,19 @@
     "aesthetic": 3.83,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.81,
+    "signals": {
+     "A1": 3.25,
+     "A2": 3.45,
+     "A3": 3.05,
+     "A4": 3.98,
+     "E1": 3.84,
+     "E2": 2.88,
+     "E3": 4.3,
+     "T1": 4.18,
+     "T2": 3.69,
+     "T3": 3.03
+    },
     "latency_s": 676
    },
    "tokens": {
@@ -1979,6 +2473,19 @@
     "aesthetic": 4.25,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.79,
+    "signals": {
+     "A1": 3.4,
+     "A2": 4.15,
+     "A3": 3.86,
+     "A4": 3.42,
+     "E1": 3.27,
+     "E2": 2.85,
+     "E3": 4.14,
+     "T1": 3.59,
+     "T2": 3.65,
+     "T3": 3.95
+    },
     "latency_s": 806
    },
    "tokens": {
@@ -2030,6 +2537,19 @@
     "aesthetic": 3.96,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.76,
+    "signals": {
+     "A1": 3.83,
+     "A2": 4,
+     "A3": 3.69,
+     "A4": 3.27,
+     "E1": 3.07,
+     "E2": 3.78,
+     "E3": 4.01,
+     "T1": 3.44,
+     "T2": 3.75,
+     "T3": 3.58
+    },
     "latency_s": 835
    },
    "tokens": {
@@ -2081,6 +2601,19 @@
     "aesthetic": 4.12,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.73,
+    "signals": {
+     "A1": 3.37,
+     "A2": 3.96,
+     "A3": 4.02,
+     "A4": 3.64,
+     "E1": 3.33,
+     "E2": 2.85,
+     "E3": 3.69,
+     "T1": 3.71,
+     "T2": 3.95,
+     "T3": 3.51
+    },
     "latency_s": 827
    },
    "tokens": {
@@ -2132,6 +2665,19 @@
     "aesthetic": 3.93,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.73,
+    "signals": {
+     "A1": 3.39,
+     "A2": 3.58,
+     "A3": 3.83,
+     "A4": 3.47,
+     "E1": 3.21,
+     "E2": 3.56,
+     "E3": 3.88,
+     "T1": 3.89,
+     "T2": 3.81,
+     "T3": 3.31
+    },
     "latency_s": 702
    },
    "tokens": {
@@ -2183,6 +2729,19 @@
     "aesthetic": 4.02,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.71,
+    "signals": {
+     "A1": 3.4,
+     "A2": 3.7,
+     "A3": 3.47,
+     "A4": 3.63,
+     "E1": 3.97,
+     "E2": 3.01,
+     "E3": 3.92,
+     "T1": 3.92,
+     "T2": 3.61,
+     "T3": 2.98
+    },
     "latency_s": 678
    },
    "tokens": {
@@ -2234,6 +2793,19 @@
     "aesthetic": 4.37,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.73,
+    "signals": {
+     "A1": 3.46,
+     "A2": 3.57,
+     "A3": 4.06,
+     "A4": 3.83,
+     "E1": 3.41,
+     "E2": 3.48,
+     "E3": 3.84,
+     "T1": 3.77,
+     "T2": 3.1,
+     "T3": 3.13
+    },
     "latency_s": 342
    },
    "tokens": {
@@ -2285,6 +2857,19 @@
     "aesthetic": 3.99,
     "compliant": false,
     "iterations_to_first_render": 4,
+    "weighted_score": 2.87,
+    "signals": {
+     "A1": 3.51,
+     "A2": 3.45,
+     "A3": 3.97,
+     "A4": 3.9,
+     "E1": 3.96,
+     "E2": 2.88,
+     "E3": 4.07,
+     "T1": 3.42,
+     "T2": 3.92,
+     "T3": 3.58
+    },
     "latency_s": 418
    },
    "tokens": {
@@ -2336,6 +2921,19 @@
     "aesthetic": 3.87,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.97,
+    "signals": {
+     "A1": 3.95,
+     "A2": 3.34,
+     "A3": 3.25,
+     "A4": 3.34,
+     "E1": 3.71,
+     "E2": 2.76,
+     "E3": 4.34,
+     "T1": 4,
+     "T2": 3.44,
+     "T3": 3.05
+    },
     "latency_s": 934
    },
    "tokens": {
@@ -2387,6 +2985,19 @@
     "aesthetic": 3.99,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.93,
+    "signals": {
+     "A1": 3.72,
+     "A2": 3.73,
+     "A3": 4.09,
+     "A4": 3.71,
+     "E1": 3.61,
+     "E2": 3.3,
+     "E3": 4.04,
+     "T1": 4.14,
+     "T2": 3.65,
+     "T3": 3.72
+    },
     "latency_s": 684
    },
    "tokens": {
@@ -2438,6 +3049,19 @@
     "aesthetic": 4.52,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.81,
+    "signals": {
+     "A1": 3.38,
+     "A2": 4.17,
+     "A3": 2.99,
+     "A4": 3.62,
+     "E1": 3.98,
+     "E2": 2.68,
+     "E3": 4.17,
+     "T1": 3.81,
+     "T2": 3.67,
+     "T3": 3.54
+    },
     "latency_s": 265
    },
    "tokens": {
@@ -2489,6 +3113,19 @@
     "aesthetic": 4.36,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.82,
+    "signals": {
+     "A1": 3.27,
+     "A2": 3.82,
+     "A3": 3.67,
+     "A4": 3.94,
+     "E1": 3.8,
+     "E2": 3.63,
+     "E3": 4.1,
+     "T1": 3.87,
+     "T2": 3.38,
+     "T3": 2.93
+    },
     "latency_s": 465
    },
    "tokens": {
@@ -2540,6 +3177,19 @@
     "aesthetic": 4.28,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.83,
+    "signals": {
+     "A1": 3.48,
+     "A2": 3.94,
+     "A3": 3.09,
+     "A4": 4.04,
+     "E1": 3.99,
+     "E2": 3.5,
+     "E3": 3.83,
+     "T1": 4.28,
+     "T2": 3.26,
+     "T3": 3.34
+    },
     "latency_s": 552
    },
    "tokens": {
@@ -2591,6 +3241,19 @@
     "aesthetic": 3.68,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.82,
+    "signals": {
+     "A1": 3.99,
+     "A2": 4.16,
+     "A3": 3.34,
+     "A4": 3.44,
+     "E1": 3.97,
+     "E2": 3.09,
+     "E3": 4.27,
+     "T1": 3.42,
+     "T2": 3.35,
+     "T3": 3.57
+    },
     "latency_s": 499
    },
    "tokens": {
@@ -2642,6 +3305,19 @@
     "aesthetic": 4.23,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.82,
+    "signals": {
+     "A1": 3.31,
+     "A2": 3.54,
+     "A3": 3.98,
+     "A4": 3.28,
+     "E1": 3.74,
+     "E2": 3.83,
+     "E3": 3.84,
+     "T1": 3.61,
+     "T2": 3.65,
+     "T3": 4.07
+    },
     "latency_s": 685
    },
    "tokens": {
@@ -2693,6 +3369,19 @@
     "aesthetic": 4.17,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.92,
+    "signals": {
+     "A1": 3.36,
+     "A2": 3.82,
+     "A3": 3.6,
+     "A4": 3.53,
+     "E1": 3.21,
+     "E2": 2.65,
+     "E3": 3.99,
+     "T1": 3.74,
+     "T2": 3.7,
+     "T3": 3.32
+    },
     "latency_s": 905
    },
    "tokens": {
@@ -2744,6 +3433,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 425
    },
    "tokens": {
@@ -2795,6 +3497,19 @@
     "aesthetic": 4.22,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 4.08,
+    "signals": {
+     "A1": 3.84,
+     "A2": 3.36,
+     "A3": 4.15,
+     "A4": 3.43,
+     "E1": 4.08,
+     "E2": 3.19,
+     "E3": 4.21,
+     "T1": 3.4,
+     "T2": 3.13,
+     "T3": 3.15
+    },
     "latency_s": 627
    },
    "tokens": {
@@ -2846,6 +3561,19 @@
     "aesthetic": 3.79,
     "compliant": false,
     "iterations_to_first_render": 4,
+    "weighted_score": 2.86,
+    "signals": {
+     "A1": 3.51,
+     "A2": 3.8,
+     "A3": 3.52,
+     "A4": 3.86,
+     "E1": 3.27,
+     "E2": 3.74,
+     "E3": 3.6,
+     "T1": 4.27,
+     "T2": 4.12,
+     "T3": 3.67
+    },
     "latency_s": 556
    },
    "tokens": {
@@ -2897,6 +3625,19 @@
     "aesthetic": 4.11,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.93,
+    "signals": {
+     "A1": 3.43,
+     "A2": 3.44,
+     "A3": 3.07,
+     "A4": 3.98,
+     "E1": 3.39,
+     "E2": 3.34,
+     "E3": 3.64,
+     "T1": 3.72,
+     "T2": 3.78,
+     "T3": 2.98
+    },
     "latency_s": 814
    },
    "tokens": {
@@ -2948,6 +3689,19 @@
     "aesthetic": 4.57,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 4.01,
+    "signals": {
+     "A1": 3.33,
+     "A2": 3.7,
+     "A3": 3.47,
+     "A4": 3.79,
+     "E1": 3.58,
+     "E2": 3.3,
+     "E3": 3.65,
+     "T1": 3.46,
+     "T2": 4.08,
+     "T3": 3.88
+    },
     "latency_s": 631
    },
    "tokens": {
@@ -2999,6 +3753,19 @@
     "aesthetic": 3.95,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.79,
+    "signals": {
+     "A1": 3.83,
+     "A2": 3.52,
+     "A3": 3.25,
+     "A4": 3.78,
+     "E1": 3.34,
+     "E2": 3.08,
+     "E3": 4.12,
+     "T1": 3.78,
+     "T2": 3.32,
+     "T3": 3.76
+    },
     "latency_s": 665
    },
    "tokens": {
@@ -3050,6 +3817,19 @@
     "aesthetic": 4.43,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.94,
+    "signals": {
+     "A1": 4.05,
+     "A2": 3.8,
+     "A3": 3.41,
+     "A4": 3.89,
+     "E1": 4.09,
+     "E2": 3.17,
+     "E3": 4.09,
+     "T1": 3.43,
+     "T2": 4.01,
+     "T3": 3.43
+    },
     "latency_s": 832
    },
    "tokens": {
@@ -3101,6 +3881,19 @@
     "aesthetic": 4.53,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.84,
+    "signals": {
+     "A1": 3.96,
+     "A2": 3.96,
+     "A3": 3.42,
+     "A4": 3.55,
+     "E1": 3.98,
+     "E2": 3.48,
+     "E3": 3.6,
+     "T1": 3.56,
+     "T2": 3.03,
+     "T3": 3.41
+    },
     "latency_s": 564
    },
    "tokens": {
@@ -3152,6 +3945,19 @@
     "aesthetic": 4.51,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.76,
+    "signals": {
+     "A1": 3.51,
+     "A2": 3.72,
+     "A3": 3.77,
+     "A4": 3.28,
+     "E1": 3.75,
+     "E2": 2.83,
+     "E3": 3.72,
+     "T1": 3.73,
+     "T2": 4,
+     "T3": 3.7
+    },
     "latency_s": 776
    },
    "tokens": {
@@ -3203,6 +4009,19 @@
     "aesthetic": 4.4,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.64,
+    "signals": {
+     "A1": 4.05,
+     "A2": 3.37,
+     "A3": 3.41,
+     "A4": 3.78,
+     "E1": 3.69,
+     "E2": 3.21,
+     "E3": 3.87,
+     "T1": 3.71,
+     "T2": 2.98,
+     "T3": 3.35
+    },
     "latency_s": 784
    },
    "tokens": {
@@ -3254,6 +4073,19 @@
     "aesthetic": 3.82,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.85,
+    "signals": {
+     "A1": 3.33,
+     "A2": 3.85,
+     "A3": 3.35,
+     "A4": 3.46,
+     "E1": 3.41,
+     "E2": 3.36,
+     "E3": 4.04,
+     "T1": 3.72,
+     "T2": 3.96,
+     "T3": 4.05
+    },
     "latency_s": 797
    },
    "tokens": {
@@ -3305,6 +4137,19 @@
     "aesthetic": 3.95,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.82,
+    "signals": {
+     "A1": 3.56,
+     "A2": 4.16,
+     "A3": 3.66,
+     "A4": 3.96,
+     "E1": 3.38,
+     "E2": 2.95,
+     "E3": 3.87,
+     "T1": 4.15,
+     "T2": 3.58,
+     "T3": 3.73
+    },
     "latency_s": 499
    },
    "tokens": {
@@ -3356,6 +4201,19 @@
     "aesthetic": 4.04,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.78,
+    "signals": {
+     "A1": 3.67,
+     "A2": 3.67,
+     "A3": 4.02,
+     "A4": 3.92,
+     "E1": 3.31,
+     "E2": 2.87,
+     "E3": 3.69,
+     "T1": 4.17,
+     "T2": 3.28,
+     "T3": 4.06
+    },
     "latency_s": 700
    },
    "tokens": {
@@ -3407,6 +4265,19 @@
     "aesthetic": 4.35,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.72,
+    "signals": {
+     "A1": 3.26,
+     "A2": 4.2,
+     "A3": 3.91,
+     "A4": 4.01,
+     "E1": 3.27,
+     "E2": 2.61,
+     "E3": 4.16,
+     "T1": 3.28,
+     "T2": 3.68,
+     "T3": 3.17
+    },
     "latency_s": 681
    },
    "tokens": {
@@ -3458,6 +4329,19 @@
     "aesthetic": 4.43,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.84,
+    "signals": {
+     "A1": 3.6,
+     "A2": 4,
+     "A3": 3.7,
+     "A4": 4.02,
+     "E1": 3.03,
+     "E2": 3.7,
+     "E3": 3.63,
+     "T1": 3.77,
+     "T2": 4.03,
+     "T3": 3.83
+    },
     "latency_s": 920
    },
    "tokens": {
@@ -3509,6 +4393,19 @@
     "aesthetic": 3.98,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 4.01,
+    "signals": {
+     "A1": 3.3,
+     "A2": 3.5,
+     "A3": 3.03,
+     "A4": 4.05,
+     "E1": 3.19,
+     "E2": 3.7,
+     "E3": 4.11,
+     "T1": 4.01,
+     "T2": 3.24,
+     "T3": 3.91
+    },
     "latency_s": 508
    },
    "tokens": {
@@ -3560,6 +4457,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 452
    },
    "tokens": {
@@ -3611,6 +4521,19 @@
     "aesthetic": 4.19,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.62,
+    "signals": {
+     "A1": 3.34,
+     "A2": 3.62,
+     "A3": 3.41,
+     "A4": 3.63,
+     "E1": 3.09,
+     "E2": 2.9,
+     "E3": 3.68,
+     "T1": 3.48,
+     "T2": 3.86,
+     "T3": 3.18
+    },
     "latency_s": 779
    },
    "tokens": {
@@ -3662,6 +4585,19 @@
     "aesthetic": 4.37,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.9,
+    "signals": {
+     "A1": 4.09,
+     "A2": 4.14,
+     "A3": 2.96,
+     "A4": 3.72,
+     "E1": 3.84,
+     "E2": 3.62,
+     "E3": 3.74,
+     "T1": 4,
+     "T2": 3.72,
+     "T3": 3.07
+    },
     "latency_s": 334
    },
    "tokens": {
@@ -3713,6 +4649,19 @@
     "aesthetic": 4.44,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.64,
+    "signals": {
+     "A1": 3.96,
+     "A2": 3.39,
+     "A3": 3.5,
+     "A4": 3.26,
+     "E1": 3.59,
+     "E2": 3.16,
+     "E3": 3.61,
+     "T1": 4.22,
+     "T2": 3.36,
+     "T3": 2.86
+    },
     "latency_s": 367
    },
    "tokens": {
@@ -3764,6 +4713,19 @@
     "aesthetic": 4.2,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.62,
+    "signals": {
+     "A1": 3.56,
+     "A2": 4.12,
+     "A3": 3.17,
+     "A4": 3.63,
+     "E1": 3.01,
+     "E2": 2.66,
+     "E3": 4.13,
+     "T1": 3.59,
+     "T2": 4,
+     "T3": 3.27
+    },
     "latency_s": 813
    },
    "tokens": {
@@ -3815,6 +4777,19 @@
     "aesthetic": 4.2,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.69,
+    "signals": {
+     "A1": 3.32,
+     "A2": 3.38,
+     "A3": 4.09,
+     "A4": 3.39,
+     "E1": 3.45,
+     "E2": 2.8,
+     "E3": 4.3,
+     "T1": 3.97,
+     "T2": 3.35,
+     "T3": 3.43
+    },
     "latency_s": 612
    },
    "tokens": {
@@ -3866,6 +4841,19 @@
     "aesthetic": 3.78,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.58,
+    "signals": {
+     "A1": 3.57,
+     "A2": 3.59,
+     "A3": 3.64,
+     "A4": 3.54,
+     "E1": 3.16,
+     "E2": 2.65,
+     "E3": 3.56,
+     "T1": 3.91,
+     "T2": 3.84,
+     "T3": 3.19
+    },
     "latency_s": 470
    },
    "tokens": {
@@ -3917,6 +4905,19 @@
     "aesthetic": 4.21,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.94,
+    "signals": {
+     "A1": 3.75,
+     "A2": 3.72,
+     "A3": 3.32,
+     "A4": 3.4,
+     "E1": 4,
+     "E2": 2.78,
+     "E3": 3.66,
+     "T1": 3.77,
+     "T2": 3.16,
+     "T3": 3.08
+    },
     "latency_s": 427
    },
    "tokens": {
@@ -3968,6 +4969,19 @@
     "aesthetic": 3.88,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 4.07,
+    "signals": {
+     "A1": 3.69,
+     "A2": 4.2,
+     "A3": 3.38,
+     "A4": 4,
+     "E1": 3.22,
+     "E2": 3.48,
+     "E3": 3.77,
+     "T1": 4.14,
+     "T2": 3.25,
+     "T3": 3.96
+    },
     "latency_s": 549
    },
    "tokens": {
@@ -4019,6 +5033,19 @@
     "aesthetic": 4.17,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.99,
+    "signals": {
+     "A1": 3.67,
+     "A2": 3.77,
+     "A3": 3,
+     "A4": 3.52,
+     "E1": 3.42,
+     "E2": 3.41,
+     "E3": 3.97,
+     "T1": 3.52,
+     "T2": 3.76,
+     "T3": 3.7
+    },
     "latency_s": 351
    },
    "tokens": {
@@ -4070,6 +5097,19 @@
     "aesthetic": 4.38,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 4.04,
+    "signals": {
+     "A1": 3.59,
+     "A2": 3.48,
+     "A3": 4.01,
+     "A4": 4.01,
+     "E1": 3.42,
+     "E2": 3.37,
+     "E3": 3.64,
+     "T1": 3.96,
+     "T2": 3.2,
+     "T3": 3.92
+    },
     "latency_s": 363
    },
    "tokens": {
@@ -4121,6 +5161,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 838
    },
    "tokens": {
@@ -4172,6 +5225,19 @@
     "aesthetic": 4.48,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 4.16,
+    "signals": {
+     "A1": 4,
+     "A2": 4.21,
+     "A3": 2.97,
+     "A4": 4.01,
+     "E1": 3.6,
+     "E2": 3.59,
+     "E3": 3.98,
+     "T1": 4.14,
+     "T2": 3.95,
+     "T3": 3.96
+    },
     "latency_s": 348
    },
    "tokens": {
@@ -4223,6 +5289,19 @@
     "aesthetic": 4.08,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.84,
+    "signals": {
+     "A1": 3.8,
+     "A2": 3.55,
+     "A3": 3.68,
+     "A4": 3.85,
+     "E1": 3.42,
+     "E2": 2.86,
+     "E3": 4.15,
+     "T1": 3.79,
+     "T2": 3.64,
+     "T3": 3.71
+    },
     "latency_s": 418
    },
    "tokens": {
@@ -4274,6 +5353,19 @@
     "aesthetic": 4.45,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.77,
+    "signals": {
+     "A1": 3.68,
+     "A2": 3.85,
+     "A3": 3.37,
+     "A4": 3.43,
+     "E1": 3.23,
+     "E2": 2.67,
+     "E3": 3.71,
+     "T1": 4.32,
+     "T2": 4.04,
+     "T3": 3.67
+    },
     "latency_s": 528
    },
    "tokens": {
@@ -4325,6 +5417,19 @@
     "aesthetic": 4.11,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.83,
+    "signals": {
+     "A1": 3.81,
+     "A2": 3.9,
+     "A3": 4.09,
+     "A4": 3.58,
+     "E1": 3.89,
+     "E2": 3.19,
+     "E3": 3.62,
+     "T1": 3.63,
+     "T2": 3.5,
+     "T3": 3.07
+    },
     "latency_s": 867
    },
    "tokens": {
@@ -4376,6 +5481,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 442
    },
    "tokens": {
@@ -4427,6 +5545,19 @@
     "aesthetic": 3.99,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.9,
+    "signals": {
+     "A1": 3.98,
+     "A2": 3.71,
+     "A3": 4.08,
+     "A4": 3.73,
+     "E1": 3.47,
+     "E2": 3.4,
+     "E3": 3.78,
+     "T1": 4.1,
+     "T2": 3.65,
+     "T3": 3.75
+    },
     "latency_s": 586
    },
    "tokens": {
@@ -4478,6 +5609,19 @@
     "aesthetic": 4.36,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.88,
+    "signals": {
+     "A1": 4.04,
+     "A2": 3.97,
+     "A3": 3.03,
+     "A4": 3.88,
+     "E1": 3.44,
+     "E2": 3.57,
+     "E3": 3.92,
+     "T1": 4.37,
+     "T2": 3.73,
+     "T3": 3.36
+    },
     "latency_s": 313
    },
    "tokens": {
@@ -4529,6 +5673,19 @@
     "aesthetic": 4.5,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.67,
+    "signals": {
+     "A1": 3.42,
+     "A2": 3.68,
+     "A3": 3.25,
+     "A4": 3.48,
+     "E1": 3.06,
+     "E2": 3.21,
+     "E3": 3.96,
+     "T1": 4.24,
+     "T2": 3.24,
+     "T3": 3.77
+    },
     "latency_s": 541
    },
    "tokens": {
@@ -4580,6 +5737,19 @@
     "aesthetic": 4.55,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.62,
+    "signals": {
+     "A1": 3.78,
+     "A2": 3.71,
+     "A3": 3.17,
+     "A4": 3.41,
+     "E1": 3.17,
+     "E2": 2.81,
+     "E3": 4.34,
+     "T1": 3.64,
+     "T2": 3.45,
+     "T3": 3.25
+    },
     "latency_s": 902
    },
    "tokens": {
@@ -4631,6 +5801,19 @@
     "aesthetic": 4.03,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.66,
+    "signals": {
+     "A1": 4.08,
+     "A2": 3.64,
+     "A3": 3.22,
+     "A4": 3.55,
+     "E1": 3.32,
+     "E2": 2.69,
+     "E3": 4.09,
+     "T1": 3.86,
+     "T2": 3.72,
+     "T3": 2.88
+    },
     "latency_s": 901
    },
    "tokens": {
@@ -4682,6 +5865,19 @@
     "aesthetic": 3.85,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.66,
+    "signals": {
+     "A1": 3.74,
+     "A2": 3.52,
+     "A3": 3.12,
+     "A4": 3.76,
+     "E1": 3.44,
+     "E2": 2.95,
+     "E3": 4.04,
+     "T1": 3.61,
+     "T2": 3.11,
+     "T3": 3.83
+    },
     "latency_s": 591
    },
    "tokens": {
@@ -4733,6 +5929,19 @@
     "aesthetic": 3.89,
     "compliant": false,
     "iterations_to_first_render": 4,
+    "weighted_score": 2.9,
+    "signals": {
+     "A1": 3.62,
+     "A2": 3.69,
+     "A3": 4.15,
+     "A4": 3.45,
+     "E1": 3.34,
+     "E2": 3.64,
+     "E3": 4.17,
+     "T1": 4.21,
+     "T2": 3.67,
+     "T3": 3.12
+    },
     "latency_s": 293
    },
    "tokens": {
@@ -4784,6 +5993,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 936
    },
    "tokens": {
@@ -4835,6 +6057,19 @@
     "aesthetic": 3.93,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.82,
+    "signals": {
+     "A1": 3.27,
+     "A2": 3.38,
+     "A3": 3.95,
+     "A4": 3.42,
+     "E1": 3.78,
+     "E2": 3.51,
+     "E3": 3.7,
+     "T1": 3.88,
+     "T2": 3.85,
+     "T3": 3.4
+    },
     "latency_s": 723
    },
    "tokens": {
@@ -4886,6 +6121,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 475
    },
    "tokens": {
@@ -4937,6 +6185,19 @@
     "aesthetic": 3.34,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.64,
+    "signals": {
+     "A1": 3.65,
+     "A2": 3.62,
+     "A3": 3.02,
+     "A4": 3.22,
+     "E1": 3.81,
+     "E2": 3.68,
+     "E3": 3.43,
+     "T1": 3.78,
+     "T2": 3.37,
+     "T3": 2.9
+    },
     "latency_s": 411
    },
    "tokens": {
@@ -4988,6 +6249,19 @@
     "aesthetic": 3.95,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.49,
+    "signals": {
+     "A1": 3.75,
+     "A2": 3.18,
+     "A3": 3.53,
+     "A4": 3.84,
+     "E1": 3.01,
+     "E2": 2.42,
+     "E3": 3.71,
+     "T1": 4,
+     "T2": 3.6,
+     "T3": 2.82
+    },
     "latency_s": 500
    },
    "tokens": {
@@ -5039,6 +6313,19 @@
     "aesthetic": 3.68,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.6,
+    "signals": {
+     "A1": 3.36,
+     "A2": 3.96,
+     "A3": 2.97,
+     "A4": 3.78,
+     "E1": 3.52,
+     "E2": 2.58,
+     "E3": 4,
+     "T1": 3.63,
+     "T2": 3.68,
+     "T3": 2.98
+    },
     "latency_s": 891
    },
    "tokens": {
@@ -5090,6 +6377,19 @@
     "aesthetic": 3.4,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.56,
+    "signals": {
+     "A1": 3.84,
+     "A2": 3.15,
+     "A3": 3.4,
+     "A4": 3.63,
+     "E1": 3.11,
+     "E2": 3.17,
+     "E3": 3.41,
+     "T1": 4.14,
+     "T2": 3.66,
+     "T3": 2.77
+    },
     "latency_s": 418
    },
    "tokens": {
@@ -5141,6 +6441,19 @@
     "aesthetic": 3.64,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.82,
+    "signals": {
+     "A1": 3.26,
+     "A2": 3.56,
+     "A3": 2.84,
+     "A4": 3.3,
+     "E1": 3.03,
+     "E2": 3.47,
+     "E3": 3.44,
+     "T1": 3.76,
+     "T2": 3.7,
+     "T3": 3.3
+    },
     "latency_s": 350
    },
    "tokens": {
@@ -5192,6 +6505,19 @@
     "aesthetic": 3.85,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.97,
+    "signals": {
+     "A1": 3.41,
+     "A2": 3.84,
+     "A3": 3.93,
+     "A4": 3.7,
+     "E1": 2.9,
+     "E2": 3.08,
+     "E3": 3.88,
+     "T1": 3.59,
+     "T2": 3.59,
+     "T3": 3.84
+    },
     "latency_s": 638
    },
    "tokens": {
@@ -5243,6 +6569,19 @@
     "aesthetic": 4.05,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.92,
+    "signals": {
+     "A1": 3.8,
+     "A2": 3.06,
+     "A3": 3.15,
+     "A4": 3.3,
+     "E1": 3.57,
+     "E2": 3.46,
+     "E3": 3.8,
+     "T1": 3.83,
+     "T2": 3.27,
+     "T3": 3.11
+    },
     "latency_s": 324
    },
    "tokens": {
@@ -5294,6 +6633,19 @@
     "aesthetic": 4.25,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.91,
+    "signals": {
+     "A1": 3.23,
+     "A2": 3.32,
+     "A3": 3.06,
+     "A4": 3.62,
+     "E1": 3.79,
+     "E2": 3.02,
+     "E3": 3.99,
+     "T1": 3.38,
+     "T2": 3.76,
+     "T3": 3.02
+    },
     "latency_s": 846
    },
    "tokens": {
@@ -5345,6 +6697,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 478
    },
    "tokens": {
@@ -5396,6 +6761,19 @@
     "aesthetic": 4.07,
     "compliant": false,
     "iterations_to_first_render": 2,
+    "weighted_score": 2.75,
+    "signals": {
+     "A1": 3.88,
+     "A2": 3.71,
+     "A3": 2.95,
+     "A4": 3.84,
+     "E1": 2.84,
+     "E2": 3.18,
+     "E3": 3.99,
+     "T1": 3.54,
+     "T2": 3.69,
+     "T3": 3.82
+    },
     "latency_s": 723
    },
    "tokens": {
@@ -5447,6 +6825,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 381
    },
    "tokens": {
@@ -5498,6 +6889,19 @@
     "aesthetic": 3.63,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.77,
+    "signals": {
+     "A1": 3.02,
+     "A2": 3.92,
+     "A3": 3.36,
+     "A4": 3.52,
+     "E1": 3.04,
+     "E2": 3.7,
+     "E3": 3.94,
+     "T1": 3.4,
+     "T2": 3.9,
+     "T3": 3.82
+    },
     "latency_s": 897
    },
    "tokens": {
@@ -5549,6 +6953,19 @@
     "aesthetic": 3.69,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.5,
+    "signals": {
+     "A1": 3.12,
+     "A2": 4.05,
+     "A3": 3.17,
+     "A4": 3.75,
+     "E1": 2.95,
+     "E2": 2.78,
+     "E3": 3.54,
+     "T1": 3.14,
+     "T2": 3.58,
+     "T3": 2.89
+    },
     "latency_s": 460
    },
    "tokens": {
@@ -5600,6 +7017,19 @@
     "aesthetic": 4.16,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.76,
+    "signals": {
+     "A1": 3.42,
+     "A2": 3.32,
+     "A3": 3.54,
+     "A4": 3.25,
+     "E1": 3.76,
+     "E2": 3.42,
+     "E3": 3.97,
+     "T1": 3.92,
+     "T2": 3,
+     "T3": 2.99
+    },
     "latency_s": 543
    },
    "tokens": {
@@ -5651,6 +7081,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 757
    },
    "tokens": {
@@ -5702,6 +7145,19 @@
     "aesthetic": 3.79,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.74,
+     "A2": 3.38,
+     "A3": 3.51,
+     "A4": 3.34,
+     "E1": 3.86,
+     "E2": 2.82,
+     "E3": 3.86,
+     "T1": 3.76,
+     "T2": 3.08,
+     "T3": 3.85
+    },
     "latency_s": 544
    },
    "tokens": {
@@ -5753,6 +7209,19 @@
     "aesthetic": 4.14,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.36,
+    "signals": {
+     "A1": 3.32,
+     "A2": 3.07,
+     "A3": 2.91,
+     "A4": 3.72,
+     "E1": 3.03,
+     "E2": 2.49,
+     "E3": 3.7,
+     "T1": 3.52,
+     "T2": 3.03,
+     "T3": 3.05
+    },
     "latency_s": 682
    },
    "tokens": {
@@ -5804,6 +7273,19 @@
     "aesthetic": 4.15,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.58,
+    "signals": {
+     "A1": 3.57,
+     "A2": 3.89,
+     "A3": 3.45,
+     "A4": 3.74,
+     "E1": 3.11,
+     "E2": 2.41,
+     "E3": 3.77,
+     "T1": 3.26,
+     "T2": 3.65,
+     "T3": 3.51
+    },
     "latency_s": 456
    },
    "tokens": {
@@ -5855,6 +7337,19 @@
     "aesthetic": 4.2,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.57,
+    "signals": {
+     "A1": 3.21,
+     "A2": 3.66,
+     "A3": 3.56,
+     "A4": 3.6,
+     "E1": 3.16,
+     "E2": 2.86,
+     "E3": 3.61,
+     "T1": 3.42,
+     "T2": 3.71,
+     "T3": 3.47
+    },
     "latency_s": 455
    },
    "tokens": {
@@ -5906,6 +7401,19 @@
     "aesthetic": 3.94,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.67,
+    "signals": {
+     "A1": 3.86,
+     "A2": 3.3,
+     "A3": 3.58,
+     "A4": 3.53,
+     "E1": 3.87,
+     "E2": 2.48,
+     "E3": 3.7,
+     "T1": 3.77,
+     "T2": 3.55,
+     "T3": 3.73
+    },
     "latency_s": 684
    },
    "tokens": {
@@ -5957,6 +7465,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 784
    },
    "tokens": {
@@ -6008,6 +7529,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 558
    },
    "tokens": {
@@ -6059,6 +7593,19 @@
     "aesthetic": 3.89,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.6,
+    "signals": {
+     "A1": 3.71,
+     "A2": 3.6,
+     "A3": 3.2,
+     "A4": 3.58,
+     "E1": 3.21,
+     "E2": 3.35,
+     "E3": 3.37,
+     "T1": 3.52,
+     "T2": 2.99,
+     "T3": 2.86
+    },
     "latency_s": 758
    },
    "tokens": {
@@ -6110,6 +7657,19 @@
     "aesthetic": 3.4,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.48,
+    "signals": {
+     "A1": 3.22,
+     "A2": 3.37,
+     "A3": 3.71,
+     "A4": 3.2,
+     "E1": 3.17,
+     "E2": 2.53,
+     "E3": 3.35,
+     "T1": 4.19,
+     "T2": 3.11,
+     "T3": 2.83
+    },
     "latency_s": 360
    },
    "tokens": {
@@ -6161,6 +7721,19 @@
     "aesthetic": 3.93,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.38,
+    "signals": {
+     "A1": 3.18,
+     "A2": 3.45,
+     "A3": 3.61,
+     "A4": 3.24,
+     "E1": 2.86,
+     "E2": 3.03,
+     "E3": 3.37,
+     "T1": 3.65,
+     "T2": 3.22,
+     "T3": 2.6
+    },
     "latency_s": 422
    },
    "tokens": {
@@ -6212,6 +7785,19 @@
     "aesthetic": 3.64,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.53,
+    "signals": {
+     "A1": 3.31,
+     "A2": 3.54,
+     "A3": 3.34,
+     "A4": 3.43,
+     "E1": 3.56,
+     "E2": 2.65,
+     "E3": 3.53,
+     "T1": 3.65,
+     "T2": 3.78,
+     "T3": 3.16
+    },
     "latency_s": 697
    },
    "tokens": {
@@ -6263,6 +7849,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 627
    },
    "tokens": {
@@ -6314,6 +7913,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 697
    },
    "tokens": {
@@ -6365,6 +7977,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 488
    },
    "tokens": {
@@ -6416,6 +8041,19 @@
     "aesthetic": 4.16,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 4,
+    "signals": {
+     "A1": 3.63,
+     "A2": 3.17,
+     "A3": 3.3,
+     "A4": 3.58,
+     "E1": 3.88,
+     "E2": 3.42,
+     "E3": 3.87,
+     "T1": 3.96,
+     "T2": 2.97,
+     "T3": 3.92
+    },
     "latency_s": 374
    },
    "tokens": {
@@ -6467,6 +8105,19 @@
     "aesthetic": 3.37,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.75,
+    "signals": {
+     "A1": 3.27,
+     "A2": 4.04,
+     "A3": 2.92,
+     "A4": 3.06,
+     "E1": 2.95,
+     "E2": 2.84,
+     "E3": 3.53,
+     "T1": 3.59,
+     "T2": 3.56,
+     "T3": 2.59
+    },
     "latency_s": 797
    },
    "tokens": {
@@ -6518,6 +8169,19 @@
     "aesthetic": 3.49,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.77,
+    "signals": {
+     "A1": 3.31,
+     "A2": 3.25,
+     "A3": 3.44,
+     "A4": 3.33,
+     "E1": 3.09,
+     "E2": 2.92,
+     "E3": 3.53,
+     "T1": 3.27,
+     "T2": 3.2,
+     "T3": 3.04
+    },
     "latency_s": 625
    },
    "tokens": {
@@ -6569,6 +8233,19 @@
     "aesthetic": 3.4,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.93,
+    "signals": {
+     "A1": 3.34,
+     "A2": 3.56,
+     "A3": 3.54,
+     "A4": 3.46,
+     "E1": 3.59,
+     "E2": 2.76,
+     "E3": 4.1,
+     "T1": 4.02,
+     "T2": 3.29,
+     "T3": 3.04
+    },
     "latency_s": 312
    },
    "tokens": {
@@ -6620,6 +8297,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 255
    },
    "tokens": {
@@ -6671,6 +8361,19 @@
     "aesthetic": 3.67,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.64,
+    "signals": {
+     "A1": 3.45,
+     "A2": 3.83,
+     "A3": 3.65,
+     "A4": 3.43,
+     "E1": 3.3,
+     "E2": 2.67,
+     "E3": 3.43,
+     "T1": 3.72,
+     "T2": 3.12,
+     "T3": 3.57
+    },
     "latency_s": 496
    },
    "tokens": {
@@ -6722,6 +8425,19 @@
     "aesthetic": 3.45,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.59,
+    "signals": {
+     "A1": 3.53,
+     "A2": 3.06,
+     "A3": 3.57,
+     "A4": 3.12,
+     "E1": 3.08,
+     "E2": 2.93,
+     "E3": 3.98,
+     "T1": 3.4,
+     "T2": 3.57,
+     "T3": 3.2
+    },
     "latency_s": 516
    },
    "tokens": {
@@ -6773,6 +8489,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 925
    },
    "tokens": {
@@ -6824,6 +8553,19 @@
     "aesthetic": 4.22,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.69,
+    "signals": {
+     "A1": 3.83,
+     "A2": 3.46,
+     "A3": 3.59,
+     "A4": 3.21,
+     "E1": 3.42,
+     "E2": 3.07,
+     "E3": 3.98,
+     "T1": 3.64,
+     "T2": 3.16,
+     "T3": 2.89
+    },
     "latency_s": 745
    },
    "tokens": {
@@ -6875,6 +8617,19 @@
     "aesthetic": 3.87,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.46,
+    "signals": {
+     "A1": 3.42,
+     "A2": 3.65,
+     "A3": 3.02,
+     "A4": 3.34,
+     "E1": 3.03,
+     "E2": 2.82,
+     "E3": 3.99,
+     "T1": 3.42,
+     "T2": 3.61,
+     "T3": 2.73
+    },
     "latency_s": 768
    },
    "tokens": {
@@ -6926,6 +8681,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 415
    },
    "tokens": {
@@ -6977,6 +8745,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 487
    },
    "tokens": {
@@ -7028,6 +8809,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 936
    },
    "tokens": {
@@ -7079,6 +8873,19 @@
     "aesthetic": 3.97,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.63,
+    "signals": {
+     "A1": 3.1,
+     "A2": 3.34,
+     "A3": 3.52,
+     "A4": 3.58,
+     "E1": 3.29,
+     "E2": 3.7,
+     "E3": 4.08,
+     "T1": 3.19,
+     "T2": 3.13,
+     "T3": 3.64
+    },
     "latency_s": 638
    },
    "tokens": {
@@ -7130,6 +8937,19 @@
     "aesthetic": 4.2,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.58,
+    "signals": {
+     "A1": 3.21,
+     "A2": 3.57,
+     "A3": 2.94,
+     "A4": 3.48,
+     "E1": 3.41,
+     "E2": 3.29,
+     "E3": 3.83,
+     "T1": 3.77,
+     "T2": 3.6,
+     "T3": 3.16
+    },
     "latency_s": 564
    },
    "tokens": {
@@ -7181,6 +9001,19 @@
     "aesthetic": 3.55,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.95,
+    "signals": {
+     "A1": 3.37,
+     "A2": 3.34,
+     "A3": 3.88,
+     "A4": 3.7,
+     "E1": 3.46,
+     "E2": 3.07,
+     "E3": 3.87,
+     "T1": 3.8,
+     "T2": 3.53,
+     "T3": 2.79
+    },
     "latency_s": 906
    },
    "tokens": {
@@ -7232,6 +9065,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 404
    },
    "tokens": {
@@ -7283,6 +9129,19 @@
     "aesthetic": 4.18,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.64,
+    "signals": {
+     "A1": 3.52,
+     "A2": 3.91,
+     "A3": 2.91,
+     "A4": 3.37,
+     "E1": 3.61,
+     "E2": 3.05,
+     "E3": 3.95,
+     "T1": 3.54,
+     "T2": 2.73,
+     "T3": 2.77
+    },
     "latency_s": 850
    },
    "tokens": {
@@ -7334,6 +9193,19 @@
     "aesthetic": 4.22,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.78,
+    "signals": {
+     "A1": 3.83,
+     "A2": 3.34,
+     "A3": 3.35,
+     "A4": 3.27,
+     "E1": 3.78,
+     "E2": 3.19,
+     "E3": 4.02,
+     "T1": 3.28,
+     "T2": 3.55,
+     "T3": 3.69
+    },
     "latency_s": 839
    },
    "tokens": {
@@ -7385,6 +9257,19 @@
     "aesthetic": 3.56,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.61,
+    "signals": {
+     "A1": 3.71,
+     "A2": 3.93,
+     "A3": 3.85,
+     "A4": 3.24,
+     "E1": 3.12,
+     "E2": 2.99,
+     "E3": 3.53,
+     "T1": 3.77,
+     "T2": 3.48,
+     "T3": 3.6
+    },
     "latency_s": 432
    },
    "tokens": {
@@ -7436,6 +9321,19 @@
     "aesthetic": 4.12,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.58,
+    "signals": {
+     "A1": 3.51,
+     "A2": 3.27,
+     "A3": 3.06,
+     "A4": 3.56,
+     "E1": 3.45,
+     "E2": 2.59,
+     "E3": 3.95,
+     "T1": 3.96,
+     "T2": 3.69,
+     "T3": 3.52
+    },
     "latency_s": 582
    },
    "tokens": {
@@ -7487,6 +9385,19 @@
     "aesthetic": 3.74,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.47,
+    "signals": {
+     "A1": 3,
+     "A2": 3.38,
+     "A3": 2.93,
+     "A4": 3.44,
+     "E1": 3.52,
+     "E2": 2.62,
+     "E3": 4.05,
+     "T1": 3.12,
+     "T2": 3.64,
+     "T3": 3.25
+    },
     "latency_s": 876
    },
    "tokens": {
@@ -7538,6 +9449,19 @@
     "aesthetic": 4.25,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.85,
+     "A2": 3.82,
+     "A3": 2.86,
+     "A4": 3.48,
+     "E1": 3.53,
+     "E2": 3.5,
+     "E3": 4.06,
+     "T1": 3.92,
+     "T2": 3.09,
+     "T3": 2.94
+    },
     "latency_s": 290
    },
    "tokens": {
@@ -7589,6 +9513,19 @@
     "aesthetic": 4.15,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.9,
+    "signals": {
+     "A1": 3.72,
+     "A2": 3.77,
+     "A3": 3.51,
+     "A4": 3.71,
+     "E1": 3.64,
+     "E2": 2.52,
+     "E3": 3.59,
+     "T1": 3.59,
+     "T2": 3.37,
+     "T3": 2.61
+    },
     "latency_s": 320
    },
    "tokens": {
@@ -7640,6 +9577,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 470
    },
    "tokens": {
@@ -7691,6 +9641,19 @@
     "aesthetic": 4.2,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.86,
+    "signals": {
+     "A1": 3.32,
+     "A2": 3.43,
+     "A3": 3.57,
+     "A4": 3.39,
+     "E1": 3.01,
+     "E2": 3.44,
+     "E3": 3.38,
+     "T1": 3.18,
+     "T2": 3.68,
+     "T3": 3.46
+    },
     "latency_s": 307
    },
    "tokens": {
@@ -7742,6 +9705,19 @@
     "aesthetic": 4.29,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.88,
+    "signals": {
+     "A1": 3.57,
+     "A2": 3.2,
+     "A3": 3.56,
+     "A4": 3.39,
+     "E1": 2.88,
+     "E2": 3.41,
+     "E3": 4.03,
+     "T1": 3.31,
+     "T2": 3.25,
+     "T3": 2.88
+    },
     "latency_s": 658
    },
    "tokens": {
@@ -7793,6 +9769,19 @@
     "aesthetic": 3.62,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 4.03,
+    "signals": {
+     "A1": 3.58,
+     "A2": 3.76,
+     "A3": 3.84,
+     "A4": 3.64,
+     "E1": 3.88,
+     "E2": 3.4,
+     "E3": 3.44,
+     "T1": 3.61,
+     "T2": 3.57,
+     "T3": 3.08
+    },
     "latency_s": 795
    },
    "tokens": {
@@ -7844,6 +9833,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 811
    },
    "tokens": {
@@ -7895,6 +9897,19 @@
     "aesthetic": 3.46,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.77,
+    "signals": {
+     "A1": 3.14,
+     "A2": 3.8,
+     "A3": 3.59,
+     "A4": 3.66,
+     "E1": 3.85,
+     "E2": 3.32,
+     "E3": 3.97,
+     "T1": 3.33,
+     "T2": 3.62,
+     "T3": 3.08
+    },
     "latency_s": 328
    },
    "tokens": {
@@ -7946,6 +9961,19 @@
     "aesthetic": 3.86,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.69,
+    "signals": {
+     "A1": 3.83,
+     "A2": 3.27,
+     "A3": 3.73,
+     "A4": 3.27,
+     "E1": 3.18,
+     "E2": 3.09,
+     "E3": 3.95,
+     "T1": 3.79,
+     "T2": 3.55,
+     "T3": 2.96
+    },
     "latency_s": 421
    },
    "tokens": {
@@ -7997,6 +10025,19 @@
     "aesthetic": 3.6,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.31,
+     "A2": 3.5,
+     "A3": 3.21,
+     "A4": 3.28,
+     "E1": 3.52,
+     "E2": 3.26,
+     "E3": 3.97,
+     "T1": 3.58,
+     "T2": 3.07,
+     "T3": 2.98
+    },
     "latency_s": 608
    },
    "tokens": {
@@ -8048,6 +10089,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 822
    },
    "tokens": {
@@ -8099,6 +10153,19 @@
     "aesthetic": 3.5,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.57,
+    "signals": {
+     "A1": 3.64,
+     "A2": 3.29,
+     "A3": 3.81,
+     "A4": 3.7,
+     "E1": 3.01,
+     "E2": 2.91,
+     "E3": 3.88,
+     "T1": 3.69,
+     "T2": 2.77,
+     "T3": 3.65
+    },
     "latency_s": 328
    },
    "tokens": {
@@ -8150,6 +10217,19 @@
     "aesthetic": 3.9,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.58,
+    "signals": {
+     "A1": 3.27,
+     "A2": 3.5,
+     "A3": 3.84,
+     "A4": 3.64,
+     "E1": 2.87,
+     "E2": 2.62,
+     "E3": 4.1,
+     "T1": 3.31,
+     "T2": 3.24,
+     "T3": 3.79
+    },
     "latency_s": 799
    },
    "tokens": {
@@ -8201,6 +10281,19 @@
     "aesthetic": 3.54,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.62,
+    "signals": {
+     "A1": 3.53,
+     "A2": 3.77,
+     "A3": 3.86,
+     "A4": 3.84,
+     "E1": 3.54,
+     "E2": 2.41,
+     "E3": 3.96,
+     "T1": 3.42,
+     "T2": 2.96,
+     "T3": 3.38
+    },
     "latency_s": 781
    },
    "tokens": {
@@ -8252,6 +10345,19 @@
     "aesthetic": 4.24,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.72,
+    "signals": {
+     "A1": 3.48,
+     "A2": 3.88,
+     "A3": 3.87,
+     "A4": 3.15,
+     "E1": 3.55,
+     "E2": 2.83,
+     "E3": 3.66,
+     "T1": 3.97,
+     "T2": 3.84,
+     "T3": 3.71
+    },
     "latency_s": 275
    },
    "tokens": {
@@ -8303,6 +10409,19 @@
     "aesthetic": 3.74,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.6,
+    "signals": {
+     "A1": 3.35,
+     "A2": 3.72,
+     "A3": 3.2,
+     "A4": 3.36,
+     "E1": 3.9,
+     "E2": 3.28,
+     "E3": 3.53,
+     "T1": 3.39,
+     "T2": 3.2,
+     "T3": 3.45
+    },
     "latency_s": 482
    },
    "tokens": {
@@ -8354,6 +10473,19 @@
     "aesthetic": 3.56,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.55,
+    "signals": {
+     "A1": 3.56,
+     "A2": 3.2,
+     "A3": 3.43,
+     "A4": 3.79,
+     "E1": 3.38,
+     "E2": 2.55,
+     "E3": 3.6,
+     "T1": 4.1,
+     "T2": 3.25,
+     "T3": 3.11
+    },
     "latency_s": 708
    },
    "tokens": {
@@ -8405,6 +10537,19 @@
     "aesthetic": 4.09,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.96,
+    "signals": {
+     "A1": 3.84,
+     "A2": 3.51,
+     "A3": 2.92,
+     "A4": 3.13,
+     "E1": 3.88,
+     "E2": 3.41,
+     "E3": 3.82,
+     "T1": 3.8,
+     "T2": 3.54,
+     "T3": 3.13
+    },
     "latency_s": 849
    },
    "tokens": {
@@ -8456,6 +10601,19 @@
     "aesthetic": 3.45,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.91,
+    "signals": {
+     "A1": 3.64,
+     "A2": 3.96,
+     "A3": 3.28,
+     "A4": 3.22,
+     "E1": 3.26,
+     "E2": 2.75,
+     "E3": 3.82,
+     "T1": 4.13,
+     "T2": 3.14,
+     "T3": 3.77
+    },
     "latency_s": 284
    },
    "tokens": {
@@ -8507,6 +10665,19 @@
     "aesthetic": 3.71,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.79,
+    "signals": {
+     "A1": 3.68,
+     "A2": 3.76,
+     "A3": 3.74,
+     "A4": 3.35,
+     "E1": 3.68,
+     "E2": 2.91,
+     "E3": 4.02,
+     "T1": 3.56,
+     "T2": 3.79,
+     "T3": 3.39
+    },
     "latency_s": 618
    },
    "tokens": {
@@ -8558,6 +10729,19 @@
     "aesthetic": 3.98,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.63,
+    "signals": {
+     "A1": 3,
+     "A2": 3.38,
+     "A3": 3.65,
+     "A4": 3.17,
+     "E1": 3.21,
+     "E2": 3.2,
+     "E3": 3.94,
+     "T1": 3.45,
+     "T2": 2.93,
+     "T3": 3.88
+    },
     "latency_s": 845
    },
    "tokens": {
@@ -8609,6 +10793,19 @@
     "aesthetic": 3.68,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.46,
+    "signals": {
+     "A1": 3.06,
+     "A2": 3.08,
+     "A3": 3.51,
+     "A4": 3.75,
+     "E1": 3.14,
+     "E2": 2.71,
+     "E3": 4.1,
+     "T1": 3.77,
+     "T2": 2.86,
+     "T3": 2.81
+    },
     "latency_s": 729
    },
    "tokens": {
@@ -8660,6 +10857,19 @@
     "aesthetic": 4.24,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.61,
+    "signals": {
+     "A1": 3.24,
+     "A2": 3.42,
+     "A3": 3.37,
+     "A4": 3.85,
+     "E1": 3.15,
+     "E2": 3.45,
+     "E3": 3.75,
+     "T1": 3.85,
+     "T2": 3.06,
+     "T3": 3.49
+    },
     "latency_s": 373
    },
    "tokens": {
@@ -8711,6 +10921,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 241
    },
    "tokens": {
@@ -8762,6 +10985,19 @@
     "aesthetic": 4.11,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.67,
+    "signals": {
+     "A1": 3.74,
+     "A2": 3.88,
+     "A3": 2.83,
+     "A4": 3.71,
+     "E1": 3.73,
+     "E2": 2.96,
+     "E3": 3.64,
+     "T1": 4.23,
+     "T2": 2.92,
+     "T3": 3.77
+    },
     "latency_s": 845
    },
    "tokens": {
@@ -8813,6 +11049,19 @@
     "aesthetic": 4.09,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 4.04,
+    "signals": {
+     "A1": 3.23,
+     "A2": 3.53,
+     "A3": 3.91,
+     "A4": 3.6,
+     "E1": 3.73,
+     "E2": 3.58,
+     "E3": 3.84,
+     "T1": 3.56,
+     "T2": 3.68,
+     "T3": 3.33
+    },
     "latency_s": 643
    },
    "tokens": {
@@ -8864,6 +11113,19 @@
     "aesthetic": 4.07,
     "compliant": false,
     "iterations_to_first_render": 2,
+    "weighted_score": 2.74,
+    "signals": {
+     "A1": 3.05,
+     "A2": 3.77,
+     "A3": 3.67,
+     "A4": 3.59,
+     "E1": 3.6,
+     "E2": 3.28,
+     "E3": 3.76,
+     "T1": 3.34,
+     "T2": 3.46,
+     "T3": 2.85
+    },
     "latency_s": 751
    },
    "tokens": {
@@ -8915,6 +11177,19 @@
     "aesthetic": 3.6,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.81,
+    "signals": {
+     "A1": 3.02,
+     "A2": 3.57,
+     "A3": 2.94,
+     "A4": 3.61,
+     "E1": 2.97,
+     "E2": 3.69,
+     "E3": 3.49,
+     "T1": 3.42,
+     "T2": 2.89,
+     "T3": 3.06
+    },
     "latency_s": 431
    },
    "tokens": {
@@ -8966,6 +11241,19 @@
     "aesthetic": 1,
     "compliant": false,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 635
    },
    "tokens": {
@@ -9017,6 +11305,19 @@
     "aesthetic": 3.84,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.86,
+    "signals": {
+     "A1": 3.54,
+     "A2": 3.16,
+     "A3": 3.21,
+     "A4": 3.31,
+     "E1": 3.34,
+     "E2": 2.95,
+     "E3": 3.87,
+     "T1": 3.73,
+     "T2": 3.59,
+     "T3": 3.22
+    },
     "latency_s": 252
    },
    "tokens": {
@@ -9068,6 +11369,19 @@
     "aesthetic": 3.93,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.86,
+    "signals": {
+     "A1": 3.04,
+     "A2": 3.11,
+     "A3": 3.77,
+     "A4": 3.35,
+     "E1": 3.57,
+     "E2": 2.95,
+     "E3": 3.58,
+     "T1": 3.35,
+     "T2": 3.8,
+     "T3": 3.44
+    },
     "latency_s": 538
    },
    "tokens": {
@@ -9119,6 +11433,19 @@
     "aesthetic": 3.53,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.82,
+    "signals": {
+     "A1": 3.13,
+     "A2": 3.92,
+     "A3": 3.94,
+     "A4": 3.82,
+     "E1": 3.16,
+     "E2": 3.43,
+     "E3": 4,
+     "T1": 3.94,
+     "T2": 3.31,
+     "T3": 3.48
+    },
     "latency_s": 419
    },
    "tokens": {
@@ -9170,6 +11497,19 @@
     "aesthetic": 3.65,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.47,
+    "signals": {
+     "A1": 3.77,
+     "A2": 3.19,
+     "A3": 3.17,
+     "A4": 3.09,
+     "E1": 2.86,
+     "E2": 2.49,
+     "E3": 3.55,
+     "T1": 3.49,
+     "T2": 3.49,
+     "T3": 3.1
+    },
     "latency_s": 815
    },
    "tokens": {
@@ -9221,6 +11561,19 @@
     "aesthetic": 4.22,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.46,
+     "A2": 3.36,
+     "A3": 2.79,
+     "A4": 3.14,
+     "E1": 3.9,
+     "E2": 3.4,
+     "E3": 3.49,
+     "T1": 3.72,
+     "T2": 2.91,
+     "T3": 3.65
+    },
     "latency_s": 254
    },
    "tokens": {
@@ -9272,6 +11625,19 @@
     "aesthetic": 3.73,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.53,
+    "signals": {
+     "A1": 3.51,
+     "A2": 3.63,
+     "A3": 3.26,
+     "A4": 3.22,
+     "E1": 3.04,
+     "E2": 3.03,
+     "E3": 3.58,
+     "T1": 3.25,
+     "T2": 3.09,
+     "T3": 3.31
+    },
     "latency_s": 444
    },
    "tokens": {
@@ -9323,6 +11689,19 @@
     "aesthetic": 4.09,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.54,
+    "signals": {
+     "A1": 3.25,
+     "A2": 3.55,
+     "A3": 3.93,
+     "A4": 3.22,
+     "E1": 3.19,
+     "E2": 3.06,
+     "E3": 4.15,
+     "T1": 3.7,
+     "T2": 3.4,
+     "T3": 2.74
+    },
     "latency_s": 758
    },
    "tokens": {
@@ -9374,6 +11753,19 @@
     "aesthetic": 3.79,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.63,
+     "A2": 3.3,
+     "A3": 3.71,
+     "A4": 3.67,
+     "E1": 3.7,
+     "E2": 3.35,
+     "E3": 4.12,
+     "T1": 3.28,
+     "T2": 3.51,
+     "T3": 3.51
+    },
     "latency_s": 318
    },
    "tokens": {
@@ -9425,6 +11817,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 623
    },
    "tokens": {
@@ -9476,6 +11881,19 @@
     "aesthetic": 3.54,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.64,
+    "signals": {
+     "A1": 3.46,
+     "A2": 3.68,
+     "A3": 3.47,
+     "A4": 3.68,
+     "E1": 3.55,
+     "E2": 3.35,
+     "E3": 4.1,
+     "T1": 3.32,
+     "T2": 3.23,
+     "T3": 2.95
+    },
     "latency_s": 534
    },
    "tokens": {
@@ -9527,6 +11945,19 @@
     "aesthetic": 4.07,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.57,
+    "signals": {
+     "A1": 3.12,
+     "A2": 3.18,
+     "A3": 3.44,
+     "A4": 3.57,
+     "E1": 3.67,
+     "E2": 2.71,
+     "E3": 3.68,
+     "T1": 3.48,
+     "T2": 3.73,
+     "T3": 3.73
+    },
     "latency_s": 745
    },
    "tokens": {
@@ -9578,6 +12009,19 @@
     "aesthetic": 4.01,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.72,
+    "signals": {
+     "A1": 3.88,
+     "A2": 3.82,
+     "A3": 3.69,
+     "A4": 3.24,
+     "E1": 3.4,
+     "E2": 2.77,
+     "E3": 4.15,
+     "T1": 3.95,
+     "T2": 3.52,
+     "T3": 3.37
+    },
     "latency_s": 760
    },
    "tokens": {
@@ -9629,6 +12073,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 799
    },
    "tokens": {
@@ -9680,6 +12137,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 313
    },
    "tokens": {
@@ -9731,6 +12201,19 @@
     "aesthetic": 3.94,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.61,
+    "signals": {
+     "A1": 3.47,
+     "A2": 3.09,
+     "A3": 3.52,
+     "A4": 3.61,
+     "E1": 3.81,
+     "E2": 2.67,
+     "E3": 3.64,
+     "T1": 3.73,
+     "T2": 2.83,
+     "T3": 3.1
+    },
     "latency_s": 438
    },
    "tokens": {
@@ -9782,6 +12265,19 @@
     "aesthetic": 4.25,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.67,
+    "signals": {
+     "A1": 3.42,
+     "A2": 4.02,
+     "A3": 3.78,
+     "A4": 3.73,
+     "E1": 3.34,
+     "E2": 2.57,
+     "E3": 3.86,
+     "T1": 3.63,
+     "T2": 2.97,
+     "T3": 3.33
+    },
     "latency_s": 514
    },
    "tokens": {
@@ -9833,6 +12329,19 @@
     "aesthetic": 3.96,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.62,
+    "signals": {
+     "A1": 3.18,
+     "A2": 3.72,
+     "A3": 3.91,
+     "A4": 3.07,
+     "E1": 3.66,
+     "E2": 2.82,
+     "E3": 4.01,
+     "T1": 3.93,
+     "T2": 3.57,
+     "T3": 2.73
+    },
     "latency_s": 793
    },
    "tokens": {
@@ -9884,6 +12393,19 @@
     "aesthetic": 3.88,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.59,
+    "signals": {
+     "A1": 3.79,
+     "A2": 3.67,
+     "A3": 3.59,
+     "A4": 3.84,
+     "E1": 2.98,
+     "E2": 2.87,
+     "E3": 3.72,
+     "T1": 3.68,
+     "T2": 3.57,
+     "T3": 3.17
+    },
     "latency_s": 577
    },
    "tokens": {
@@ -9935,6 +12457,19 @@
     "aesthetic": 3.9,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.47,
+    "signals": {
+     "A1": 3.5,
+     "A2": 3.63,
+     "A3": 2.93,
+     "A4": 3.31,
+     "E1": 3.11,
+     "E2": 3.19,
+     "E3": 4.08,
+     "T1": 3.4,
+     "T2": 2.89,
+     "T3": 2.6
+    },
     "latency_s": 452
    },
    "tokens": {
@@ -9986,6 +12521,19 @@
     "aesthetic": 3.56,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.69,
+    "signals": {
+     "A1": 3.77,
+     "A2": 3.83,
+     "A3": 2.92,
+     "A4": 3.26,
+     "E1": 3.7,
+     "E2": 3.68,
+     "E3": 3.64,
+     "T1": 3.89,
+     "T2": 3.45,
+     "T3": 3.1
+    },
     "latency_s": 763
    },
    "tokens": {
@@ -10037,6 +12585,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 840
    },
    "tokens": {
@@ -10088,6 +12649,19 @@
     "aesthetic": 3.96,
     "compliant": false,
     "iterations_to_first_render": 2,
+    "weighted_score": 2.55,
+    "signals": {
+     "A1": 3.04,
+     "A2": 3.73,
+     "A3": 2.85,
+     "A4": 3.44,
+     "E1": 2.83,
+     "E2": 2.65,
+     "E3": 3.59,
+     "T1": 3.99,
+     "T2": 3.93,
+     "T3": 2.92
+    },
     "latency_s": 652
    },
    "tokens": {
@@ -10139,6 +12713,19 @@
     "aesthetic": 1,
     "compliant": false,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 827
    },
    "tokens": {
@@ -10190,6 +12777,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 472
    },
    "tokens": {
@@ -10241,6 +12841,19 @@
     "aesthetic": 4.13,
     "compliant": false,
     "iterations_to_first_render": 4,
+    "weighted_score": 2.66,
+    "signals": {
+     "A1": 3.25,
+     "A2": 3.29,
+     "A3": 3.22,
+     "A4": 3.52,
+     "E1": 3.08,
+     "E2": 3.64,
+     "E3": 3.69,
+     "T1": 3.57,
+     "T2": 3.19,
+     "T3": 2.81
+    },
     "latency_s": 670
    },
    "tokens": {
@@ -10292,6 +12905,19 @@
     "aesthetic": 4.11,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.9,
+    "signals": {
+     "A1": 3.6,
+     "A2": 3.55,
+     "A3": 3.44,
+     "A4": 3.1,
+     "E1": 2.87,
+     "E2": 3.49,
+     "E3": 3.59,
+     "T1": 3.92,
+     "T2": 3.46,
+     "T3": 3.85
+    },
     "latency_s": 709
    },
    "tokens": {
@@ -10343,6 +12969,19 @@
     "aesthetic": 3.5,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.73,
+    "signals": {
+     "A1": 3.47,
+     "A2": 3.66,
+     "A3": 3.23,
+     "A4": 3.59,
+     "E1": 3.47,
+     "E2": 3.49,
+     "E3": 3.39,
+     "T1": 3.79,
+     "T2": 3.78,
+     "T3": 3.23
+    },
     "latency_s": 471
    },
    "tokens": {
@@ -10394,6 +13033,19 @@
     "aesthetic": 4.23,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.46,
+     "A2": 3.78,
+     "A3": 2.96,
+     "A4": 3.69,
+     "E1": 2.92,
+     "E2": 3.69,
+     "E3": 3.57,
+     "T1": 3.29,
+     "T2": 3.5,
+     "T3": 3.72
+    },
     "latency_s": 848
    },
    "tokens": {
@@ -10445,6 +13097,19 @@
     "aesthetic": 4.18,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.41,
+     "A2": 3.28,
+     "A3": 3.9,
+     "A4": 3.46,
+     "E1": 3.74,
+     "E2": 3.53,
+     "E3": 3.37,
+     "T1": 3.45,
+     "T2": 2.95,
+     "T3": 2.78
+    },
     "latency_s": 679
    },
    "tokens": {
@@ -10496,6 +13161,19 @@
     "aesthetic": 3.54,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.7,
+    "signals": {
+     "A1": 3.87,
+     "A2": 3.74,
+     "A3": 3.3,
+     "A4": 3.22,
+     "E1": 3.72,
+     "E2": 2.66,
+     "E3": 3.78,
+     "T1": 3.59,
+     "T2": 3.38,
+     "T3": 3.84
+    },
     "latency_s": 364
    },
    "tokens": {
@@ -10547,6 +13225,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 441
    },
    "tokens": {
@@ -10598,6 +13289,19 @@
     "aesthetic": 3.73,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.45,
+    "signals": {
+     "A1": 3.7,
+     "A2": 3.95,
+     "A3": 2.9,
+     "A4": 3.81,
+     "E1": 2.91,
+     "E2": 3.47,
+     "E3": 3.77,
+     "T1": 3.34,
+     "T2": 3,
+     "T3": 2.83
+    },
     "latency_s": 316
    },
    "tokens": {
@@ -10649,6 +13353,19 @@
     "aesthetic": 4,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.31,
+     "A2": 3.68,
+     "A3": 3.66,
+     "A4": 3.3,
+     "E1": 3.81,
+     "E2": 3.01,
+     "E3": 3.93,
+     "T1": 3.43,
+     "T2": 3.71,
+     "T3": 3.43
+    },
     "latency_s": 302
    },
    "tokens": {
@@ -10700,6 +13417,19 @@
     "aesthetic": 3.44,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.62,
+    "signals": {
+     "A1": 3.53,
+     "A2": 3.96,
+     "A3": 3.16,
+     "A4": 3.5,
+     "E1": 3.23,
+     "E2": 2.71,
+     "E3": 3.56,
+     "T1": 3.93,
+     "T2": 3.92,
+     "T3": 3.33
+    },
     "latency_s": 344
    },
    "tokens": {
@@ -10751,6 +13481,19 @@
     "aesthetic": 4.14,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.66,
+    "signals": {
+     "A1": 3.77,
+     "A2": 3.37,
+     "A3": 3.89,
+     "A4": 3.7,
+     "E1": 3.52,
+     "E2": 3.29,
+     "E3": 3.73,
+     "T1": 3.08,
+     "T2": 3.21,
+     "T3": 3.15
+    },
     "latency_s": 426
    },
    "tokens": {
@@ -10802,6 +13545,19 @@
     "aesthetic": 3.64,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.52,
+    "signals": {
+     "A1": 3.46,
+     "A2": 3.31,
+     "A3": 3.44,
+     "A4": 3.31,
+     "E1": 3.04,
+     "E2": 3.46,
+     "E3": 3.36,
+     "T1": 3.27,
+     "T2": 3.88,
+     "T3": 3.09
+    },
     "latency_s": 776
    },
    "tokens": {
@@ -10853,6 +13609,19 @@
     "aesthetic": 4.1,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.86,
+    "signals": {
+     "A1": 3.44,
+     "A2": 3.73,
+     "A3": 2.97,
+     "A4": 3.59,
+     "E1": 3.27,
+     "E2": 3.23,
+     "E3": 3.81,
+     "T1": 3.32,
+     "T2": 3.04,
+     "T3": 2.72
+    },
     "latency_s": 711
    },
    "tokens": {
@@ -10904,6 +13673,19 @@
     "aesthetic": 4.13,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.93,
+    "signals": {
+     "A1": 3.58,
+     "A2": 3.15,
+     "A3": 3.6,
+     "A4": 3.44,
+     "E1": 3.88,
+     "E2": 2.86,
+     "E3": 3.67,
+     "T1": 3.98,
+     "T2": 3.1,
+     "T3": 3.47
+    },
     "latency_s": 568
    },
    "tokens": {
@@ -10955,6 +13737,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 635
    },
    "tokens": {
@@ -11006,6 +13801,19 @@
     "aesthetic": 4.1,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.56,
+    "signals": {
+     "A1": 3.16,
+     "A2": 3.76,
+     "A3": 3.2,
+     "A4": 3.66,
+     "E1": 2.96,
+     "E2": 2.87,
+     "E3": 3.94,
+     "T1": 3.27,
+     "T2": 2.92,
+     "T3": 3.32
+    },
     "latency_s": 364
    },
    "tokens": {
@@ -11057,6 +13865,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 603
    },
    "tokens": {
@@ -11108,6 +13929,19 @@
     "aesthetic": 3.83,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.38,
+    "signals": {
+     "A1": 2.81,
+     "A2": 3.56,
+     "A3": 3.66,
+     "A4": 3.14,
+     "E1": 3.15,
+     "E2": 2.67,
+     "E3": 3.41,
+     "T1": 3.49,
+     "T2": 2.75,
+     "T3": 3.63
+    },
     "latency_s": 517
    },
    "tokens": {
@@ -11159,6 +13993,19 @@
     "aesthetic": 3.48,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.37,
+    "signals": {
+     "A1": 3.2,
+     "A2": 3.53,
+     "A3": 3.09,
+     "A4": 3.23,
+     "E1": 3.25,
+     "E2": 2.83,
+     "E3": 3.6,
+     "T1": 3.19,
+     "T2": 2.71,
+     "T3": 3.06
+    },
     "latency_s": 496
    },
    "tokens": {
@@ -11210,6 +14057,19 @@
     "aesthetic": 3.13,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.23,
+    "signals": {
+     "A1": 2.92,
+     "A2": 2.98,
+     "A3": 3.41,
+     "A4": 2.95,
+     "E1": 2.92,
+     "E2": 2.39,
+     "E3": 3.46,
+     "T1": 3.5,
+     "T2": 2.88,
+     "T3": 3.15
+    },
     "latency_s": 400
    },
    "tokens": {
@@ -11261,6 +14121,19 @@
     "aesthetic": 3.03,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.7,
+    "signals": {
+     "A1": 3.14,
+     "A2": 3.18,
+     "A3": 2.72,
+     "A4": 3.09,
+     "E1": 3.03,
+     "E2": 3.06,
+     "E3": 3.86,
+     "T1": 2.95,
+     "T2": 2.75,
+     "T3": 3.02
+    },
     "latency_s": 344
    },
    "tokens": {
@@ -11312,6 +14185,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 541
    },
    "tokens": {
@@ -11363,6 +14249,19 @@
     "aesthetic": 1,
     "compliant": false,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 652
    },
    "tokens": {
@@ -11414,6 +14313,19 @@
     "aesthetic": 3.63,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.65,
+    "signals": {
+     "A1": 3.08,
+     "A2": 2.98,
+     "A3": 3.52,
+     "A4": 3.57,
+     "E1": 3.02,
+     "E2": 2.47,
+     "E3": 3.31,
+     "T1": 3.12,
+     "T2": 2.76,
+     "T3": 2.54
+    },
     "latency_s": 567
    },
    "tokens": {
@@ -11465,6 +14377,19 @@
     "aesthetic": 3.35,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.77,
+    "signals": {
+     "A1": 3.23,
+     "A2": 2.96,
+     "A3": 2.76,
+     "A4": 3.21,
+     "E1": 3.5,
+     "E2": 3.01,
+     "E3": 3.91,
+     "T1": 3.1,
+     "T2": 2.97,
+     "T3": 3.28
+    },
     "latency_s": 264
    },
    "tokens": {
@@ -11516,6 +14441,19 @@
     "aesthetic": 3.6,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.74,
+    "signals": {
+     "A1": 3.66,
+     "A2": 2.94,
+     "A3": 3.08,
+     "A4": 2.87,
+     "E1": 3.09,
+     "E2": 2.75,
+     "E3": 3.68,
+     "T1": 3.65,
+     "T2": 3.45,
+     "T3": 3.35
+    },
     "latency_s": 284
    },
    "tokens": {
@@ -11567,6 +14505,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 649
    },
    "tokens": {
@@ -11618,6 +14569,19 @@
     "aesthetic": 3.52,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.54,
+    "signals": {
+     "A1": 3.4,
+     "A2": 3.76,
+     "A3": 3.04,
+     "A4": 3.34,
+     "E1": 3.58,
+     "E2": 2.54,
+     "E3": 3.95,
+     "T1": 3.05,
+     "T2": 3.1,
+     "T3": 2.83
+    },
     "latency_s": 287
    },
    "tokens": {
@@ -11669,6 +14633,19 @@
     "aesthetic": 3.13,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.44,
+    "signals": {
+     "A1": 3.2,
+     "A2": 3.79,
+     "A3": 3.58,
+     "A4": 3.53,
+     "E1": 2.95,
+     "E2": 2.4,
+     "E3": 3.52,
+     "T1": 3.68,
+     "T2": 3.39,
+     "T3": 2.45
+    },
     "latency_s": 269
    },
    "tokens": {
@@ -11720,6 +14697,19 @@
     "aesthetic": 3.67,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.35,
+    "signals": {
+     "A1": 3.57,
+     "A2": 3.83,
+     "A3": 2.72,
+     "A4": 3.07,
+     "E1": 3.23,
+     "E2": 2.3,
+     "E3": 3.24,
+     "T1": 3.26,
+     "T2": 3.33,
+     "T3": 2.71
+    },
     "latency_s": 531
    },
    "tokens": {
@@ -11771,6 +14761,19 @@
     "aesthetic": 3.67,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.31,
+    "signals": {
+     "A1": 3.51,
+     "A2": 3.3,
+     "A3": 3.06,
+     "A4": 3.36,
+     "E1": 2.96,
+     "E2": 2.75,
+     "E3": 3.94,
+     "T1": 3.08,
+     "T2": 3.3,
+     "T3": 2.58
+    },
     "latency_s": 922
    },
    "tokens": {
@@ -11822,6 +14825,19 @@
     "aesthetic": 3.8,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.44,
+    "signals": {
+     "A1": 3.47,
+     "A2": 3.45,
+     "A3": 3.26,
+     "A4": 2.93,
+     "E1": 3.02,
+     "E2": 2.32,
+     "E3": 3.75,
+     "T1": 3.91,
+     "T2": 3.14,
+     "T3": 3.02
+    },
     "latency_s": 489
    },
    "tokens": {
@@ -11873,6 +14889,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 453
    },
    "tokens": {
@@ -11924,6 +14953,19 @@
     "aesthetic": 3.18,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.24,
+    "signals": {
+     "A1": 3.05,
+     "A2": 3.32,
+     "A3": 2.59,
+     "A4": 3.2,
+     "E1": 2.74,
+     "E2": 2.89,
+     "E3": 3.51,
+     "T1": 3.37,
+     "T2": 3.14,
+     "T3": 2.65
+    },
     "latency_s": 249
    },
    "tokens": {
@@ -11975,6 +15017,19 @@
     "aesthetic": 3.09,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.49,
+    "signals": {
+     "A1": 3.32,
+     "A2": 3.22,
+     "A3": 3.33,
+     "A4": 3.41,
+     "E1": 3.55,
+     "E2": 2.65,
+     "E3": 3.85,
+     "T1": 3.1,
+     "T2": 3.41,
+     "T3": 3.28
+    },
     "latency_s": 427
    },
    "tokens": {
@@ -12026,6 +15081,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 862
    },
    "tokens": {
@@ -12077,6 +15145,19 @@
     "aesthetic": 3.31,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.8,
+    "signals": {
+     "A1": 3.41,
+     "A2": 3.65,
+     "A3": 3.15,
+     "A4": 3.49,
+     "E1": 3.68,
+     "E2": 2.82,
+     "E3": 3.29,
+     "T1": 3.16,
+     "T2": 3.37,
+     "T3": 2.41
+    },
     "latency_s": 337
    },
    "tokens": {
@@ -12128,6 +15209,19 @@
     "aesthetic": 3.66,
     "compliant": false,
     "iterations_to_first_render": 4,
+    "weighted_score": 2.5,
+    "signals": {
+     "A1": 3.12,
+     "A2": 2.98,
+     "A3": 3.25,
+     "A4": 3.08,
+     "E1": 3.03,
+     "E2": 2.78,
+     "E3": 3.5,
+     "T1": 3.97,
+     "T2": 3.06,
+     "T3": 3.11
+    },
     "latency_s": 587
    },
    "tokens": {
@@ -12179,6 +15273,19 @@
     "aesthetic": 3.68,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.54,
+    "signals": {
+     "A1": 3.69,
+     "A2": 3.14,
+     "A3": 3.58,
+     "A4": 3,
+     "E1": 3.22,
+     "E2": 2.82,
+     "E3": 3.93,
+     "T1": 3.63,
+     "T2": 2.77,
+     "T3": 2.66
+    },
     "latency_s": 609
    },
    "tokens": {
@@ -12230,6 +15337,19 @@
     "aesthetic": 3.55,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.48,
+    "signals": {
+     "A1": 2.96,
+     "A2": 3.59,
+     "A3": 3.38,
+     "A4": 3.13,
+     "E1": 3.47,
+     "E2": 2.59,
+     "E3": 3.42,
+     "T1": 3.39,
+     "T2": 2.89,
+     "T3": 3.4
+    },
     "latency_s": 588
    },
    "tokens": {
@@ -12281,6 +15401,19 @@
     "aesthetic": 3.73,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.43,
+    "signals": {
+     "A1": 3.59,
+     "A2": 3.56,
+     "A3": 2.64,
+     "A4": 3.52,
+     "E1": 3.14,
+     "E2": 2.59,
+     "E3": 3.75,
+     "T1": 3.35,
+     "T2": 3.4,
+     "T3": 3.26
+    },
     "latency_s": 762
    },
    "tokens": {
@@ -12332,6 +15465,19 @@
     "aesthetic": 3.8,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.41,
+    "signals": {
+     "A1": 3.34,
+     "A2": 3.66,
+     "A3": 3.31,
+     "A4": 3.36,
+     "E1": 3.54,
+     "E2": 2.48,
+     "E3": 3.35,
+     "T1": 3.71,
+     "T2": 3.08,
+     "T3": 2.81
+    },
     "latency_s": 588
    },
    "tokens": {
@@ -12383,6 +15529,19 @@
     "aesthetic": 3.23,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.35,
+    "signals": {
+     "A1": 3.19,
+     "A2": 3.12,
+     "A3": 3.3,
+     "A4": 2.92,
+     "E1": 3.51,
+     "E2": 3.23,
+     "E3": 3.21,
+     "T1": 3.04,
+     "T2": 2.97,
+     "T3": 2.85
+    },
     "latency_s": 835
    },
    "tokens": {
@@ -12434,6 +15593,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 359
    },
    "tokens": {
@@ -12485,6 +15657,19 @@
     "aesthetic": 3.17,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.73,
+    "signals": {
+     "A1": 3.47,
+     "A2": 2.94,
+     "A3": 3.5,
+     "A4": 2.9,
+     "E1": 3.42,
+     "E2": 3.17,
+     "E3": 3.24,
+     "T1": 3.28,
+     "T2": 2.64,
+     "T3": 2.66
+    },
     "latency_s": 830
    },
    "tokens": {
@@ -12536,6 +15721,19 @@
     "aesthetic": 3.6,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.91,
+    "signals": {
+     "A1": 3.1,
+     "A2": 3.61,
+     "A3": 3.55,
+     "A4": 3.34,
+     "E1": 3.64,
+     "E2": 3.46,
+     "E3": 3.31,
+     "T1": 3.84,
+     "T2": 3.42,
+     "T3": 3.07
+    },
     "latency_s": 719
    },
    "tokens": {
@@ -12587,6 +15785,19 @@
     "aesthetic": 3.73,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.89,
+    "signals": {
+     "A1": 3.34,
+     "A2": 3.73,
+     "A3": 2.8,
+     "A4": 3.56,
+     "E1": 3.09,
+     "E2": 3.49,
+     "E3": 3.85,
+     "T1": 3.63,
+     "T2": 3.16,
+     "T3": 3.27
+    },
     "latency_s": 631
    },
    "tokens": {
@@ -12638,6 +15849,19 @@
     "aesthetic": 3.7,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.88,
+    "signals": {
+     "A1": 3.26,
+     "A2": 3.1,
+     "A3": 2.97,
+     "A4": 3.56,
+     "E1": 3.18,
+     "E2": 3.48,
+     "E3": 3.87,
+     "T1": 3.53,
+     "T2": 3.44,
+     "T3": 3.7
+    },
     "latency_s": 507
    },
    "tokens": {
@@ -12689,6 +15913,19 @@
     "aesthetic": 3.84,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.82,
+    "signals": {
+     "A1": 3.55,
+     "A2": 3.77,
+     "A3": 3.08,
+     "A4": 3.54,
+     "E1": 3.56,
+     "E2": 2.68,
+     "E3": 3.47,
+     "T1": 3.11,
+     "T2": 3.46,
+     "T3": 2.47
+    },
     "latency_s": 321
    },
    "tokens": {
@@ -12740,6 +15977,19 @@
     "aesthetic": 3.68,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.27,
+     "A2": 2.93,
+     "A3": 3.49,
+     "A4": 2.89,
+     "E1": 3.05,
+     "E2": 2.47,
+     "E3": 3.33,
+     "T1": 3.98,
+     "T2": 3.19,
+     "T3": 3.3
+    },
     "latency_s": 400
    },
    "tokens": {
@@ -12791,6 +16041,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 884
    },
    "tokens": {
@@ -12842,6 +16105,19 @@
     "aesthetic": 3.16,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.46,
+    "signals": {
+     "A1": 3.3,
+     "A2": 3.36,
+     "A3": 2.87,
+     "A4": 3.06,
+     "E1": 2.78,
+     "E2": 2.95,
+     "E3": 3.82,
+     "T1": 3.1,
+     "T2": 3.16,
+     "T3": 3.49
+    },
     "latency_s": 460
    },
    "tokens": {
@@ -12893,6 +16169,19 @@
     "aesthetic": 3.26,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.64,
+    "signals": {
+     "A1": 3.02,
+     "A2": 3.79,
+     "A3": 2.65,
+     "A4": 3.3,
+     "E1": 3.53,
+     "E2": 3.45,
+     "E3": 3.93,
+     "T1": 2.92,
+     "T2": 3.23,
+     "T3": 2.92
+    },
     "latency_s": 752
    },
    "tokens": {
@@ -12944,6 +16233,19 @@
     "aesthetic": 3.59,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.46,
+    "signals": {
+     "A1": 2.9,
+     "A2": 3.22,
+     "A3": 2.77,
+     "A4": 2.93,
+     "E1": 2.87,
+     "E2": 3.45,
+     "E3": 3.61,
+     "T1": 3.35,
+     "T2": 3.66,
+     "T3": 2.66
+    },
     "latency_s": 599
    },
    "tokens": {
@@ -12995,6 +16297,19 @@
     "aesthetic": 3.52,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.34,
+    "signals": {
+     "A1": 3.1,
+     "A2": 3.08,
+     "A3": 3.6,
+     "A4": 2.85,
+     "E1": 2.72,
+     "E2": 2.42,
+     "E3": 3.16,
+     "T1": 3.13,
+     "T2": 3.43,
+     "T3": 3.4
+    },
     "latency_s": 589
    },
    "tokens": {
@@ -13046,6 +16361,19 @@
     "aesthetic": 3.06,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.49,
+    "signals": {
+     "A1": 3.55,
+     "A2": 2.96,
+     "A3": 2.92,
+     "A4": 3.39,
+     "E1": 2.85,
+     "E2": 2.28,
+     "E3": 3.58,
+     "T1": 3.74,
+     "T2": 3.61,
+     "T3": 3.4
+    },
     "latency_s": 712
    },
    "tokens": {
@@ -13097,6 +16425,19 @@
     "aesthetic": 3.69,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.52,
+    "signals": {
+     "A1": 3.38,
+     "A2": 3.65,
+     "A3": 3.65,
+     "A4": 3.16,
+     "E1": 3.64,
+     "E2": 2.59,
+     "E3": 3.94,
+     "T1": 3.52,
+     "T2": 3.03,
+     "T3": 2.99
+    },
     "latency_s": 399
    },
    "tokens": {
@@ -13148,6 +16489,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 817
    },
    "tokens": {
@@ -13199,6 +16553,19 @@
     "aesthetic": 3.12,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.33,
+    "signals": {
+     "A1": 3.3,
+     "A2": 3.33,
+     "A3": 2.96,
+     "A4": 2.99,
+     "E1": 3.08,
+     "E2": 2.81,
+     "E3": 3.63,
+     "T1": 3.25,
+     "T2": 2.58,
+     "T3": 3.42
+    },
     "latency_s": 392
    },
    "tokens": {
@@ -13250,6 +16617,19 @@
     "aesthetic": 3.05,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.46,
+    "signals": {
+     "A1": 3.5,
+     "A2": 2.93,
+     "A3": 3.58,
+     "A4": 2.94,
+     "E1": 3.23,
+     "E2": 3.16,
+     "E3": 3.45,
+     "T1": 3.83,
+     "T2": 2.77,
+     "T3": 3.61
+    },
     "latency_s": 455
    },
    "tokens": {
@@ -13301,6 +16681,19 @@
     "aesthetic": 3.07,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.76,
+    "signals": {
+     "A1": 3.44,
+     "A2": 3.34,
+     "A3": 3.06,
+     "A4": 2.94,
+     "E1": 3,
+     "E2": 3.42,
+     "E3": 3.61,
+     "T1": 2.89,
+     "T2": 2.91,
+     "T3": 3.01
+    },
     "latency_s": 660
    },
    "tokens": {
@@ -13352,6 +16745,19 @@
     "aesthetic": 3.8,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.69,
+    "signals": {
+     "A1": 3.51,
+     "A2": 3.19,
+     "A3": 3.26,
+     "A4": 2.93,
+     "E1": 3.01,
+     "E2": 2.33,
+     "E3": 3.44,
+     "T1": 4,
+     "T2": 3.01,
+     "T3": 3.27
+    },
     "latency_s": 369
    },
    "tokens": {
@@ -13403,6 +16809,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 586
    },
    "tokens": {
@@ -13454,6 +16873,19 @@
     "aesthetic": 3.03,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.51,
+    "signals": {
+     "A1": 2.96,
+     "A2": 3.13,
+     "A3": 2.68,
+     "A4": 3.6,
+     "E1": 2.81,
+     "E2": 3.46,
+     "E3": 3.65,
+     "T1": 3.23,
+     "T2": 3.77,
+     "T3": 3.28
+    },
     "latency_s": 377
    },
    "tokens": {
@@ -13505,6 +16937,19 @@
     "aesthetic": 3.58,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.4,
+    "signals": {
+     "A1": 3.1,
+     "A2": 2.92,
+     "A3": 3.51,
+     "A4": 2.95,
+     "E1": 3.29,
+     "E2": 3.2,
+     "E3": 3.44,
+     "T1": 3.58,
+     "T2": 3.52,
+     "T3": 2.54
+    },
     "latency_s": 341
    },
    "tokens": {
@@ -13556,6 +17001,19 @@
     "aesthetic": 3.76,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.23,
+    "signals": {
+     "A1": 2.95,
+     "A2": 3.08,
+     "A3": 2.84,
+     "A4": 3.1,
+     "E1": 3.22,
+     "E2": 2.36,
+     "E3": 3.44,
+     "T1": 3.74,
+     "T2": 2.82,
+     "T3": 2.85
+    },
     "latency_s": 474
    },
    "tokens": {
@@ -13607,6 +17065,19 @@
     "aesthetic": 3.29,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.4,
+    "signals": {
+     "A1": 3.18,
+     "A2": 3.78,
+     "A3": 3.32,
+     "A4": 3.46,
+     "E1": 2.95,
+     "E2": 2.95,
+     "E3": 3.53,
+     "T1": 3.05,
+     "T2": 2.93,
+     "T3": 2.96
+    },
     "latency_s": 747
    },
    "tokens": {
@@ -13658,6 +17129,19 @@
     "aesthetic": 3.9,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.41,
+    "signals": {
+     "A1": 3.58,
+     "A2": 3.12,
+     "A3": 3.09,
+     "A4": 3.08,
+     "E1": 2.79,
+     "E2": 2.58,
+     "E3": 3.86,
+     "T1": 3.85,
+     "T2": 3.02,
+     "T3": 3.73
+    },
     "latency_s": 738
    },
    "tokens": {
@@ -13709,6 +17193,19 @@
     "aesthetic": 3.61,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.73,
+    "signals": {
+     "A1": 3.04,
+     "A2": 3.01,
+     "A3": 2.81,
+     "A4": 3.48,
+     "E1": 3.59,
+     "E2": 3.15,
+     "E3": 3.2,
+     "T1": 3.21,
+     "T2": 3.46,
+     "T3": 2.62
+    },
     "latency_s": 623
    },
    "tokens": {
@@ -13760,6 +17257,19 @@
     "aesthetic": 3.64,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.78,
+    "signals": {
+     "A1": 3.49,
+     "A2": 3.4,
+     "A3": 3.19,
+     "A4": 2.89,
+     "E1": 3.7,
+     "E2": 3.3,
+     "E3": 3.21,
+     "T1": 3.13,
+     "T2": 2.81,
+     "T3": 2.58
+    },
     "latency_s": 830
    },
    "tokens": {
@@ -13811,6 +17321,19 @@
     "aesthetic": 3.67,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.84,
+    "signals": {
+     "A1": 2.9,
+     "A2": 3.59,
+     "A3": 3.66,
+     "A4": 3.28,
+     "E1": 3.66,
+     "E2": 2.89,
+     "E3": 3.76,
+     "T1": 3.42,
+     "T2": 3.18,
+     "T3": 2.6
+    },
     "latency_s": 632
    },
    "tokens": {
@@ -13862,6 +17385,19 @@
     "aesthetic": 3.89,
     "compliant": false,
     "iterations_to_first_render": 2,
+    "weighted_score": 2.65,
+    "signals": {
+     "A1": 3.29,
+     "A2": 3.74,
+     "A3": 3.4,
+     "A4": 3.51,
+     "E1": 3.2,
+     "E2": 2.84,
+     "E3": 3.68,
+     "T1": 3.16,
+     "T2": 3.58,
+     "T3": 3.3
+    },
     "latency_s": 867
    },
    "tokens": {
@@ -13913,6 +17449,19 @@
     "aesthetic": 3.83,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 2.83,
+     "A2": 3.67,
+     "A3": 2.68,
+     "A4": 3.25,
+     "E1": 2.61,
+     "E2": 3.49,
+     "E3": 3.46,
+     "T1": 3.2,
+     "T2": 3.15,
+     "T3": 2.52
+    },
     "latency_s": 494
    },
    "tokens": {
@@ -13964,6 +17513,19 @@
     "aesthetic": 3.22,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.93,
+    "signals": {
+     "A1": 3.48,
+     "A2": 3.23,
+     "A3": 3.68,
+     "A4": 3.49,
+     "E1": 3.6,
+     "E2": 3.16,
+     "E3": 3.7,
+     "T1": 3.27,
+     "T2": 3.35,
+     "T3": 3.65
+    },
     "latency_s": 600
    },
    "tokens": {
@@ -14015,6 +17577,19 @@
     "aesthetic": 3.78,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.55,
+    "signals": {
+     "A1": 3.06,
+     "A2": 2.93,
+     "A3": 3.6,
+     "A4": 3.26,
+     "E1": 3.29,
+     "E2": 3.25,
+     "E3": 3.78,
+     "T1": 3.55,
+     "T2": 2.67,
+     "T3": 3.5
+    },
     "latency_s": 331
    },
    "tokens": {
@@ -14066,6 +17641,19 @@
     "aesthetic": 3.1,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.41,
+    "signals": {
+     "A1": 3.14,
+     "A2": 3.07,
+     "A3": 3.28,
+     "A4": 2.93,
+     "E1": 3.52,
+     "E2": 2.59,
+     "E3": 3.18,
+     "T1": 3.83,
+     "T2": 3.18,
+     "T3": 2.63
+    },
     "latency_s": 272
    },
    "tokens": {
@@ -14117,6 +17705,19 @@
     "aesthetic": 3.5,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.51,
+    "signals": {
+     "A1": 2.87,
+     "A2": 3.73,
+     "A3": 3.36,
+     "A4": 2.97,
+     "E1": 3.35,
+     "E2": 3.15,
+     "E3": 3.7,
+     "T1": 2.98,
+     "T2": 2.59,
+     "T3": 2.93
+    },
     "latency_s": 922
    },
    "tokens": {
@@ -14168,6 +17769,19 @@
     "aesthetic": 3.15,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.49,
+    "signals": {
+     "A1": 3.4,
+     "A2": 3.35,
+     "A3": 3.18,
+     "A4": 3.38,
+     "E1": 3.12,
+     "E2": 2.99,
+     "E3": 3.27,
+     "T1": 3.86,
+     "T2": 2.69,
+     "T3": 3.47
+    },
     "latency_s": 833
    },
    "tokens": {
@@ -14219,6 +17833,19 @@
     "aesthetic": 3.78,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.39,
+    "signals": {
+     "A1": 2.94,
+     "A2": 3.34,
+     "A3": 3.35,
+     "A4": 3.12,
+     "E1": 2.97,
+     "E2": 2.93,
+     "E3": 3.34,
+     "T1": 3.72,
+     "T2": 3.26,
+     "T3": 2.85
+    },
     "latency_s": 420
    },
    "tokens": {
@@ -14270,6 +17897,19 @@
     "aesthetic": 3.75,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.26,
+    "signals": {
+     "A1": 3.54,
+     "A2": 3.35,
+     "A3": 2.82,
+     "A4": 3.01,
+     "E1": 2.79,
+     "E2": 2.47,
+     "E3": 3.33,
+     "T1": 3.28,
+     "T2": 2.71,
+     "T3": 3.27
+    },
     "latency_s": 684
    },
    "tokens": {
@@ -14321,6 +17961,19 @@
     "aesthetic": 3.85,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.44,
+    "signals": {
+     "A1": 3.03,
+     "A2": 3.81,
+     "A3": 3.35,
+     "A4": 3.11,
+     "E1": 3.27,
+     "E2": 3.4,
+     "E3": 3.41,
+     "T1": 3.16,
+     "T2": 3.6,
+     "T3": 2.5
+    },
     "latency_s": 702
    },
    "tokens": {
@@ -14372,6 +18025,19 @@
     "aesthetic": 3.79,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.29,
+    "signals": {
+     "A1": 2.89,
+     "A2": 2.96,
+     "A3": 2.82,
+     "A4": 3.47,
+     "E1": 2.88,
+     "E2": 2.77,
+     "E3": 3.33,
+     "T1": 3.34,
+     "T2": 3.5,
+     "T3": 3.14
+    },
     "latency_s": 275
    },
    "tokens": {
@@ -14423,6 +18089,19 @@
     "aesthetic": 3.6,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.38,
+    "signals": {
+     "A1": 3.2,
+     "A2": 3.17,
+     "A3": 3.14,
+     "A4": 3.62,
+     "E1": 2.66,
+     "E2": 3.02,
+     "E3": 3.75,
+     "T1": 3.63,
+     "T2": 2.53,
+     "T3": 3.2
+    },
     "latency_s": 386
    },
    "tokens": {
@@ -14474,6 +18153,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 438
    },
    "tokens": {
@@ -14525,6 +18217,19 @@
     "aesthetic": 3.48,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.68,
+    "signals": {
+     "A1": 3.45,
+     "A2": 3.78,
+     "A3": 2.85,
+     "A4": 3.17,
+     "E1": 3.28,
+     "E2": 2.32,
+     "E3": 3.26,
+     "T1": 3.36,
+     "T2": 3.16,
+     "T3": 2.51
+    },
     "latency_s": 507
    },
    "tokens": {
@@ -14576,6 +18281,19 @@
     "aesthetic": 3.55,
     "compliant": false,
     "iterations_to_first_render": 4,
+    "weighted_score": 2.61,
+    "signals": {
+     "A1": 3.64,
+     "A2": 3.83,
+     "A3": 3.44,
+     "A4": 3.21,
+     "E1": 3.52,
+     "E2": 2.48,
+     "E3": 3.28,
+     "T1": 3.09,
+     "T2": 3.12,
+     "T3": 3.55
+    },
     "latency_s": 646
    },
    "tokens": {
@@ -14627,6 +18345,19 @@
     "aesthetic": 3.39,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.38,
+    "signals": {
+     "A1": 2.89,
+     "A2": 3.75,
+     "A3": 3.31,
+     "A4": 3.05,
+     "E1": 2.96,
+     "E2": 2.9,
+     "E3": 3.4,
+     "T1": 3.11,
+     "T2": 2.78,
+     "T3": 2.61
+    },
     "latency_s": 487
    },
    "tokens": {
@@ -14678,6 +18409,19 @@
     "aesthetic": 3.23,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.49,
+    "signals": {
+     "A1": 3.07,
+     "A2": 3.45,
+     "A3": 3.01,
+     "A4": 3.42,
+     "E1": 2.97,
+     "E2": 3.05,
+     "E3": 3.66,
+     "T1": 3.83,
+     "T2": 2.91,
+     "T3": 2.89
+    },
     "latency_s": 362
    },
    "tokens": {
@@ -14729,6 +18473,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 780
    },
    "tokens": {
@@ -14780,6 +18537,19 @@
     "aesthetic": 3.88,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.34,
+    "signals": {
+     "A1": 3.01,
+     "A2": 3.75,
+     "A3": 3.48,
+     "A4": 3.19,
+     "E1": 2.91,
+     "E2": 2.51,
+     "E3": 3.49,
+     "T1": 3.51,
+     "T2": 3.62,
+     "T3": 2.56
+    },
     "latency_s": 248
    },
    "tokens": {
@@ -14831,6 +18601,19 @@
     "aesthetic": 3.11,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.23,
+    "signals": {
+     "A1": 3.13,
+     "A2": 3.09,
+     "A3": 3.12,
+     "A4": 3.63,
+     "E1": 2.69,
+     "E2": 2.34,
+     "E3": 3.6,
+     "T1": 3.06,
+     "T2": 2.9,
+     "T3": 2.88
+    },
     "latency_s": 370
    },
    "tokens": {
@@ -14882,6 +18665,19 @@
     "aesthetic": 3.16,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.37,
+    "signals": {
+     "A1": 3.69,
+     "A2": 2.94,
+     "A3": 3.14,
+     "A4": 2.9,
+     "E1": 3.22,
+     "E2": 2.9,
+     "E3": 3.16,
+     "T1": 3.68,
+     "T2": 3.13,
+     "T3": 3.3
+    },
     "latency_s": 593
    },
    "tokens": {
@@ -14933,6 +18729,19 @@
     "aesthetic": 3.15,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.66,
+    "signals": {
+     "A1": 3.52,
+     "A2": 3.53,
+     "A3": 2.79,
+     "A4": 3.12,
+     "E1": 2.9,
+     "E2": 2.55,
+     "E3": 3.55,
+     "T1": 3.61,
+     "T2": 2.61,
+     "T3": 2.46
+    },
     "latency_s": 700
    },
    "tokens": {
@@ -14984,6 +18793,19 @@
     "aesthetic": 3.12,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.74,
+    "signals": {
+     "A1": 2.86,
+     "A2": 3.11,
+     "A3": 3.45,
+     "A4": 2.92,
+     "E1": 2.92,
+     "E2": 3.05,
+     "E3": 3.78,
+     "T1": 3.87,
+     "T2": 2.86,
+     "T3": 3.45
+    },
     "latency_s": 584
    },
    "tokens": {
@@ -15035,6 +18857,19 @@
     "aesthetic": 3.43,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.61,
+    "signals": {
+     "A1": 3.21,
+     "A2": 3.05,
+     "A3": 2.67,
+     "A4": 3.05,
+     "E1": 2.81,
+     "E2": 2.91,
+     "E3": 3.31,
+     "T1": 3.15,
+     "T2": 3.24,
+     "T3": 2.74
+    },
     "latency_s": 772
    },
    "tokens": {
@@ -15086,6 +18921,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 619
    },
    "tokens": {
@@ -15137,6 +18985,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 906
    },
    "tokens": {
@@ -15188,6 +19049,19 @@
     "aesthetic": 3.52,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.74,
+    "signals": {
+     "A1": 3.2,
+     "A2": 3.79,
+     "A3": 2.87,
+     "A4": 3.19,
+     "E1": 3.01,
+     "E2": 2.5,
+     "E3": 3.76,
+     "T1": 3.53,
+     "T2": 3.25,
+     "T3": 3.35
+    },
     "latency_s": 844
    },
    "tokens": {
@@ -15239,6 +19113,19 @@
     "aesthetic": 3.38,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.52,
+    "signals": {
+     "A1": 3.65,
+     "A2": 3.68,
+     "A3": 2.58,
+     "A4": 3.28,
+     "E1": 2.88,
+     "E2": 3.29,
+     "E3": 3.19,
+     "T1": 3.58,
+     "T2": 3.51,
+     "T3": 3.09
+    },
     "latency_s": 803
    },
    "tokens": {
@@ -15290,6 +19177,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 572
    },
    "tokens": {
@@ -15341,6 +19241,19 @@
     "aesthetic": 3.19,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.38,
+    "signals": {
+     "A1": 3.54,
+     "A2": 3.32,
+     "A3": 3.61,
+     "A4": 3.27,
+     "E1": 2.94,
+     "E2": 2.45,
+     "E3": 3.18,
+     "T1": 3,
+     "T2": 3.45,
+     "T3": 3.35
+    },
     "latency_s": 369
    },
    "tokens": {
@@ -15392,6 +19305,19 @@
     "aesthetic": 3.76,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.64,
+    "signals": {
+     "A1": 2.9,
+     "A2": 3.14,
+     "A3": 3.46,
+     "A4": 3.1,
+     "E1": 3.52,
+     "E2": 3.17,
+     "E3": 3.82,
+     "T1": 3.63,
+     "T2": 3.53,
+     "T3": 3.3
+    },
     "latency_s": 653
    },
    "tokens": {
@@ -15443,6 +19369,19 @@
     "aesthetic": 3.17,
     "compliant": true,
     "iterations_to_first_render": 2,
+    "weighted_score": 3.23,
+    "signals": {
+     "A1": 3.58,
+     "A2": 3.4,
+     "A3": 2.96,
+     "A4": 3.3,
+     "E1": 2.76,
+     "E2": 2.82,
+     "E3": 3.23,
+     "T1": 2.88,
+     "T2": 2.59,
+     "T3": 3.31
+    },
     "latency_s": 386
    },
    "tokens": {
@@ -15494,6 +19433,19 @@
     "aesthetic": 3.9,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.36,
+    "signals": {
+     "A1": 3.63,
+     "A2": 3.13,
+     "A3": 3.15,
+     "A4": 2.88,
+     "E1": 3.11,
+     "E2": 3.47,
+     "E3": 3.38,
+     "T1": 3.38,
+     "T2": 3.19,
+     "T3": 2.77
+    },
     "latency_s": 268
    },
    "tokens": {
@@ -15545,6 +19497,19 @@
     "aesthetic": 3.02,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.34,
+    "signals": {
+     "A1": 2.94,
+     "A2": 2.92,
+     "A3": 3.39,
+     "A4": 3.23,
+     "E1": 2.65,
+     "E2": 2.79,
+     "E3": 3.41,
+     "T1": 3.77,
+     "T2": 3.34,
+     "T3": 3.24
+    },
     "latency_s": 630
    },
    "tokens": {
@@ -15596,6 +19561,19 @@
     "aesthetic": 3.48,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.5,
+    "signals": {
+     "A1": 3.18,
+     "A2": 3.21,
+     "A3": 3.22,
+     "A4": 3.37,
+     "E1": 2.93,
+     "E2": 3.06,
+     "E3": 3.3,
+     "T1": 3.81,
+     "T2": 3.76,
+     "T3": 3.67
+    },
     "latency_s": 680
    },
    "tokens": {
@@ -15647,6 +19625,19 @@
     "aesthetic": 3.38,
     "compliant": true,
     "iterations_to_first_render": 4,
+    "weighted_score": 3.4,
+    "signals": {
+     "A1": 3.02,
+     "A2": 3.66,
+     "A3": 2.59,
+     "A4": 3.46,
+     "E1": 3.21,
+     "E2": 3.03,
+     "E3": 3.91,
+     "T1": 3.1,
+     "T2": 3.3,
+     "T3": 2.76
+    },
     "latency_s": 291
    },
    "tokens": {
@@ -15698,6 +19689,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 570
    },
    "tokens": {
@@ -15749,6 +19753,19 @@
     "aesthetic": 3.06,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.64,
+    "signals": {
+     "A1": 3.13,
+     "A2": 3.18,
+     "A3": 2.89,
+     "A4": 2.88,
+     "E1": 3.01,
+     "E2": 2.87,
+     "E3": 3.48,
+     "T1": 2.9,
+     "T2": 2.62,
+     "T3": 3.36
+    },
     "latency_s": 570
    },
    "tokens": {
@@ -15800,6 +19817,19 @@
     "aesthetic": 1,
     "compliant": true,
     "iterations_to_first_render": 5,
+    "weighted_score": 1,
+    "signals": {
+     "A1": 1,
+     "A2": 1,
+     "A3": 1,
+     "A4": 1,
+     "E1": 1,
+     "E2": 1,
+     "E3": 1,
+     "T1": 1,
+     "T2": 1,
+     "T3": 1
+    },
     "latency_s": 841
    },
    "tokens": {
@@ -15851,6 +19881,19 @@
     "aesthetic": 3.09,
     "compliant": true,
     "iterations_to_first_render": 3,
+    "weighted_score": 3.33,
+    "signals": {
+     "A1": 3.53,
+     "A2": 3.65,
+     "A3": 3.35,
+     "A4": 2.86,
+     "E1": 2.71,
+     "E2": 2.4,
+     "E3": 3.24,
+     "T1": 3.1,
+     "T2": 2.65,
+     "T3": 3.51
+    },
     "latency_s": 488
    },
    "tokens": {
@@ -15902,6 +19945,19 @@
     "aesthetic": 3.88,
     "compliant": true,
     "iterations_to_first_render": 1,
+    "weighted_score": 3.41,
+    "signals": {
+     "A1": 2.84,
+     "A2": 3.69,
+     "A3": 2.83,
+     "A4": 2.97,
+     "E1": 3.48,
+     "E2": 2.44,
+     "E3": 3.43,
+     "T1": 3.19,
+     "T2": 3.76,
+     "T3": 2.83
+    },
     "latency_s": 833
    },
    "tokens": {

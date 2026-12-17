@@ -15,10 +15,23 @@
    "rebuild_rate": 0.909,
    "compliance_rate": 0.958,
    "aesthetic": 4.24,
+   "signals": {
+    "A1": 3.59,
+    "A2": 3.78,
+    "A3": 3.66,
+    "A4": 3.7,
+    "E1": 3.51,
+    "E2": 3.26,
+    "E3": 4.04,
+    "T1": 3.94,
+    "T2": 3.52,
+    "T3": 3.47
+   },
    "motion_density": 4.08,
    "static_second_ratio": 0.19,
    "dead_frame_rate": 0.08,
    "ocr_coverage": 0.96,
+   "weighted_score": 3.84,
    "pass_rate": 0.875,
    "cost_per_run": 2.9513,
    "cost_per_pass": 3.373,
@@ -38,10 +51,23 @@
    "rebuild_rate": 0.87,
    "compliance_rate": 0.917,
    "aesthetic": 4.16,
+   "signals": {
+    "A1": 3.57,
+    "A2": 3.72,
+    "A3": 3.59,
+    "A4": 3.67,
+    "E1": 3.58,
+    "E2": 3.19,
+    "E3": 3.99,
+    "T1": 3.86,
+    "T2": 3.66,
+    "T3": 3.46
+   },
    "motion_density": 4.15,
    "static_second_ratio": 0.207,
    "dead_frame_rate": 0.65,
    "ocr_coverage": 0.956,
+   "weighted_score": 3.76,
    "pass_rate": 0.875,
    "cost_per_run": 2.9567,
    "cost_per_pass": 3.379,
@@ -61,10 +87,23 @@
    "rebuild_rate": 0.818,
    "compliance_rate": 0.958,
    "aesthetic": 4.2,
+   "signals": {
+    "A1": 3.59,
+    "A2": 3.78,
+    "A3": 3.51,
+    "A4": 3.74,
+    "E1": 3.56,
+    "E2": 3.26,
+    "E3": 3.88,
+    "T1": 3.75,
+    "T2": 3.6,
+    "T3": 3.53
+   },
    "motion_density": 4.11,
    "static_second_ratio": 0.2,
    "dead_frame_rate": 0.62,
    "ocr_coverage": 0.953,
+   "weighted_score": 3.8,
    "pass_rate": 0.875,
    "cost_per_run": 1.5045,
    "cost_per_pass": 1.7194,
@@ -84,10 +123,23 @@
    "rebuild_rate": 0.95,
    "compliance_rate": 0.958,
    "aesthetic": 4.17,
+   "signals": {
+    "A1": 3.72,
+    "A2": 3.72,
+    "A3": 3.51,
+    "A4": 3.61,
+    "E1": 3.42,
+    "E2": 3.12,
+    "E3": 3.91,
+    "T1": 3.94,
+    "T2": 3.57,
+    "T3": 3.46
+   },
    "motion_density": 4.15,
    "static_second_ratio": 0.203,
    "dead_frame_rate": 0.45,
    "ocr_coverage": 0.956,
+   "weighted_score": 3.76,
    "pass_rate": 0.792,
    "cost_per_run": 0.3803,
    "cost_per_pass": 0.4803,
@@ -107,10 +159,23 @@
    "rebuild_rate": 0.947,
    "compliance_rate": 0.958,
    "aesthetic": 3.85,
+   "signals": {
+    "A1": 3.49,
+    "A2": 3.52,
+    "A3": 3.31,
+    "A4": 3.55,
+    "E1": 3.3,
+    "E2": 2.99,
+    "E3": 3.71,
+    "T1": 3.66,
+    "T2": 3.47,
+    "T3": 3.24
+   },
    "motion_density": 3.88,
    "static_second_ratio": 0.212,
    "dead_frame_rate": 0.38,
    "ocr_coverage": 0.949,
+   "weighted_score": 3.61,
    "pass_rate": 0.75,
    "cost_per_run": 1.6178,
    "cost_per_pass": 2.1571,
@@ -130,10 +195,23 @@
    "rebuild_rate": 0.8,
    "compliance_rate": 1,
    "aesthetic": 3.82,
+   "signals": {
+    "A1": 3.42,
+    "A2": 3.5,
+    "A3": 3.37,
+    "A4": 3.37,
+    "E1": 3.35,
+    "E2": 3.03,
+    "E3": 3.8,
+    "T1": 3.59,
+    "T2": 3.33,
+    "T3": 3.12
+   },
    "motion_density": 3.81,
    "static_second_ratio": 0.199,
    "dead_frame_rate": 0.18,
    "ocr_coverage": 0.957,
+   "weighted_score": 3.69,
    "pass_rate": 0.625,
    "cost_per_run": 0.7833,
    "cost_per_pass": 1.2533,
@@ -153,10 +231,23 @@
    "rebuild_rate": 0.905,
    "compliance_rate": 1,
    "aesthetic": 3.84,
+   "signals": {
+    "A1": 3.5,
+    "A2": 3.58,
+    "A3": 3.49,
+    "A4": 3.45,
+    "E1": 3.42,
+    "E2": 3,
+    "E3": 3.82,
+    "T1": 3.62,
+    "T2": 3.37,
+    "T3": 3.32
+   },
    "motion_density": 3.81,
    "static_second_ratio": 0.215,
    "dead_frame_rate": 0.65,
    "ocr_coverage": 0.947,
+   "weighted_score": 3.72,
    "pass_rate": 0.875,
    "cost_per_run": 1.1256,
    "cost_per_pass": 1.2864,
@@ -176,10 +267,23 @@
    "rebuild_rate": 0.632,
    "compliance_rate": 0.917,
    "aesthetic": 3.91,
+   "signals": {
+    "A1": 3.37,
+    "A2": 3.49,
+    "A3": 3.47,
+    "A4": 3.51,
+    "E1": 3.41,
+    "E2": 3.07,
+    "E3": 3.81,
+    "T1": 3.62,
+    "T2": 3.28,
+    "T3": 3.28
+   },
    "motion_density": 3.8,
    "static_second_ratio": 0.219,
    "dead_frame_rate": 0.49,
    "ocr_coverage": 0.944,
+   "weighted_score": 3.63,
    "pass_rate": 0.75,
    "cost_per_run": 0.7616,
    "cost_per_pass": 1.0154,
@@ -199,10 +303,23 @@
    "rebuild_rate": 0.684,
    "compliance_rate": 0.875,
    "aesthetic": 3.91,
+   "signals": {
+    "A1": 3.49,
+    "A2": 3.62,
+    "A3": 3.32,
+    "A4": 3.46,
+    "E1": 3.3,
+    "E2": 3.19,
+    "E3": 3.69,
+    "T1": 3.59,
+    "T2": 3.39,
+    "T3": 3.16
+   },
    "motion_density": 3.87,
    "static_second_ratio": 0.205,
    "dead_frame_rate": 0.36,
    "ocr_coverage": 0.958,
+   "weighted_score": 3.56,
    "pass_rate": 0.708,
    "cost_per_run": 0.3888,
    "cost_per_pass": 0.5488,
@@ -222,10 +339,23 @@
    "rebuild_rate": 0.889,
    "compliance_rate": 0.917,
    "aesthetic": 3.46,
+   "signals": {
+    "A1": 3.26,
+    "A2": 3.34,
+    "A3": 3.18,
+    "A4": 3.2,
+    "E1": 3.19,
+    "E2": 2.67,
+    "E3": 3.62,
+    "T1": 3.37,
+    "T2": 3.06,
+    "T3": 2.95
+   },
    "motion_density": 3.48,
    "static_second_ratio": 0.237,
    "dead_frame_rate": 0.3,
    "ocr_coverage": 0.949,
+   "weighted_score": 3.44,
    "pass_rate": 0.708,
    "cost_per_run": 0.5551,
    "cost_per_pass": 0.7836,
@@ -245,10 +375,23 @@
    "rebuild_rate": 0.85,
    "compliance_rate": 1,
    "aesthetic": 3.44,
+   "signals": {
+    "A1": 3.3,
+    "A2": 3.32,
+    "A3": 3.13,
+    "A4": 3.18,
+    "E1": 3.18,
+    "E2": 2.97,
+    "E3": 3.56,
+    "T1": 3.42,
+    "T2": 3.2,
+    "T3": 3.14
+   },
    "motion_density": 3.4,
    "static_second_ratio": 0.232,
    "dead_frame_rate": 0.07,
    "ocr_coverage": 0.961,
+   "weighted_score": 3.59,
    "pass_rate": 0.833,
    "cost_per_run": 0.0919,
    "cost_per_pass": 0.1103,
@@ -268,10 +411,23 @@
    "rebuild_rate": 0.957,
    "compliance_rate": 0.917,
    "aesthetic": 3.58,
+   "signals": {
+    "A1": 3.17,
+    "A2": 3.39,
+    "A3": 3.2,
+    "A4": 3.23,
+    "E1": 3.18,
+    "E2": 2.92,
+    "E3": 3.48,
+    "T1": 3.41,
+    "T2": 3.07,
+    "T3": 2.97
+   },
    "motion_density": 3.4,
    "static_second_ratio": 0.222,
    "dead_frame_rate": 0.26,
    "ocr_coverage": 0.941,
+   "weighted_score": 3.43,
    "pass_rate": 0.875,
    "cost_per_run": 0.2384,
    "cost_per_pass": 0.2724,
@@ -291,10 +447,23 @@
    "rebuild_rate": 0.889,
    "compliance_rate": 1,
    "aesthetic": 3.37,
+   "signals": {
+    "A1": 3.25,
+    "A2": 3.35,
+    "A3": 3.09,
+    "A4": 3.14,
+    "E1": 2.98,
+    "E2": 2.81,
+    "E3": 3.46,
+    "T1": 3.38,
+    "T2": 3.18,
+    "T3": 3.11
+   },
    "motion_density": 3.38,
    "static_second_ratio": 0.22,
    "dead_frame_rate": 0.25,
    "ocr_coverage": 0.957,
+   "weighted_score": 3.47,
    "pass_rate": 0.75,
    "cost_per_run": 0.0393,
    "cost_per_pass": 0.0524,
@@ -318,78 +487,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 4.22,
+     "weighted": 3.75,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.42,
+     "weighted": 3.67,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 4.32,
+     "weighted": 3.83,
      "pass": 2,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 4.32,
+     "weighted": 3.63,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 3.65,
+     "weighted": 3.57,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 3.79,
+     "weighted": 3.46,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 3.84,
+     "weighted": 3.59,
      "pass": 2,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 3.96,
+     "weighted": 3.54,
      "pass": 2,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 3.92,
+     "weighted": 3.6,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 2.42,
+     "weighted": 2.19,
      "pass": 1,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 3.76,
+     "weighted": 3.42,
      "pass": 2,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.67,
+     "weighted": 3.31,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 2.44,
+     "weighted": 2.17,
      "pass": 1,
      "n": 2
     }
@@ -410,78 +592,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 4.51,
+     "weighted": 3.65,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.16,
+     "weighted": 3.84,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 3.96,
+     "weighted": 3.82,
      "pass": 2,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 3.99,
+     "weighted": 3.63,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 3.54,
+     "weighted": 3.58,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 1,
+     "weighted": 1,
      "pass": 0,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 4,
+     "weighted": 3.58,
      "pass": 2,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 2.56,
+     "weighted": 2.33,
      "pass": 1,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 3.73,
+     "weighted": 3.58,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 3.3,
+     "weighted": 3.3,
      "pass": 2,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 2.12,
+     "weighted": 2.17,
      "pass": 1,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.59,
+     "weighted": 3.41,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 3.13,
+     "weighted": 3.3,
      "pass": 2,
      "n": 2
     }
@@ -502,78 +697,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 4.17,
+     "weighted": 4.12,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.06,
+     "weighted": 3.39,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 2.58,
+     "weighted": 2.46,
      "pass": 1,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 4.04,
+     "weighted": 4,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 3.75,
+     "weighted": 3.9,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 2.58,
+     "weighted": 2.5,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 2.58,
+     "weighted": 2.45,
      "pass": 1,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 4.08,
+     "weighted": 3.39,
      "pass": 1,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 2.48,
+     "weighted": 1.77,
      "pass": 0,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 2.01,
+     "weighted": 2.35,
      "pass": 1,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 3.38,
+     "weighted": 3.82,
      "pass": 2,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.63,
+     "weighted": 3.75,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 3.13,
+     "weighted": 3.7,
      "pass": 2,
      "n": 2
     }
@@ -594,78 +802,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 4.33,
+     "weighted": 4.04,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 2.38,
+     "weighted": 2.51,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 4,
+     "weighted": 3.47,
      "pass": 1,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 4.28,
+     "weighted": 4.02,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 4.15,
+     "weighted": 3.92,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 3.43,
+     "weighted": 3.76,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 4.25,
+     "weighted": 3.87,
      "pass": 2,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 2.3,
+     "weighted": 2.41,
      "pass": 1,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 1,
+     "weighted": 1,
      "pass": 0,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 2.31,
+     "weighted": 2.33,
      "pass": 1,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 3.71,
+     "weighted": 3.88,
      "pass": 2,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.78,
+     "weighted": 3.25,
      "pass": 1,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 2.21,
+     "weighted": 2.3,
      "pass": 1,
      "n": 2
     }
@@ -686,78 +907,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 3.85,
+     "weighted": 4.04,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.48,
+     "weighted": 4.05,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 4.34,
+     "weighted": 3.97,
      "pass": 2,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 2.74,
+     "weighted": 2.58,
      "pass": 1,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 2.54,
+     "weighted": 1.88,
      "pass": 0,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 2.2,
+     "weighted": 2.46,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 2.31,
+     "weighted": 2.52,
      "pass": 1,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 3.88,
+     "weighted": 3.86,
      "pass": 2,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 4.12,
+     "weighted": 3.28,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 3.48,
+     "weighted": 3.75,
      "pass": 2,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 3.76,
+     "weighted": 3.75,
      "pass": 2,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.53,
+     "weighted": 3.81,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 2.26,
+     "weighted": 2.37,
      "pass": 1,
      "n": 2
     }
@@ -778,78 +1012,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 3.75,
+     "weighted": 3.92,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.25,
+     "weighted": 3.88,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 4.19,
+     "weighted": 3.87,
      "pass": 2,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 4.27,
+     "weighted": 3.8,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 2.31,
+     "weighted": 2.38,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 3.56,
+     "weighted": 3.62,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 3.66,
+     "weighted": 3.73,
      "pass": 2,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 3.59,
+     "weighted": 3.65,
      "pass": 2,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 3.87,
+     "weighted": 3.71,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 2.26,
+     "weighted": 2.27,
      "pass": 1,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 2.08,
+     "weighted": 2.23,
      "pass": 1,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.44,
+     "weighted": 3.48,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 2.19,
+     "weighted": 2.26,
      "pass": 1,
      "n": 2
     }
@@ -870,78 +1117,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 2.69,
+     "weighted": 2.39,
      "pass": 1,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.08,
+     "weighted": 3.87,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 4.52,
+     "weighted": 3.8,
      "pass": 2,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 2.56,
+     "weighted": 2.42,
      "pass": 1,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 3.92,
+     "weighted": 3.63,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 2.61,
+     "weighted": 2.34,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 2.3,
+     "weighted": 2.34,
      "pass": 1,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 3.97,
+     "weighted": 3.6,
      "pass": 2,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 3.86,
+     "weighted": 3.69,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 3.4,
+     "weighted": 3.4,
      "pass": 2,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 3.42,
+     "weighted": 3.55,
      "pass": 2,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.33,
+     "weighted": 3.5,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 3.47,
+     "weighted": 3.51,
      "pass": 2,
      "n": 2
     }
@@ -962,78 +1222,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 4.42,
+     "weighted": 3.88,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.11,
+     "weighted": 3.77,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 4.11,
+     "weighted": 3.75,
      "pass": 2,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 4.18,
+     "weighted": 3.89,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 2.4,
+     "weighted": 2.34,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 2.44,
+     "weighted": 2.23,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 3.7,
+     "weighted": 3.58,
      "pass": 2,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 3.94,
+     "weighted": 3.61,
      "pass": 2,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 2.37,
+     "weighted": 2.23,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 3.73,
+     "weighted": 3.38,
      "pass": 2,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 3.29,
+     "weighted": 3.42,
      "pass": 2,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.76,
+     "weighted": 3.33,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 3.54,
+     "weighted": 3.29,
      "pass": 2,
      "n": 2
     }
@@ -1054,78 +1327,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 4.5,
+     "weighted": 3.89,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.03,
+     "weighted": 3.73,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 4,
+     "weighted": 3.8,
      "pass": 2,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 4.53,
+     "weighted": 3.65,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 4.14,
+     "weighted": 3.47,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 1,
+     "weighted": 1,
      "pass": 0,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 3.89,
+     "weighted": 3.67,
      "pass": 2,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 2.27,
+     "weighted": 2.32,
      "pass": 1,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 3.72,
+     "weighted": 3.65,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 2.09,
+     "weighted": 2.12,
      "pass": 1,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 2.34,
+     "weighted": 2.26,
      "pass": 1,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.82,
+     "weighted": 3.37,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 3.25,
+     "weighted": 3.42,
      "pass": 2,
      "n": 2
     }
@@ -1146,78 +1432,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 2.54,
+     "weighted": 2.37,
      "pass": 1,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.2,
+     "weighted": 3.72,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 4.39,
+     "weighted": 3.78,
      "pass": 2,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 3.94,
+     "weighted": 3.66,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 4.07,
+     "weighted": 3.62,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 4.08,
+     "weighted": 3.6,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 3.65,
+     "weighted": 3.58,
      "pass": 2,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 4.04,
+     "weighted": 3.65,
      "pass": 2,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 3.89,
+     "weighted": 3.59,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 2.04,
+     "weighted": 2.25,
      "pass": 1,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 3.08,
+     "weighted": 3.4,
      "pass": 2,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 2.3,
+     "weighted": 2.19,
      "pass": 1,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 2.19,
+     "weighted": 2.2,
      "pass": 1,
      "n": 2
     }
@@ -1238,78 +1537,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 4.23,
+     "weighted": 3.4,
      "pass": 1,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 3.93,
+     "weighted": 3.42,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 2.49,
+     "weighted": 2.5,
      "pass": 1,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 2.45,
+     "weighted": 1.95,
      "pass": 0,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 1,
+     "weighted": 1,
      "pass": 0,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 2.27,
+     "weighted": 2.48,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 3.77,
+     "weighted": 3.94,
      "pass": 2,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 1,
+     "weighted": 1,
      "pass": 0,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 4.12,
+     "weighted": 3.9,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 3.49,
+     "weighted": 3.15,
      "pass": 1,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 3.43,
+     "weighted": 3.72,
      "pass": 2,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.51,
+     "weighted": 3.15,
      "pass": 1,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 2.03,
+     "weighted": 2.32,
      "pass": 1,
      "n": 2
     }
@@ -1330,78 +1642,91 @@
     {
      "model": "gpt-6.3-astra",
      "aesthetic": 4.39,
+     "weighted": 3.84,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-fable-5-2",
      "aesthetic": 4.25,
+     "weighted": 3.87,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-carbon",
      "aesthetic": 4.28,
+     "weighted": 3.76,
      "pass": 2,
      "n": 2
     },
     {
      "model": "qwen4-max",
      "aesthetic": 2.46,
+     "weighted": 2.41,
      "pass": 1,
      "n": 2
     },
     {
      "model": "claude-opus-5-5",
      "aesthetic": 3.65,
+     "weighted": 3.54,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gpt-6.2-sol",
      "aesthetic": 4.2,
+     "weighted": 3.71,
      "pass": 2,
      "n": 2
     },
     {
      "model": "gemini-4-neon",
      "aesthetic": 3.84,
+     "weighted": 3.71,
      "pass": 2,
      "n": 2
     },
     {
      "model": "kimi-k3.1-pro",
      "aesthetic": 4.09,
+     "weighted": 3.64,
      "pass": 2,
      "n": 2
     },
     {
      "model": "glm-5.4",
      "aesthetic": 2.55,
+     "weighted": 2.28,
      "pass": 1,
      "n": 2
     },
     {
      "model": "gemini-4-hydrogen",
      "aesthetic": 3.62,
+     "weighted": 3.51,
      "pass": 2,
      "n": 2
     },
     {
      "model": "deepseek-v4.1-flash",
      "aesthetic": 2.01,
+     "weighted": 2.25,
      "pass": 1,
      "n": 2
     },
     {
      "model": "minimax-m4",
      "aesthetic": 3.31,
+     "weighted": 3.44,
      "pass": 2,
      "n": 2
     },
     {
      "model": "claude-haiku-5-5",
      "aesthetic": 3.48,
+     "weighted": 3.37,
      "pass": 2,
      "n": 2
     }
@@ -1530,6 +1855,3552 @@
    "grammar": "步骤卡 + 时间表"
   }
  ],
+ "scenarioRanks": [
+  {
+   "id": "A",
+   "rows": [
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.83,
+     "aesthetic": 4.32,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.38,
+      "A2": 3.88,
+      "A3": 3.38,
+      "A4": 3.99,
+      "E1": 3.9,
+      "E2": 3.56,
+      "E3": 3.96,
+      "T1": 4.08,
+      "T2": 3.32,
+      "T3": 3.13
+     }
+    },
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 3.75,
+     "aesthetic": 4.22,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.33,
+      "A2": 4,
+      "A3": 3.81,
+      "A4": 3.57,
+      "E1": 3.43,
+      "E2": 3.38,
+      "E3": 3.79,
+      "T1": 4.13,
+      "T2": 3.55,
+      "T3": 3.44
+     }
+    },
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.67,
+     "aesthetic": 4.42,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.54,
+      "A2": 3.45,
+      "A3": 3.29,
+      "A4": 3.77,
+      "E1": 3.6,
+      "E2": 3.13,
+      "E3": 3.86,
+      "T1": 3.7,
+      "T2": 3.46,
+      "T3": 3.28
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 3.63,
+     "aesthetic": 4.32,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.76,
+      "A2": 3.75,
+      "A3": 3.33,
+      "A4": 3.44,
+      "E1": 3.3,
+      "E2": 2.91,
+      "E3": 3.87,
+      "T1": 3.9,
+      "T2": 3.68,
+      "T3": 3.06
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 3.6,
+     "aesthetic": 3.92,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.49,
+      "A2": 3.7,
+      "A3": 3.75,
+      "A4": 3.46,
+      "E1": 3.32,
+      "E2": 2.84,
+      "E3": 3.87,
+      "T1": 3.81,
+      "T2": 3.57,
+      "T3": 2.95
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 3.59,
+     "aesthetic": 3.84,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.61,
+      "A2": 3.6,
+      "A3": 3.46,
+      "A4": 3.4,
+      "E1": 3.29,
+      "E2": 2.79,
+      "E3": 3.74,
+      "T1": 3.87,
+      "T2": 3.58,
+      "T3": 3.56
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 3.57,
+     "aesthetic": 3.65,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.7,
+      "A2": 3.4,
+      "A3": 3.27,
+      "A4": 3.53,
+      "E1": 3.41,
+      "E2": 3.05,
+      "E3": 3.57,
+      "T1": 3.89,
+      "T2": 3.49,
+      "T3": 2.86
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 3.54,
+     "aesthetic": 3.96,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.15,
+      "A2": 3.25,
+      "A3": 3.44,
+      "A4": 3.8,
+      "E1": 3.15,
+      "E2": 3.08,
+      "E3": 3.92,
+      "T1": 3.81,
+      "T2": 2.96,
+      "T3": 3.15
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 3.46,
+     "aesthetic": 3.79,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.25,
+      "A2": 3.5,
+      "A3": 3.47,
+      "A4": 3.33,
+      "E1": 3.21,
+      "E2": 2.84,
+      "E3": 3.45,
+      "T1": 3.65,
+      "T2": 3.5,
+      "T3": 2.88
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 3.42,
+     "aesthetic": 3.76,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.46,
+      "A2": 3.61,
+      "A3": 2.98,
+      "A4": 3.44,
+      "E1": 3.34,
+      "E2": 2.54,
+      "E3": 3.55,
+      "T1": 3.53,
+      "T2": 3.24,
+      "T3": 3.04
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.31,
+     "aesthetic": 3.67,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.03,
+      "A2": 3,
+      "A3": 3.17,
+      "A4": 3.03,
+      "E1": 3.25,
+      "E2": 2.78,
+      "E3": 3.44,
+      "T1": 3.66,
+      "T2": 3.17,
+      "T3": 2.7
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 2.19,
+     "aesthetic": 3.83,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 1.91,
+      "A2": 2.28,
+      "A3": 2.33,
+      "A4": 2.07,
+      "E1": 2.08,
+      "E2": 1.83,
+      "E3": 2.21,
+      "T1": 2.25,
+      "T2": 1.88,
+      "T3": 2.31
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 2.17,
+     "aesthetic": 3.88,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2,
+      "A2": 2.38,
+      "A3": 2.24,
+      "A4": 2.09,
+      "E1": 1.96,
+      "E2": 1.75,
+      "E3": 2.25,
+      "T1": 2.25,
+      "T2": 2.31,
+      "T3": 1.78
+     }
+    }
+   ],
+   "fails": {
+    "static_run": 7,
+    "render_failed": 2
+   }
+  },
+  {
+   "id": "B",
+   "rows": [
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.84,
+     "aesthetic": 4.16,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.9,
+      "A2": 3.75,
+      "A3": 4.03,
+      "A4": 3.57,
+      "E1": 3.75,
+      "E2": 3.26,
+      "E3": 3.98,
+      "T1": 3.83,
+      "T2": 3.6,
+      "T3": 3.49
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.82,
+     "aesthetic": 3.96,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.65,
+      "A2": 3.85,
+      "A3": 3.66,
+      "A4": 3.36,
+      "E1": 3.86,
+      "E2": 3.46,
+      "E3": 4.05,
+      "T1": 3.51,
+      "T2": 3.5,
+      "T3": 3.82
+     }
+    },
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 3.65,
+     "aesthetic": 4.51,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.71,
+      "A2": 3.38,
+      "A3": 3.33,
+      "A4": 3.59,
+      "E1": 3.5,
+      "E2": 2.73,
+      "E3": 3.97,
+      "T1": 3.98,
+      "T2": 3.41,
+      "T3": 3.66
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 3.63,
+     "aesthetic": 3.99,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.44,
+      "A2": 3.48,
+      "A3": 3.87,
+      "A4": 3.46,
+      "E1": 3.31,
+      "E2": 2.72,
+      "E3": 3.93,
+      "T1": 3.94,
+      "T2": 3.59,
+      "T3": 3.31
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 3.58,
+     "aesthetic": 3.54,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.6,
+      "A2": 3.55,
+      "A3": 3.19,
+      "A4": 3.71,
+      "E1": 3.31,
+      "E2": 2.88,
+      "E3": 3.71,
+      "T1": 3.88,
+      "T2": 3.67,
+      "T3": 2.88
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 3.58,
+     "aesthetic": 4,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.42,
+      "A2": 3.6,
+      "A3": 2.9,
+      "A4": 3.46,
+      "E1": 3.52,
+      "E2": 3.06,
+      "E3": 4.05,
+      "T1": 3.52,
+      "T2": 3.37,
+      "T3": 3.09
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 3.58,
+     "aesthetic": 3.73,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.63,
+      "A2": 3.73,
+      "A3": 2.92,
+      "A4": 3.29,
+      "E1": 3.41,
+      "E2": 3.44,
+      "E3": 3.86,
+      "T1": 3.65,
+      "T2": 3.17,
+      "T3": 2.85
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.41,
+     "aesthetic": 3.59,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.38,
+      "A2": 3.45,
+      "A3": 3.21,
+      "A4": 3.27,
+      "E1": 2.87,
+      "E2": 2.77,
+      "E3": 3.69,
+      "T1": 3.45,
+      "T2": 2.98,
+      "T3": 3.34
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 3.3,
+     "aesthetic": 3.3,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.06,
+      "A2": 3.25,
+      "A3": 3.25,
+      "A4": 3.09,
+      "E1": 3.08,
+      "E2": 2.61,
+      "E3": 3.53,
+      "T1": 3.34,
+      "T2": 2.79,
+      "T3": 3.1
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 3.3,
+     "aesthetic": 3.13,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.41,
+      "A2": 3.01,
+      "A3": 3.13,
+      "A4": 3.26,
+      "E1": 2.96,
+      "E2": 2.62,
+      "E3": 3.38,
+      "T1": 3.37,
+      "T2": 3.01,
+      "T3": 3.09
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 2.33,
+     "aesthetic": 4.11,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.37,
+      "A2": 2.44,
+      "A3": 1.92,
+      "A4": 2.35,
+      "E1": 2.37,
+      "E2": 1.98,
+      "E3": 2.32,
+      "T1": 2.62,
+      "T2": 1.96,
+      "T3": 2.38
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 2.17,
+     "aesthetic": 3.23,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.09,
+      "A2": 2.06,
+      "A3": 2.15,
+      "A4": 1.96,
+      "E1": 2.25,
+      "E2": 2.12,
+      "E3": 2.1,
+      "T1": 2.02,
+      "T2": 1.99,
+      "T3": 1.93
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 1,
+     "aesthetic": 0,
+     "exec": 0,
+     "pass": 0,
+     "n": 2,
+     "signals": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "E1": 1,
+      "E2": 1,
+      "E3": 1,
+      "T1": 1,
+      "T2": 1,
+      "T3": 1
+     }
+    }
+   ],
+   "fails": {
+    "static_run": 3,
+    "render_failed": 4
+   }
+  },
+  {
+   "id": "C",
+   "rows": [
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 4.12,
+     "aesthetic": 4.17,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.37,
+      "A2": 3.95,
+      "A3": 3.95,
+      "A4": 3.96,
+      "E1": 3.66,
+      "E2": 3.71,
+      "E3": 3.91,
+      "T1": 3.91,
+      "T2": 3.28,
+      "T3": 3.25
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 4,
+     "aesthetic": 4.04,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.72,
+      "A2": 3.96,
+      "A3": 3.35,
+      "A4": 3.7,
+      "E1": 3.61,
+      "E2": 3.13,
+      "E3": 3.71,
+      "T1": 3.96,
+      "T2": 3.21,
+      "T3": 3.52
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 3.9,
+     "aesthetic": 3.75,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.33,
+      "A2": 3.7,
+      "A3": 3.38,
+      "A4": 3.5,
+      "E1": 2.96,
+      "E2": 3.28,
+      "E3": 3.66,
+      "T1": 3.67,
+      "T2": 3.65,
+      "T3": 3.57
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 3.82,
+     "aesthetic": 3.38,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.29,
+      "A2": 3.27,
+      "A3": 3.52,
+      "A4": 3.12,
+      "E1": 3.53,
+      "E2": 3.31,
+      "E3": 3.28,
+      "T1": 3.56,
+      "T2": 3.03,
+      "T3": 2.87
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.75,
+     "aesthetic": 3.63,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.27,
+      "A2": 3.21,
+      "A3": 3,
+      "A4": 3.19,
+      "E1": 3.65,
+      "E2": 3.22,
+      "E3": 3.21,
+      "T1": 3.17,
+      "T2": 3.13,
+      "T3": 2.6
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 3.7,
+     "aesthetic": 3.13,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.19,
+      "A2": 3.32,
+      "A3": 3.12,
+      "A4": 3.02,
+      "E1": 2.91,
+      "E2": 2.8,
+      "E3": 3.67,
+      "T1": 3.74,
+      "T2": 2.73,
+      "T3": 2.96
+     }
+    },
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.39,
+     "aesthetic": 4.06,
+     "exec": 1,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 3.66,
+      "A2": 3.54,
+      "A3": 3.44,
+      "A4": 3.5,
+      "E1": 3.56,
+      "E2": 3.15,
+      "E3": 3.88,
+      "T1": 3.78,
+      "T2": 3.69,
+      "T3": 3.68
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 3.39,
+     "aesthetic": 4.08,
+     "exec": 1,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 3.14,
+      "A2": 3.65,
+      "A3": 3.79,
+      "A4": 3.59,
+      "E1": 3.67,
+      "E2": 3.43,
+      "E3": 3.8,
+      "T1": 3.45,
+      "T2": 3.57,
+      "T3": 3.09
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 2.5,
+     "aesthetic": 4.16,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.31,
+      "A2": 2.08,
+      "A3": 2.15,
+      "A4": 2.29,
+      "E1": 2.44,
+      "E2": 2.21,
+      "E3": 2.44,
+      "T1": 2.48,
+      "T2": 1.99,
+      "T3": 2.46
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 2.46,
+     "aesthetic": 4.17,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.18,
+      "A2": 2.41,
+      "A3": 2.3,
+      "A4": 2.26,
+      "E1": 2.1,
+      "E2": 1.82,
+      "E3": 2.5,
+      "T1": 2.37,
+      "T2": 2.35,
+      "T3": 2.16
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 2.45,
+     "aesthetic": 4.15,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.36,
+      "A2": 2.38,
+      "A3": 2.25,
+      "A4": 2.35,
+      "E1": 2.32,
+      "E2": 1.76,
+      "E3": 2.29,
+      "T1": 2.29,
+      "T2": 2.19,
+      "T3": 1.8
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 2.35,
+     "aesthetic": 3.03,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.07,
+      "A2": 2.09,
+      "A3": 1.86,
+      "A4": 2.04,
+      "E1": 2.01,
+      "E2": 2.03,
+      "E3": 2.43,
+      "T1": 1.98,
+      "T2": 1.88,
+      "T3": 2.01
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 1.77,
+     "aesthetic": 3.96,
+     "exec": 0.5,
+     "pass": 0,
+     "n": 2,
+     "signals": {
+      "A1": 2.02,
+      "A2": 2.37,
+      "A3": 1.93,
+      "A4": 2.22,
+      "E1": 1.92,
+      "E2": 1.82,
+      "E3": 2.29,
+      "T1": 2.5,
+      "T2": 2.46,
+      "T3": 1.96
+     }
+    }
+   ],
+   "fails": {
+    "compliance_violation": 3,
+    "render_failed": 5,
+    "static_run": 6
+   }
+  },
+  {
+   "id": "D",
+   "rows": [
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 4.04,
+     "aesthetic": 4.33,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.67,
+      "A2": 3.86,
+      "A3": 3.56,
+      "A4": 3.85,
+      "E1": 3.31,
+      "E2": 2.87,
+      "E3": 4.2,
+      "T1": 4.29,
+      "T2": 3.24,
+      "T3": 3.66
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 4.02,
+     "aesthetic": 4.28,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.63,
+      "A2": 3.63,
+      "A3": 3.5,
+      "A4": 3.76,
+      "E1": 3.42,
+      "E2": 3.39,
+      "E3": 3.81,
+      "T1": 3.74,
+      "T2": 3.48,
+      "T3": 3.81
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 3.92,
+     "aesthetic": 4.15,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.51,
+      "A2": 3.19,
+      "A3": 3.1,
+      "A4": 3.46,
+      "E1": 3.68,
+      "E2": 3.24,
+      "E3": 3.9,
+      "T1": 3.6,
+      "T2": 3.51,
+      "T3": 3.06
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 3.88,
+     "aesthetic": 3.71,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.3,
+      "A2": 3.42,
+      "A3": 2.88,
+      "A4": 3.56,
+      "E1": 3.13,
+      "E2": 3.49,
+      "E3": 3.86,
+      "T1": 3.58,
+      "T2": 3.3,
+      "T3": 3.49
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 3.87,
+     "aesthetic": 4.25,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.44,
+      "A2": 3.32,
+      "A3": 3.56,
+      "A4": 3.39,
+      "E1": 2.94,
+      "E2": 3.42,
+      "E3": 3.71,
+      "T1": 3.25,
+      "T2": 3.46,
+      "T3": 3.17
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 3.76,
+     "aesthetic": 3.43,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.29,
+      "A2": 3.65,
+      "A3": 3.18,
+      "A4": 3.2,
+      "E1": 3.02,
+      "E2": 2.88,
+      "E3": 3.53,
+      "T1": 3.43,
+      "T2": 3.38,
+      "T3": 2.81
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.47,
+     "aesthetic": 4,
+     "exec": 1,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 3.67,
+      "A2": 3.58,
+      "A3": 3.83,
+      "A4": 3.65,
+      "E1": 3.67,
+      "E2": 3.46,
+      "E3": 3.91,
+      "T1": 3.83,
+      "T2": 3.63,
+      "T3": 3.41
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.25,
+     "aesthetic": 3.78,
+     "exec": 1,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 3.09,
+      "A2": 3.67,
+      "A3": 3.53,
+      "A4": 3.39,
+      "E1": 3.43,
+      "E2": 2.87,
+      "E3": 3.72,
+      "T1": 3.29,
+      "T2": 3.38,
+      "T3": 2.95
+     }
+    },
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 2.51,
+     "aesthetic": 3.77,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.1,
+      "A2": 2.5,
+      "A3": 2.06,
+      "A4": 2.48,
+      "E1": 2.17,
+      "E2": 2.33,
+      "E3": 2.35,
+      "T1": 2.59,
+      "T2": 2.32,
+      "T3": 2.3
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 2.41,
+     "aesthetic": 3.6,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.01,
+      "A2": 2.29,
+      "A3": 1.97,
+      "A4": 2.3,
+      "E1": 1.99,
+      "E2": 2.34,
+      "E3": 2.25,
+      "T1": 2.21,
+      "T2": 1.95,
+      "T3": 2.03
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 2.33,
+     "aesthetic": 3.63,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.04,
+      "A2": 1.99,
+      "A3": 2.26,
+      "A4": 2.29,
+      "E1": 2.01,
+      "E2": 1.74,
+      "E3": 2.16,
+      "T1": 2.06,
+      "T2": 1.88,
+      "T3": 1.77
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 2.3,
+     "aesthetic": 3.43,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.1,
+      "A2": 2.02,
+      "A3": 1.83,
+      "A4": 2.02,
+      "E1": 1.91,
+      "E2": 1.96,
+      "E3": 2.16,
+      "T1": 2.08,
+      "T2": 2.12,
+      "T3": 1.87
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 1,
+     "aesthetic": 0,
+     "exec": 0,
+     "pass": 0,
+     "n": 2,
+     "signals": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "E1": 1,
+      "E2": 1,
+      "E3": 1,
+      "T1": 1,
+      "T2": 1,
+      "T3": 1
+     }
+    }
+   ],
+   "fails": {
+    "static_run": 8,
+    "render_failed": 6,
+    "compliance_violation": 2
+   }
+  },
+  {
+   "id": "E",
+   "rows": [
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 4.05,
+     "aesthetic": 4.48,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.38,
+      "A2": 3.79,
+      "A3": 3.75,
+      "A4": 3.75,
+      "E1": 3.49,
+      "E2": 3.12,
+      "E3": 3.97,
+      "T1": 4,
+      "T2": 4.01,
+      "T3": 3.84
+     }
+    },
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 4.04,
+     "aesthetic": 3.85,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.48,
+      "A2": 3.82,
+      "A3": 3.75,
+      "A4": 3.75,
+      "E1": 3.72,
+      "E2": 3.24,
+      "E3": 3.82,
+      "T1": 3.9,
+      "T2": 3.54,
+      "T3": 3.19
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.97,
+     "aesthetic": 4.34,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.38,
+      "A2": 3.57,
+      "A3": 3.27,
+      "A4": 3.88,
+      "E1": 3.49,
+      "E2": 3.32,
+      "E3": 3.65,
+      "T1": 3.59,
+      "T2": 3.93,
+      "T3": 3.43
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 3.86,
+     "aesthetic": 3.88,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.29,
+      "A2": 3.13,
+      "A3": 3.49,
+      "A4": 3.33,
+      "E1": 3.46,
+      "E2": 2.95,
+      "E3": 3.73,
+      "T1": 3.54,
+      "T2": 3.69,
+      "T3": 3.33
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.81,
+     "aesthetic": 3.53,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.16,
+      "A2": 3.45,
+      "A3": 3.18,
+      "A4": 3.37,
+      "E1": 3.1,
+      "E2": 3.33,
+      "E3": 3.58,
+      "T1": 3.24,
+      "T2": 3.25,
+      "T3": 3.08
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 3.75,
+     "aesthetic": 3.48,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.45,
+      "A2": 2.95,
+      "A3": 2.92,
+      "A4": 3.04,
+      "E1": 3.29,
+      "E2": 2.88,
+      "E3": 3.79,
+      "T1": 3.38,
+      "T2": 3.21,
+      "T3": 3.31
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 3.75,
+     "aesthetic": 3.76,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.41,
+      "A2": 3.35,
+      "A3": 3.29,
+      "A4": 3.21,
+      "E1": 3.3,
+      "E2": 2.58,
+      "E3": 3.4,
+      "T1": 3.54,
+      "T2": 3.33,
+      "T3": 2.88
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 3.28,
+     "aesthetic": 4.12,
+     "exec": 1,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 3.42,
+      "A2": 3.42,
+      "A3": 3.33,
+      "A4": 3.31,
+      "E1": 2.98,
+      "E2": 3.57,
+      "E3": 3.64,
+      "T1": 3.75,
+      "T2": 3.33,
+      "T3": 3.33
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 2.58,
+     "aesthetic": 4.48,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.5,
+      "A2": 2.6,
+      "A3": 1.99,
+      "A4": 2.5,
+      "E1": 2.3,
+      "E2": 2.29,
+      "E3": 2.49,
+      "T1": 2.57,
+      "T2": 2.48,
+      "T3": 2.48
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 2.52,
+     "aesthetic": 3.62,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.29,
+      "A2": 2.38,
+      "A3": 2.42,
+      "A4": 2.32,
+      "E1": 2.44,
+      "E2": 2.2,
+      "E3": 2.22,
+      "T1": 2.3,
+      "T2": 2.29,
+      "T3": 2.04
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 2.46,
+     "aesthetic": 3.4,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.17,
+      "A2": 2.28,
+      "A3": 2.27,
+      "A4": 2.23,
+      "E1": 2.29,
+      "E2": 1.88,
+      "E3": 2.55,
+      "T1": 2.51,
+      "T2": 2.15,
+      "T3": 2.02
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 2.37,
+     "aesthetic": 3.52,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.1,
+      "A2": 2.4,
+      "A3": 1.94,
+      "A4": 2.09,
+      "E1": 2,
+      "E2": 1.75,
+      "E3": 2.38,
+      "T1": 2.26,
+      "T2": 2.13,
+      "T3": 2.17
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 1.88,
+     "aesthetic": 4.07,
+     "exec": 0.5,
+     "pass": 0,
+     "n": 2,
+     "signals": {
+      "A1": 2.44,
+      "A2": 2.35,
+      "A3": 1.98,
+      "A4": 2.42,
+      "E1": 1.92,
+      "E2": 2.09,
+      "E3": 2.5,
+      "T1": 2.27,
+      "T2": 2.34,
+      "T3": 2.41
+     }
+    }
+   ],
+   "fails": {
+    "static_run": 6,
+    "render_failed": 5,
+    "compliance_violation": 2
+   }
+  },
+  {
+   "id": "F",
+   "rows": [
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 3.92,
+     "aesthetic": 3.75,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.56,
+      "A2": 4.12,
+      "A3": 3.59,
+      "A4": 3.58,
+      "E1": 3.71,
+      "E2": 3.54,
+      "E3": 3.99,
+      "T1": 3.83,
+      "T2": 3.6,
+      "T3": 3.85
+     }
+    },
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.88,
+     "aesthetic": 4.25,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.71,
+      "A2": 4.04,
+      "A3": 3.26,
+      "A4": 3.77,
+      "E1": 3.52,
+      "E2": 3.41,
+      "E3": 4.05,
+      "T1": 3.98,
+      "T2": 3.62,
+      "T3": 3.56
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.87,
+     "aesthetic": 4.19,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.94,
+      "A2": 3.66,
+      "A3": 3.33,
+      "A4": 3.83,
+      "E1": 3.71,
+      "E2": 3.13,
+      "E3": 4.11,
+      "T1": 3.6,
+      "T2": 3.67,
+      "T3": 3.59
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 3.8,
+     "aesthetic": 4.27,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.74,
+      "A2": 3.7,
+      "A3": 3.53,
+      "A4": 3.64,
+      "E1": 3.33,
+      "E2": 2.76,
+      "E3": 3.93,
+      "T1": 4.05,
+      "T2": 3.84,
+      "T3": 3.69
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 3.73,
+     "aesthetic": 3.66,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.49,
+      "A2": 3.54,
+      "A3": 3.66,
+      "A4": 3.46,
+      "E1": 3.52,
+      "E2": 3.21,
+      "E3": 3.96,
+      "T1": 3.56,
+      "T2": 3.58,
+      "T3": 3.02
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 3.71,
+     "aesthetic": 3.87,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.46,
+      "A2": 3.72,
+      "A3": 3.09,
+      "A4": 3.64,
+      "E1": 3.2,
+      "E2": 3.59,
+      "E3": 3.48,
+      "T1": 3.54,
+      "T2": 3.64,
+      "T3": 3.48
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 3.65,
+     "aesthetic": 3.59,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.45,
+      "A2": 3.55,
+      "A3": 3.55,
+      "A4": 3.46,
+      "E1": 3.01,
+      "E2": 2.96,
+      "E3": 3.77,
+      "T1": 3.71,
+      "T2": 3.4,
+      "T3": 3.29
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 3.62,
+     "aesthetic": 3.56,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.49,
+      "A2": 3.45,
+      "A3": 3.61,
+      "A4": 3.28,
+      "E1": 3.19,
+      "E2": 2.8,
+      "E3": 3.71,
+      "T1": 3.56,
+      "T2": 3.34,
+      "T3": 3.38
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.48,
+     "aesthetic": 3.44,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.1,
+      "A2": 3,
+      "A3": 3.44,
+      "A4": 3.09,
+      "E1": 3.41,
+      "E2": 2.92,
+      "E3": 3.48,
+      "T1": 3.69,
+      "T2": 2.92,
+      "T3": 3.06
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 2.38,
+     "aesthetic": 3.63,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.01,
+      "A2": 2.46,
+      "A3": 2.18,
+      "A4": 2.26,
+      "E1": 2.02,
+      "E2": 2.35,
+      "E3": 2.47,
+      "T1": 2.2,
+      "T2": 2.45,
+      "T3": 2.41
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 2.27,
+     "aesthetic": 3.52,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.2,
+      "A2": 2.38,
+      "A3": 2.02,
+      "A4": 2.17,
+      "E1": 2.29,
+      "E2": 1.77,
+      "E3": 2.48,
+      "T1": 2.02,
+      "T2": 2.05,
+      "T3": 1.92
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 2.26,
+     "aesthetic": 3.38,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.33,
+      "A2": 2.34,
+      "A3": 1.79,
+      "A4": 2.14,
+      "E1": 1.94,
+      "E2": 2.15,
+      "E3": 2.09,
+      "T1": 2.29,
+      "T2": 2.25,
+      "T3": 2.04
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 2.23,
+     "aesthetic": 3.16,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.15,
+      "A2": 2.18,
+      "A3": 1.94,
+      "A4": 2.03,
+      "E1": 1.89,
+      "E2": 1.98,
+      "E3": 2.41,
+      "T1": 2.05,
+      "T2": 2.08,
+      "T3": 2.25
+     }
+    }
+   ],
+   "fails": {
+    "static_run": 7,
+    "render_failed": 4
+   }
+  },
+  {
+   "id": "G",
+   "rows": [
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.87,
+     "aesthetic": 4.08,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.58,
+      "A2": 3.41,
+      "A3": 3.38,
+      "A4": 4,
+      "E1": 3.79,
+      "E2": 3.21,
+      "E3": 4.21,
+      "T1": 4.18,
+      "T2": 3.63,
+      "T3": 2.97
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.8,
+     "aesthetic": 4.52,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.73,
+      "A2": 3.84,
+      "A3": 3.59,
+      "A4": 3.42,
+      "E1": 3.87,
+      "E2": 3.16,
+      "E3": 3.66,
+      "T1": 3.65,
+      "T2": 3.51,
+      "T3": 3.56
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 3.69,
+     "aesthetic": 3.86,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.64,
+      "A2": 3.51,
+      "A3": 3.6,
+      "A4": 3.34,
+      "E1": 3.73,
+      "E2": 3.09,
+      "E3": 3.58,
+      "T1": 3.52,
+      "T2": 3.17,
+      "T3": 3.31
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 3.63,
+     "aesthetic": 3.92,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.27,
+      "A2": 3.68,
+      "A3": 3.35,
+      "A4": 3.5,
+      "E1": 3.35,
+      "E2": 3.1,
+      "E3": 3.75,
+      "T1": 3.53,
+      "T2": 3.29,
+      "T3": 2.94
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 3.6,
+     "aesthetic": 3.97,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.48,
+      "A2": 3.5,
+      "A3": 3.02,
+      "A4": 3.18,
+      "E1": 3.47,
+      "E2": 3.21,
+      "E3": 3.54,
+      "T1": 3.49,
+      "T2": 3,
+      "T3": 3.48
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 3.55,
+     "aesthetic": 3.42,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 2.96,
+      "A2": 3.5,
+      "A3": 2.71,
+      "A4": 3.12,
+      "E1": 3.2,
+      "E2": 3.45,
+      "E3": 3.77,
+      "T1": 3.13,
+      "T2": 3.45,
+      "T3": 2.79
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 3.51,
+     "aesthetic": 3.47,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.22,
+      "A2": 3.23,
+      "A3": 3.54,
+      "A4": 3.19,
+      "E1": 3.23,
+      "E2": 2.81,
+      "E3": 3.5,
+      "T1": 3.31,
+      "T2": 3.49,
+      "T3": 3.33
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.5,
+     "aesthetic": 3.33,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.13,
+      "A2": 3.54,
+      "A3": 3.27,
+      "A4": 3.17,
+      "E1": 3.24,
+      "E2": 3.07,
+      "E3": 3.49,
+      "T1": 3.42,
+      "T2": 2.64,
+      "T3": 3.2
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 3.4,
+     "aesthetic": 3.4,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.38,
+      "A2": 3.81,
+      "A3": 3.15,
+      "A4": 3.3,
+      "E1": 3.09,
+      "E2": 2.35,
+      "E3": 3.38,
+      "T1": 3.47,
+      "T2": 3.36,
+      "T3": 2.58
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 2.42,
+     "aesthetic": 4.11,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.41,
+      "A2": 2.45,
+      "A3": 2.54,
+      "A4": 2.29,
+      "E1": 2.45,
+      "E2": 2.09,
+      "E3": 2.31,
+      "T1": 2.31,
+      "T2": 2.25,
+      "T3": 2.04
+     }
+    },
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 2.39,
+     "aesthetic": 4.38,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.5,
+      "A2": 2.4,
+      "A3": 2.29,
+      "A4": 2.17,
+      "E1": 2.4,
+      "E2": 1.92,
+      "E3": 2.58,
+      "T1": 2.33,
+      "T2": 2.09,
+      "T3": 1.99
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 2.34,
+     "aesthetic": 4.22,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.42,
+      "A2": 2.23,
+      "A3": 2.29,
+      "A4": 2.1,
+      "E1": 2.21,
+      "E2": 2.04,
+      "E3": 2.49,
+      "T1": 2.32,
+      "T2": 2.08,
+      "T3": 1.95
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 2.34,
+     "aesthetic": 3.6,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.16,
+      "A2": 2.25,
+      "A3": 2.1,
+      "A4": 2.14,
+      "E1": 2.26,
+      "E2": 2.13,
+      "E3": 2.49,
+      "T1": 2.29,
+      "T2": 2.04,
+      "T3": 1.99
+     }
+    }
+   ],
+   "fails": {
+    "render_failed": 4,
+    "static_run": 7
+   }
+  },
+  {
+   "id": "H",
+   "rows": [
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 3.89,
+     "aesthetic": 4.18,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 4.01,
+      "A2": 3.84,
+      "A3": 3.55,
+      "A4": 3.8,
+      "E1": 3.46,
+      "E2": 3.48,
+      "E3": 3.85,
+      "T1": 4.23,
+      "T2": 3.69,
+      "T3": 3.55
+     }
+    },
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 3.88,
+     "aesthetic": 4.42,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.58,
+      "A2": 3.8,
+      "A3": 3.54,
+      "A4": 3.69,
+      "E1": 3.63,
+      "E2": 3.17,
+      "E3": 4.19,
+      "T1": 3.97,
+      "T2": 3.84,
+      "T3": 3.75
+     }
+    },
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.77,
+     "aesthetic": 4.11,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.62,
+      "A2": 4.08,
+      "A3": 3.77,
+      "A4": 3.34,
+      "E1": 3.17,
+      "E2": 3.31,
+      "E3": 4.07,
+      "T1": 3.51,
+      "T2": 3.7,
+      "T3": 3.77
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.75,
+     "aesthetic": 4.11,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.69,
+      "A2": 3.61,
+      "A3": 3.38,
+      "A4": 3.62,
+      "E1": 3.55,
+      "E2": 3.29,
+      "E3": 3.96,
+      "T1": 3.71,
+      "T2": 3.47,
+      "T3": 3.7
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 3.61,
+     "aesthetic": 3.94,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.44,
+      "A2": 3.42,
+      "A3": 3.82,
+      "A4": 3.45,
+      "E1": 3.45,
+      "E2": 3.21,
+      "E3": 4.13,
+      "T1": 3.49,
+      "T2": 3.46,
+      "T3": 3.13
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 3.58,
+     "aesthetic": 3.7,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.46,
+      "A2": 3.4,
+      "A3": 3.83,
+      "A4": 3.67,
+      "E1": 2.94,
+      "E2": 2.77,
+      "E3": 3.99,
+      "T1": 3.5,
+      "T2": 3,
+      "T3": 3.72
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 3.42,
+     "aesthetic": 3.29,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.33,
+      "A2": 3.02,
+      "A3": 3.26,
+      "A4": 3.12,
+      "E1": 2.79,
+      "E2": 2.35,
+      "E3": 3.37,
+      "T1": 3.44,
+      "T2": 3.52,
+      "T3": 3.4
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 3.38,
+     "aesthetic": 3.73,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.49,
+      "A2": 3.38,
+      "A3": 3.16,
+      "A4": 3.15,
+      "E1": 2.99,
+      "E2": 2.54,
+      "E3": 3.84,
+      "T1": 3.5,
+      "T2": 3.22,
+      "T3": 2.8
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.33,
+     "aesthetic": 3.76,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.24,
+      "A2": 3.34,
+      "A3": 3.08,
+      "A4": 3.06,
+      "E1": 2.88,
+      "E2": 2.7,
+      "E3": 3.33,
+      "T1": 3.5,
+      "T2": 2.98,
+      "T3": 3.06
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 3.29,
+     "aesthetic": 3.54,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.6,
+      "A2": 3.26,
+      "A3": 3.05,
+      "A4": 3.09,
+      "E1": 2.93,
+      "E2": 3.15,
+      "E3": 3.3,
+      "T1": 3.13,
+      "T2": 2.89,
+      "T3": 3.04
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 2.34,
+     "aesthetic": 3.79,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.37,
+      "A2": 2.19,
+      "A3": 2.25,
+      "A4": 2.17,
+      "E1": 2.43,
+      "E2": 1.91,
+      "E3": 2.43,
+      "T1": 2.38,
+      "T2": 2.04,
+      "T3": 2.42
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 2.23,
+     "aesthetic": 3.87,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.21,
+      "A2": 2.33,
+      "A3": 2.01,
+      "A4": 2.17,
+      "E1": 2.01,
+      "E2": 1.91,
+      "E3": 2.5,
+      "T1": 2.21,
+      "T2": 2.3,
+      "T3": 1.86
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 2.23,
+     "aesthetic": 3.73,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.35,
+      "A2": 2.48,
+      "A3": 1.95,
+      "A4": 2.41,
+      "E1": 1.96,
+      "E2": 2.24,
+      "E3": 2.38,
+      "T1": 2.17,
+      "T2": 2,
+      "T3": 1.92
+     }
+    }
+   ],
+   "fails": {
+    "static_run": 5,
+    "render_failed": 3
+   }
+  },
+  {
+   "id": "I",
+   "rows": [
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 3.89,
+     "aesthetic": 4.5,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 4.02,
+      "A2": 3.52,
+      "A3": 3.88,
+      "A4": 3.85,
+      "E1": 3.39,
+      "E2": 3.52,
+      "E3": 4.32,
+      "T1": 4.21,
+      "T2": 3.51,
+      "T3": 3.43
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.8,
+     "aesthetic": 4,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.62,
+      "A2": 3.92,
+      "A3": 3.84,
+      "A4": 3.94,
+      "E1": 3.34,
+      "E2": 2.91,
+      "E3": 3.78,
+      "T1": 4.16,
+      "T2": 3.43,
+      "T3": 3.89
+     }
+    },
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.73,
+     "aesthetic": 4.03,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.38,
+      "A2": 3.77,
+      "A3": 3.92,
+      "A4": 3.56,
+      "E1": 3.27,
+      "E2": 3.21,
+      "E3": 3.79,
+      "T1": 3.8,
+      "T2": 3.88,
+      "T3": 3.41
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 3.67,
+     "aesthetic": 3.89,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.5,
+      "A2": 3.83,
+      "A3": 3.87,
+      "A4": 3.5,
+      "E1": 3.54,
+      "E2": 2.62,
+      "E3": 3.81,
+      "T1": 3.7,
+      "T2": 3.4,
+      "T3": 3.54
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 3.65,
+     "aesthetic": 4.53,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.6,
+      "A2": 3.7,
+      "A3": 3.21,
+      "A4": 3.45,
+      "E1": 3.12,
+      "E2": 3.01,
+      "E3": 4.15,
+      "T1": 3.94,
+      "T2": 3.35,
+      "T3": 3.51
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 3.65,
+     "aesthetic": 3.72,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.42,
+      "A2": 3.82,
+      "A3": 3.41,
+      "A4": 3.4,
+      "E1": 3.52,
+      "E2": 2.86,
+      "E3": 3.75,
+      "T1": 3.68,
+      "T2": 3.81,
+      "T3": 3.38
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 3.47,
+     "aesthetic": 4.14,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.44,
+      "A2": 3.48,
+      "A3": 3.18,
+      "A4": 3.73,
+      "E1": 3.07,
+      "E2": 2.45,
+      "E3": 3.74,
+      "T1": 3.39,
+      "T2": 3.34,
+      "T3": 3.28
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 3.42,
+     "aesthetic": 3.25,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.06,
+      "A2": 3.06,
+      "A3": 3.31,
+      "A4": 3.3,
+      "E1": 2.79,
+      "E2": 2.92,
+      "E3": 3.35,
+      "T1": 3.79,
+      "T2": 3.55,
+      "T3": 3.46
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.37,
+     "aesthetic": 3.82,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 2.96,
+      "A2": 3.38,
+      "A3": 3.08,
+      "A4": 3.29,
+      "E1": 3.08,
+      "E2": 3.08,
+      "E3": 3.37,
+      "T1": 3.25,
+      "T2": 3.55,
+      "T3": 2.82
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 2.32,
+     "aesthetic": 3.54,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.23,
+      "A2": 2.34,
+      "A3": 2.24,
+      "A4": 2.34,
+      "E1": 2.27,
+      "E2": 2.17,
+      "E3": 2.55,
+      "T1": 2.16,
+      "T2": 2.12,
+      "T3": 1.98
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 2.26,
+     "aesthetic": 3.69,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.19,
+      "A2": 2.33,
+      "A3": 2.33,
+      "A4": 2.08,
+      "E1": 2.32,
+      "E2": 1.79,
+      "E3": 2.47,
+      "T1": 2.26,
+      "T2": 2.01,
+      "T3": 2
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 2.12,
+     "aesthetic": 3.18,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.02,
+      "A2": 2.16,
+      "A3": 1.79,
+      "A4": 2.1,
+      "E1": 1.87,
+      "E2": 1.95,
+      "E3": 2.25,
+      "T1": 2.19,
+      "T2": 2.07,
+      "T3": 1.82
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 1,
+     "aesthetic": 0,
+     "exec": 0,
+     "pass": 0,
+     "n": 2,
+     "signals": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "E1": 1,
+      "E2": 1,
+      "E3": 1,
+      "T1": 1,
+      "T2": 1,
+      "T3": 1
+     }
+    }
+   ],
+   "fails": {
+    "static_run": 7,
+    "render_failed": 5
+   }
+  },
+  {
+   "id": "J",
+   "rows": [
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.78,
+     "aesthetic": 4.39,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.43,
+      "A2": 4.1,
+      "A3": 3.81,
+      "A4": 4.01,
+      "E1": 3.15,
+      "E2": 3.16,
+      "E3": 3.9,
+      "T1": 3.52,
+      "T2": 3.86,
+      "T3": 3.5
+     }
+    },
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.72,
+     "aesthetic": 4.2,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.43,
+      "A2": 3.63,
+      "A3": 3.76,
+      "A4": 3.73,
+      "E1": 3.69,
+      "E2": 3.25,
+      "E3": 3.88,
+      "T1": 3.84,
+      "T2": 3.35,
+      "T3": 3.05
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 3.66,
+     "aesthetic": 3.94,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.91,
+      "A2": 3.58,
+      "A3": 3.17,
+      "A4": 3.65,
+      "E1": 3.38,
+      "E2": 2.82,
+      "E3": 4.06,
+      "T1": 3.73,
+      "T2": 3.42,
+      "T3": 3.35
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 3.65,
+     "aesthetic": 4.04,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.5,
+      "A2": 3.5,
+      "A3": 3.56,
+      "A4": 3.41,
+      "E1": 3.54,
+      "E2": 2.74,
+      "E3": 3.92,
+      "T1": 3.71,
+      "T2": 3.63,
+      "T3": 3.55
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 3.62,
+     "aesthetic": 4.07,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.54,
+      "A2": 3.48,
+      "A3": 3.57,
+      "A4": 3.56,
+      "E1": 3.52,
+      "E2": 2.67,
+      "E3": 3.66,
+      "T1": 3.59,
+      "T2": 3.63,
+      "T3": 3.6
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 3.6,
+     "aesthetic": 4.08,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.16,
+      "A2": 3.46,
+      "A3": 3.23,
+      "A4": 3.53,
+      "E1": 3.35,
+      "E2": 3.5,
+      "E3": 3.96,
+      "T1": 3.48,
+      "T2": 3.37,
+      "T3": 3.4
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 3.59,
+     "aesthetic": 3.89,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.62,
+      "A2": 3.34,
+      "A3": 3.67,
+      "A4": 3.5,
+      "E1": 3.28,
+      "E2": 3.38,
+      "E3": 3.54,
+      "T1": 3.17,
+      "T2": 3.54,
+      "T3": 3.12
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 3.58,
+     "aesthetic": 3.65,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.46,
+      "A2": 3.46,
+      "A3": 3.32,
+      "A4": 3.58,
+      "E1": 3.64,
+      "E2": 2.92,
+      "E3": 3.56,
+      "T1": 3.75,
+      "T2": 3.23,
+      "T3": 3.28
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 3.4,
+     "aesthetic": 3.08,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.4,
+      "A2": 3.13,
+      "A3": 3.27,
+      "A4": 2.96,
+      "E1": 3.16,
+      "E2": 2.99,
+      "E3": 3.54,
+      "T1": 3.54,
+      "T2": 2.67,
+      "T3": 3.51
+     }
+    },
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 2.37,
+     "aesthetic": 4.07,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.27,
+      "A2": 2.45,
+      "A3": 2.33,
+      "A4": 2.19,
+      "E1": 2.06,
+      "E2": 2.06,
+      "E3": 2.67,
+      "T1": 2.46,
+      "T2": 2.45,
+      "T3": 2.09
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 2.25,
+     "aesthetic": 3.09,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.16,
+      "A2": 2.11,
+      "A3": 2.17,
+      "A4": 2.21,
+      "E1": 2.27,
+      "E2": 1.82,
+      "E3": 2.42,
+      "T1": 2.05,
+      "T2": 2.21,
+      "T3": 2.14
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 2.2,
+     "aesthetic": 3.38,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.01,
+      "A2": 2.33,
+      "A3": 1.79,
+      "A4": 2.23,
+      "E1": 2.1,
+      "E2": 2.01,
+      "E3": 2.46,
+      "T1": 2.05,
+      "T2": 2.15,
+      "T3": 1.88
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 2.19,
+     "aesthetic": 3.6,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.1,
+      "A2": 2.08,
+      "A3": 2.07,
+      "A4": 2.31,
+      "E1": 1.83,
+      "E2": 2.01,
+      "E3": 2.38,
+      "T1": 2.31,
+      "T2": 1.76,
+      "T3": 2.1
+     }
+    }
+   ],
+   "fails": {
+    "render_failed": 4,
+    "static_run": 3
+   }
+  },
+  {
+   "id": "K",
+   "rows": [
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 3.94,
+     "aesthetic": 3.77,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.74,
+      "A2": 3.73,
+      "A3": 3.1,
+      "A4": 3.17,
+      "E1": 3.57,
+      "E2": 3.08,
+      "E3": 3.82,
+      "T1": 3.96,
+      "T2": 3.34,
+      "T3": 3.45
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 3.9,
+     "aesthetic": 4.12,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.51,
+      "A2": 3.44,
+      "A3": 3.29,
+      "A4": 3.51,
+      "E1": 3.58,
+      "E2": 3.04,
+      "E3": 3.74,
+      "T1": 3.65,
+      "T2": 3.07,
+      "T3": 3.1
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 3.72,
+     "aesthetic": 3.43,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.47,
+      "A2": 3.26,
+      "A3": 3.16,
+      "A4": 2.94,
+      "E1": 3,
+      "E2": 2.88,
+      "E3": 3.52,
+      "T1": 3.45,
+      "T2": 2.96,
+      "T3": 3.14
+     }
+    },
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.42,
+     "aesthetic": 3.93,
+     "exec": 1,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 3.73,
+      "A2": 3.4,
+      "A3": 3.61,
+      "A4": 3.62,
+      "E1": 3.83,
+      "E2": 2.82,
+      "E3": 4.21,
+      "T1": 3.71,
+      "T2": 3.68,
+      "T3": 3.31
+     }
+    },
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 3.4,
+     "aesthetic": 4.23,
+     "exec": 1,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 3.61,
+      "A2": 3.67,
+      "A3": 3.5,
+      "A4": 3.82,
+      "E1": 3.52,
+      "E2": 3.08,
+      "E3": 3.87,
+      "T1": 3.74,
+      "T2": 3.26,
+      "T3": 3.76
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 3.15,
+     "aesthetic": 3.49,
+     "exec": 1,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 3.27,
+      "A2": 3.31,
+      "A3": 3.2,
+      "A4": 3.29,
+      "E1": 3.35,
+      "E2": 2.8,
+      "E3": 3.4,
+      "T1": 3.57,
+      "T2": 3.21,
+      "T3": 2.76
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.15,
+     "aesthetic": 3.51,
+     "exec": 1,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 3.54,
+      "A2": 3.8,
+      "A3": 3.15,
+      "A4": 3.19,
+      "E1": 3.4,
+      "E2": 2.4,
+      "E3": 3.27,
+      "T1": 3.22,
+      "T2": 3.14,
+      "T3": 3.03
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 2.5,
+     "aesthetic": 3.98,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.15,
+      "A2": 2.25,
+      "A3": 2.01,
+      "A4": 2.52,
+      "E1": 2.09,
+      "E2": 2.35,
+      "E3": 2.56,
+      "T1": 2.5,
+      "T2": 2.12,
+      "T3": 2.46
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 2.48,
+     "aesthetic": 3.55,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.19,
+      "A2": 2.17,
+      "A3": 2.44,
+      "A4": 2.35,
+      "E1": 2.23,
+      "E2": 2.04,
+      "E3": 2.44,
+      "T1": 2.4,
+      "T2": 2.26,
+      "T3": 1.9
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 2.32,
+     "aesthetic": 3.06,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.06,
+      "A2": 2.09,
+      "A3": 1.95,
+      "A4": 1.94,
+      "E1": 2,
+      "E2": 1.94,
+      "E3": 2.24,
+      "T1": 1.95,
+      "T2": 1.81,
+      "T3": 2.18
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 1.95,
+     "aesthetic": 3.89,
+     "exec": 0.5,
+     "pass": 0,
+     "n": 2,
+     "signals": {
+      "A1": 2.31,
+      "A2": 2.34,
+      "A3": 2.58,
+      "A4": 2.23,
+      "E1": 2.17,
+      "E2": 2.32,
+      "E3": 2.58,
+      "T1": 2.6,
+      "T2": 2.33,
+      "T3": 2.06
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 1,
+     "aesthetic": 0,
+     "exec": 0,
+     "pass": 0,
+     "n": 2,
+     "signals": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "E1": 1,
+      "E2": 1,
+      "E3": 1,
+      "T1": 1,
+      "T2": 1,
+      "T3": 1
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 1,
+     "aesthetic": 0,
+     "exec": 0,
+     "pass": 0,
+     "n": 2,
+     "signals": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "E1": 1,
+      "E2": 1,
+      "E3": 1,
+      "T1": 1,
+      "T2": 1,
+      "T3": 1
+     }
+    }
+   ],
+   "fails": {
+    "compliance_violation": 5,
+    "render_failed": 8,
+    "static_run": 4
+   }
+  },
+  {
+   "id": "L",
+   "rows": [
+    {
+     "model": "claude-fable-5-2",
+     "label": "Claude Fable 5.2",
+     "tier": "T1",
+     "weighted": 3.87,
+     "aesthetic": 4.25,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.55,
+      "A2": 3.95,
+      "A3": 3.54,
+      "A4": 3.67,
+      "E1": 3.79,
+      "E2": 2.99,
+      "E3": 4.11,
+      "T1": 3.97,
+      "T2": 3.66,
+      "T3": 3.63
+     }
+    },
+    {
+     "model": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "tier": "T1",
+     "weighted": 3.84,
+     "aesthetic": 4.39,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.41,
+      "A2": 3.6,
+      "A3": 3.71,
+      "A4": 3.71,
+      "E1": 3.26,
+      "E2": 3.64,
+      "E3": 4.19,
+      "T1": 3.6,
+      "T2": 3.92,
+      "T3": 3.08
+     }
+    },
+    {
+     "model": "gemini-4-carbon",
+     "label": "Gemini 4 Carbon",
+     "tier": "T1",
+     "weighted": 3.76,
+     "aesthetic": 4.28,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.71,
+      "A2": 3.88,
+      "A3": 3.19,
+      "A4": 3.67,
+      "E1": 3.46,
+      "E2": 3.26,
+      "E3": 3.71,
+      "T1": 3.74,
+      "T2": 3.79,
+      "T3": 3.13
+     }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "tier": "T2",
+     "weighted": 3.71,
+     "aesthetic": 4.2,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.67,
+      "A2": 3.63,
+      "A3": 3.13,
+      "A4": 3.32,
+      "E1": 3.69,
+      "E2": 3.12,
+      "E3": 3.98,
+      "T1": 3.41,
+      "T2": 3.14,
+      "T3": 3.23
+     }
+    },
+    {
+     "model": "gemini-4-neon",
+     "label": "Gemini 4 Neon",
+     "tier": "T2",
+     "weighted": 3.71,
+     "aesthetic": 3.84,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.34,
+      "A2": 3.57,
+      "A3": 3.7,
+      "A4": 3.26,
+      "E1": 3.45,
+      "E2": 3.06,
+      "E3": 3.98,
+      "T1": 3.5,
+      "T2": 3.36,
+      "T3": 3.63
+     }
+    },
+    {
+     "model": "kimi-k3.1-pro",
+     "label": "Kimi K3.1 Pro",
+     "tier": "T2",
+     "weighted": 3.64,
+     "aesthetic": 4.09,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.45,
+      "A2": 3.55,
+      "A3": 3.65,
+      "A4": 3.67,
+      "E1": 3.58,
+      "E2": 2.62,
+      "E3": 3.75,
+      "T1": 3.68,
+      "T2": 2.9,
+      "T3": 3.21
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "label": "Claude Opus 5.5",
+     "tier": "T2",
+     "weighted": 3.54,
+     "aesthetic": 3.65,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.46,
+      "A2": 3.49,
+      "A3": 3.46,
+      "A4": 3.39,
+      "E1": 3.19,
+      "E2": 2.94,
+      "E3": 3.36,
+      "T1": 3.86,
+      "T2": 3.05,
+      "T3": 2.84
+     }
+    },
+    {
+     "model": "gemini-4-hydrogen",
+     "label": "Gemini 4 Hydrogen",
+     "tier": "T3",
+     "weighted": 3.51,
+     "aesthetic": 3.62,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.33,
+      "A2": 3.37,
+      "A3": 3.48,
+      "A4": 3.06,
+      "E1": 3.35,
+      "E2": 2.71,
+      "E3": 3.67,
+      "T1": 3.51,
+      "T2": 2.83,
+      "T3": 3.03
+     }
+    },
+    {
+     "model": "minimax-m4",
+     "label": "MiniMax-M4",
+     "tier": "T3",
+     "weighted": 3.44,
+     "aesthetic": 3.31,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 2.98,
+      "A2": 3.6,
+      "A3": 3.16,
+      "A4": 3.23,
+      "E1": 2.96,
+      "E2": 2.97,
+      "E3": 3.53,
+      "T1": 3.47,
+      "T2": 2.84,
+      "T3": 2.75
+     }
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "label": "Claude Haiku 5.5",
+     "tier": "T3",
+     "weighted": 3.37,
+     "aesthetic": 3.48,
+     "exec": 1,
+     "pass": 2,
+     "n": 2,
+     "signals": {
+      "A1": 3.18,
+      "A2": 3.67,
+      "A3": 3.09,
+      "A4": 2.92,
+      "E1": 3.09,
+      "E2": 2.42,
+      "E3": 3.33,
+      "T1": 3.15,
+      "T2": 3.21,
+      "T3": 3.17
+     }
+    },
+    {
+     "model": "qwen4-max",
+     "label": "Qwen4-Max",
+     "tier": "T1",
+     "weighted": 2.41,
+     "aesthetic": 3.93,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.13,
+      "A2": 2.19,
+      "A3": 2.48,
+      "A4": 2.21,
+      "E1": 2.39,
+      "E2": 2.25,
+      "E3": 2.35,
+      "T1": 2.44,
+      "T2": 2.42,
+      "T3": 2.2
+     }
+    },
+    {
+     "model": "glm-5.4",
+     "label": "GLM-5.4",
+     "tier": "T2",
+     "weighted": 2.28,
+     "aesthetic": 4.1,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 2.08,
+      "A2": 2.38,
+      "A3": 2.1,
+      "A4": 2.33,
+      "E1": 1.98,
+      "E2": 1.94,
+      "E3": 2.47,
+      "T1": 2.13,
+      "T2": 1.96,
+      "T3": 2.16
+     }
+    },
+    {
+     "model": "deepseek-v4.1-flash",
+     "label": "DeepSeek V4.1 Flash",
+     "tier": "T3",
+     "weighted": 2.25,
+     "aesthetic": 3.03,
+     "exec": 0.5,
+     "pass": 1,
+     "n": 2,
+     "signals": {
+      "A1": 1.98,
+      "A2": 2.06,
+      "A3": 1.84,
+      "A4": 2.3,
+      "E1": 1.91,
+      "E2": 2.23,
+      "E3": 2.33,
+      "T1": 2.12,
+      "T2": 2.38,
+      "T3": 2.14
+     }
+    }
+   ],
+   "fails": {
+    "static_run": 8,
+    "render_failed": 3
+   }
+  }
+ ],
  "stacks": [
   {
    "id": "S1",
@@ -1541,5 +5412,265 @@
    "name": "React / Remotion",
    "short": "Remotion"
   }
- ]
+ ],
+ "scoring": {
+  "signals": {
+   "A1": {
+    "name": "构图平衡",
+    "algo": "frame luminance centroid offset from frame center; quadrant energy entropy; whitespace ratio",
+    "unit": "ratio"
+   },
+   "A2": {
+    "name": "配色",
+    "algo": "quantised 12-hue histogram -> hue count; dominant share; saturation mean; fg/bg deltaE",
+    "unit": "count"
+   },
+   "A3": {
+    "name": "字体排印",
+    "algo": "glyph clustering -> font families; text-height histogram peaks -> hierarchy levels; edge-alignment repeat count; min font px",
+    "unit": "count"
+   },
+   "A4": {
+    "name": "元素密度",
+    "algo": "elements per 1e6 px; edge density at 768px; element area entropy",
+    "unit": "density"
+   },
+   "E1": {
+    "name": "语义承载",
+    "algo": "beat windows from script -> OCR text + detected shapes -> match against expected grammar; coverage per beat",
+    "unit": "beat hit ratio"
+   },
+   "E2": {
+    "name": "视觉化程度",
+    "algo": "text pixel ratio vs graphic pixel ratio",
+    "unit": "ratio"
+   },
+   "E3": {
+    "name": "可读性",
+    "algo": "multiscale OCR coverage; min font height as % of frame height; WCAG contrast ratio",
+    "unit": "ratio"
+   },
+   "T1": {
+    "name": "节奏起伏",
+    "algo": "per-second frame-diff envelope; static second ratio; coefficient of variation",
+    "unit": "ratio"
+   },
+   "T2": {
+    "name": "剪辑密度",
+    "algo": "histogram-shift cut detection -> cuts per minute; transition type classification",
+    "unit": "cuts/min"
+   },
+   "T3": {
+    "name": "积累-释放",
+    "algo": "first derivative of motion envelope; detect low->climb->surge->fall structure",
+    "unit": "structured?"
+   }
+  },
+  "anchors": {
+   "A1": {
+    "1": "重心贴边、留白 <5% 或 >70%",
+    "3": "重心在中心区、留白 20-40%",
+    "5": "重心稳定 + 明确构图 + 留白随 beat 变化"
+   },
+   "A2": {
+    "1": "色相 >7 或饱和度均值 >0.85（艳俗）/ <0.1（发灰）",
+    "3": "色相 3-5、主色 40-70%",
+    "5": "色相 <=3、主色 + 单一强调色、ΔE 对比清晰"
+   },
+   "A3": {
+    "1": "字体族 >3、层级 >6 或无层级、对齐杂乱",
+    "3": "字体族 2、层级 3-4、主要元素对齐",
+    "5": "字体族 <=2、层级 3-4、网格对齐、最小字号 >=屏高 3%"
+   },
+   "A4": {
+    "1": "挤满（边缘密度 >均值 3σ）或几乎空",
+    "3": "在区间内",
+    "5": "密度随 beat 起伏（钩子密、机制疏）"
+   },
+   "E1": {
+    "1": "画面与文案无关",
+    "3": "部分匹配",
+    "5": "每个 beat 都有对应视觉主体"
+   },
+   "E2": {
+    "1": "文字像素 >70%（用字幕当画面）",
+    "3": "40-70%",
+    "5": "<40% 且概念有具象化"
+   },
+   "E3": {
+    "1": "OCR 覆盖 <80% 或对比 <3:1",
+    "3": "80-95%、对比 3-4.5:1",
+    "5": ">=95%、对比 >=4.5:1、无越界裁切"
+   },
+   "T1": {
+    "1": "一直静止 或 全程匀速（CV<0.15）",
+    "3": "静止秒 25-40%、CV 0.2-0.4",
+    "5": "静止秒 <25%、CV >0.4、有明确强弱拍"
+   },
+   "T2": {
+    "1": "0-1 切/分钟（一镜到底念稿）",
+    "3": "3-8 切/分钟",
+    "5": "8-20 切/分钟且转场 >=3 种"
+   },
+   "T3": {
+    "1": "单调无峰",
+    "3": "有峰但无铺垫",
+    "5": "有铺垫有爆点有回落"
+   }
+  },
+  "evaluators": {
+   "R0": {
+    "kind": "deterministic",
+    "cost": 0,
+    "outputs": "facts",
+    "may_produce_scores": false
+   },
+   "R1": {
+    "kind": "reference_model",
+    "cost": 0,
+    "outputs": "relative reference",
+    "must_pass_tau": 0.5
+   },
+   "R2": {
+    "kind": "mllm_pairwise",
+    "cost": "0.01-0.05/req",
+    "outputs": "pairwise preference",
+    "position_swap": true,
+    "cross_family": 2
+   },
+   "R3": {
+    "kind": "human",
+    "cost": "6-8 person-hours",
+    "outputs": "gold standard",
+    "blind": true,
+    "samples_per_scenario": 8,
+    "raters": 2
+   }
+  },
+  "validation": {
+   "human_gold": "per scenario: 8 videos, pairwise blind, Bradley-Terry",
+   "agreement": {
+    "metric": "Kendall tau",
+    "pass": 0.5,
+    "on_fail": "remove from leaderboard, keep as diagnostic"
+   },
+   "known_answers": {
+    "n_negative": 20,
+    "kinds": [
+     "black",
+     "text_overflow",
+     "static",
+     "dirty_palette",
+     "clipped_subtitles"
+    ],
+    "pass": "all judged low"
+   },
+   "repeatability": {
+    "r0": "variance must be 0",
+    "r1": "variance <5%"
+   },
+   "inter_rater": {
+    "metric": "Krippendorff alpha",
+    "pass": 0.667
+   },
+   "judge_robustness": {
+    "metric": "Spearman across two MLLM families",
+    "pass": 0.6
+   },
+   "weight_sensitivity": {
+    "perturb": 0.2,
+    "on_rank_flip": "declare those rows inseparable"
+   }
+  },
+  "pass_bar": {
+   "layer_a_all_pass": true,
+   "aesthetic_min": 3
+  },
+  "scenario_weights": {
+   "A": {
+    "A": 30,
+    "E": 40,
+    "T": 20,
+    "compliance": 10,
+    "why": "长片靠讲明白，不是靠炫"
+   },
+   "B": {
+    "A": 35,
+    "E": 35,
+    "T": 20,
+    "compliance": 10,
+    "why": "机制图必须清楚"
+   },
+   "C": {
+    "A": 30,
+    "E": 30,
+    "T": 10,
+    "compliance": 30,
+    "why": "违规即不合格"
+   },
+   "D": {
+    "A": 30,
+    "E": 30,
+    "T": 10,
+    "compliance": 30,
+    "why": "违规即不合格"
+   },
+   "E": {
+    "A": 30,
+    "E": 30,
+    "T": 10,
+    "compliance": 30,
+    "why": "违规即不合格"
+   },
+   "F": {
+    "A": 35,
+    "E": 30,
+    "T": 20,
+    "compliance": 15,
+    "why": "路径图要密而不乱"
+   },
+   "G": {
+    "A": 25,
+    "E": 45,
+    "T": 15,
+    "compliance": 15,
+    "why": "讲错比难看严重得多"
+   },
+   "H": {
+    "A": 25,
+    "E": 20,
+    "T": 45,
+    "compliance": 10,
+    "why": "45 秒成败在留不留人"
+   },
+   "I": {
+    "A": 35,
+    "E": 30,
+    "T": 25,
+    "compliance": 10,
+    "why": "对比条要一眼看懂"
+   },
+   "J": {
+    "A": 40,
+    "E": 30,
+    "T": 20,
+    "compliance": 10,
+    "why": "数字看不清等于没做"
+   },
+   "K": {
+    "A": 30,
+    "E": 30,
+    "T": 10,
+    "compliance": 30,
+    "why": "违规即不合格"
+   },
+   "L": {
+    "A": 30,
+    "E": 40,
+    "T": 15,
+    "compliance": 15,
+    "why": "家长要能照做"
+   }
+  }
+ }
 }

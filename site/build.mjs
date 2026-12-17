@@ -6,6 +6,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const DATA = join(HERE, 'data');
 const RUNS = JSON.parse(readFileSync(join(DATA, 'runs.json'), 'utf8')).runs;
 const SUM = JSON.parse(readFileSync(join(DATA, 'summary.json'), 'utf8'));
+const SC = SUM.scoring;              // signals / anchors / evaluators / validation / pass_bar
+const SRANKS = new Map((SUM.scenarioRanks || []).map((r) => [r.id, r]));
 const MODELS = SUM.models, SCEN = SUM.scenarios;
 const M = new Map(MODELS.map((m) => [m.id, m]));
 const STACKS = [{ id: 'S1', name: 'HTML / GSAP', short: 'HTML' }, { id: 'S2', name: 'React / Remotion', short: 'Remotion' }];
@@ -57,7 +59,7 @@ const groupsFor = {
 const groupCount = (key) => Math.max(...[...(groupsFor[key] || groupsFor.pass_rate).values()]);
 const groupLetter = (id, key) => { const g = groupsFor[key] || groupsFor.pass_rate; if (groupCount(key) <= 1) return '—'; return String.fromCharCode(64 + Math.min(26, g.get(id) || 1)); };
 
-const NAV = [['index.html', '总览'], ['leaderboard.html', '排行榜'], ['compare.html', '对比板'], ['scenarios.html', '场景'], ['runs.html', '作品墙'], ['fidelity.html', '保真度'], ['method.html', '方法']];
+const NAV = [['index.html', '总览'], ['leaderboard.html', '排行榜'], ['compare.html', '对比板'], ['scenarios.html', '场景'], ['runs.html', '作品墙'], ['rubric.html', '打分口径'], ['fidelity.html', '保真度'], ['method.html', '方法']];
 
 function page({ title, path, body, desc }) {
   return `<!doctype html><html lang="zh-CN"><head>
@@ -120,13 +122,14 @@ const indexBody = `<div class="wrap">
 
 <section>
   <div class="sec-head"><h2><span class="num">02</span>场景 × 模型：审美分矩阵</h2><a href="compare.html" style="margin-left:auto;font-size:13px;color:var(--cy)">看对比板 →</a></div>
-  <p class="sub">横轴 12 场景，纵轴 13 模型。颜色只表示同一列内的相对高低——<b>场景之间不做绝对分比较</b>，不同题材的视觉难度本来就不同。每格 n=1。</p>
+  <p class="sub">横轴 12 场景，纵轴 13 模型。格内数字是<b>该场景加权分</b>（权重按场景不同，见 <a href="rubric.html">打分口径</a>）。颜色只表示同一列内的相对高低——<b>场景之间不做绝对分比较</b>。每格 n=1。点列头进场景页看分项与失败模式。</p>
   <div class="matrix-wrap"><table class="matrix">
-    <thead><tr><th style="text-align:left">模型 / 场景</th>${SCEN.map((s) => `<th style="text-align:center"><a href="scenarios.html#${s.id}" style="color:${s.accent}">${s.id}</a></th>`).join('')}</tr></thead>
+    <thead><tr><th style="text-align:left">模型 / 场景（点击列头进场景页）</th>${SCEN.map((s) => `<th style="text-align:center"><a href="scenario-${s.id}.html" style="color:${s.accent}" title="${esc(s.name)} · ${s.duration}s">${s.id}</a></th>`).join('')}</tr></thead>
     <tbody>${SUM.matrix[0].cells.map((_, mi) => {
       const m = M.get(SUM.matrix[0].cells[mi].model);
       return `<tr><td class="sc">${esc(m.label)} <span class="badge">${m.tier}</span></td>
-      ${SUM.matrix.map((row) => { const c = row.cells[mi]; return c.aesthetic > 0 ? `<td class="v" ${heatCell(c.aesthetic)}>${f2(c.aesthetic)}</td>` : `<td class="v" style="text-align:center;color:var(--dim2)">—</td>`; }).join('')}</tr>`;
+      ${SUM.matrix.map((row) => { const c = row.cells[mi]; const v = c.weighted ?? c.aesthetic;
+        return v > 0 ? `<td class="v" ${heatCell(v)}>${f2(v)}</td>` : `<td class="v" style="text-align:center;color:var(--dim2)">—</td>`; }).join('')}</tr>`;
     }).join('')}</tbody>
   </table></div>
 </section>
@@ -140,6 +143,16 @@ const indexBody = `<div class="wrap">
     <div class="strip-pair"><img src="assets/strips/${r.run_id}.jpg" alt=""/><img src="assets/strips/${s2.run_id}.jpg" alt=""/></div>
     <div class="read">审美 <b>${f2(r.metrics.aesthetic)}</b> · 静止 ${pct(r.metrics.static_second_ratio)} · 迭代 ${r.metrics.iterations_to_first_render} · ${usd(r.cost_usd)}${r.failure ? ` · <span style="color:var(--rd)">✗ ${r.failure}</span>` : ''}</div></div>`;
   }).join('')}</div>
+</section>
+
+<section>
+  <div class="sec-head"><h2><span class="num">03.5</span>谁打分？（详见 <a href="rubric.html" style="color:var(--cy)">打分口径</a>）</h2></div>
+  <p class="sub">四个评审者，各自只能干自己的事：<b>R0 确定性算法出事实</b>（有没有片子、动不动、字幕读不读得出）、<b>R1 参考模型出参考序</b>（DOVER / Q-Align / LAION，分布外所以只当参考）、<b>R2 MLLM 成对评审出偏好</b>（换序防位置偏见）、<b>R3 人类盲投出金标准</b>。任何自动指标必须在人类排序上 Kendall τ ≥ 0.5 才准进主榜。</p>
+  <div class="grid3">
+    <div class="card"><div class="k">R0 · 确定性</div><h3>10 个可观察信号</h3><p>美观 4（构图/配色/排印/密度）+ 表现力 3（语义承载/视觉化/可读性）+ 张力 3（节奏/剪辑/积累-释放）。全部本地 CPU 计算，$0。</p></div>
+    <div class="card"><div class="k">R2 + R3 · 人机</div><h3>MLLM 只判"谁更好"</h3><p>不判绝对分（模型给分系统性偏高）；时序与镜头轨迹不让 MLLM 判（FrontierVideo 已证不可靠）。人类每场景抽 8 条盲投做锚。</p></div>
+    <div class="card"><div class="k">证伪</div><h3>6 道检验关卡</h3><p>人类一致性 τ、20 条故意崩坏的已知答案集、R0 重复性方差必须为 0、评审者 α ≥ 0.667、双家族裁判 Spearman ≥ 0.6、权重扰动 ±20% 看名次是否翻转。</p></div>
+  </div>
 </section>
 
 <section>
@@ -397,6 +410,142 @@ ${issues.length ? `<div class="panel"><div class="tl">${issues.map(([l, d]) => `
   });
 }
 
+/* ============ 场景详情页 ============ */
+const SIGNAL_GROUPS = [['A', '美观', ['A1', 'A2', 'A3', 'A4']], ['E', '表现力', ['E1', 'E2', 'E3']], ['T', '张力', ['T1', 'T2', 'T3']]];
+function scenarioPage(s) {
+  const R = SRANKS.get(s.id) || { rows: [], fails: {}, weights: SC.scenario_weights[s.id] };
+  const W = R.weights || SC.scenario_weights[s.id];
+  const runsHere = RUNS.filter((r) => r.scenario.id === s.id);
+  const failList = Object.entries(R.fails || {}).sort((a, b) => b[1] - a[1]);
+  return page({
+    title: `${s.name} · ${s.duration}s`, path: 'scenarios.html',
+    desc: `${s.name}：${s.duration} 秒，13 模型 × 2 栈，按该场景权重打分。`,
+    body: `<div class="wrap">
+<div class="hero" style="padding-bottom:8px"><div class="eyebrow">Scenario ${s.id}</div>
+<h1 style="font-size:clamp(24px,3vw,38px)">${esc(s.name)}<span style="font-size:.5em;color:var(--dim);font-weight:400"> · ${s.duration}s · ${s.aspect}</span></h1>
+<p class="lede">任务：${esc(s.task)}　视觉语法：${esc(s.grammar)}${s.regulated ? '　<span class="badge warn">合规硬约束</span>' : ''}</p></div>
+
+<section style="padding-top:6px">
+<div class="sec-head"><h2><span class="num">权重</span>这个场景更看重什么</h2><span class="sub" style="margin:0">${esc(W.why)}</span></div>
+<div class="kpis" style="grid-template-columns:repeat(4,1fr);margin-top:4px">
+  <div class="kpi"><div class="n num" style="color:var(--vi)">${W.A}%</div><div class="l">美观</div></div>
+  <div class="kpi"><div class="n num" style="color:var(--cy)">${W.E}%</div><div class="l">表现力</div></div>
+  <div class="kpi"><div class="n num" style="color:var(--pk)">${W.T}%</div><div class="l">张力</div></div>
+  <div class="kpi"><div class="n num" style="color:${s.regulated ? 'var(--am)' : 'var(--dim)'}">${W.compliance}%</div><div class="l">合规${s.regulated ? '（违规一票否决）' : ''}</div></div>
+</div>
+</section>
+
+<section>
+<div class="sec-head"><h2><span class="num">01</span>13 模型 × 2 栈（按本场景加权分排序）</h2><span class="sub" style="margin:0">n=2 / 模型（每栈 1 条）</span></div>
+<div style="overflow-x:auto"><table class="data"><thead><tr>
+<th class="no">#</th><th>模型</th><th>档</th><th class="no">加权 ↑</th><th class="no">exec ↑</th>
+${SIGNAL_GROUPS.map(([, g]) => `<th class="no">${g}</th>`).join('')}
+<th class="no">静止秒 ↓</th><th class="no">合格</th>
+</tr></thead><tbody>
+${R.rows.map((r, i) => `<tr>
+<td class="num" style="color:var(--dim2)">${i + 1}</td>
+<td style="font-weight:600">${esc(r.label)}</td>
+<td><span class="badge">${r.tier}</span></td>
+<td><span class="num" style="color:${heat(r.weighted).fg};font-weight:700;background:${heat(r.weighted).bg};padding:1px 6px;border-radius:4px">${f2(r.weighted)}</span></td>
+<td class="num">${pct(r.exec)}</td>
+${SIGNAL_GROUPS.map(([, , keys]) => `<td class="num" style="color:var(--dim)">${(keys.reduce((a, k) => a + (r.signals[k] || 0), 0) / keys.length).toFixed(2)}</td>`).join('')}
+<td class="num">${(runsHere.filter((x) => x.model.id === r.model).reduce((a, x) => a + x.metrics.static_second_ratio, 0) / runsHere.filter((x) => x.model.id === r.model).length * 100).toFixed(0)}%</td>
+<td class="num">${r.pass}/${r.n}</td>
+</tr>`).join('')}
+</tbody></table></div>
+<p class="sub" style="margin-top:12px">三列分项（美观/表现力/张力）是该组 3–4 个信号的平均锚点分（1–5）。加权分才用于排序——同一个模型在 45s 广告与 150s 科普上的名次不同，这是设计意图，不是 bug。</p>
+</section>
+
+<section>
+<div class="sec-head"><h2><span class="num">02</span>这个场景的失败模式</h2></div>
+${failList.length ? `<div class="panel"><div class="kv" style="grid-template-columns:1fr auto">
+${failList.map(([f, n]) => `<div class="k" style="font-family:var(--mono);text-transform:none;font-size:12.5px">${esc(f)}</div><div class="v">${n} 条</div>`).join('')}
+</div></div>` : '<div class="panel"><p style="color:var(--gr)">本场景暂无失败（mock 未模拟）。</p></div>'}
+<p class="sub" style="margin-top:12px">失败模式是<b>最有价值的产物</b>：它告诉你"这一类题最容易死在哪"，比名次更能指导下一步。</p>
+</section>
+
+<section>
+<div class="sec-head"><h2><span class="num">03</span>抽帧对比</h2><a href="compare.html" style="margin-left:auto;font-size:13px;color:var(--cy)">打开对比板 →</a></div>
+<div class="board">${R.rows.flatMap((row) => STACKS.map((st) => {
+  const r = RUNS.find((x) => x.scenario.id === s.id && x.model.id === row.model && x.stack.id === st.id);
+  if (!r) return '';
+  return `<a class="tile" href="run-${r.run_id}.html"><img src="assets/strips/${r.run_id}.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">${esc(row.label)}</span><span class="tier">${st.short}</span></div><div class="chips"><span class="chip num">加权 ${f2(r.metrics.weighted_score)}</span><span class="chip num">审美 ${f2(r.metrics.aesthetic)}</span><span class="chip num">${usd(r.cost_usd)}</span>${r.failure ? `<span class="chip r">✗ ${r.failure}</span>` : ''}</div></div></a>`;
+}).join('')).join('')}</div>
+</section>
+</div>`,
+  });
+}
+
+/* ============ 打分口径页 ============ */
+const SIGN = Object.entries(SC.signals);
+const rubricBody = `<div class="wrap">
+<div class="hero" style="padding-bottom:10px"><div class="eyebrow">Rubric</div>
+<h1 style="font-size:clamp(26px,3.2vw,40px)">打分口径</h1>
+<p class="lede">"美观 / 表现力 / 张力"这些词不能靠一个总分糊过去，必须拆成可观察的信号；也不能全交给机器，必须有人的盲评做锚。这一页把每个词拆到底，并说明每一项由谁测、怎么测、怎么证明测准了。</p></div>
+
+<section>
+<div class="sec-head"><h2><span class="num">01</span>四个评审者，各自只能干自己的事</h2></div>
+<table class="data"><thead><tr><th>评审者</th><th>是谁</th><th>成本</th><th>只允许做什么</th><th>不许做什么</th></tr></thead><tbody>
+<tr><td style="font-weight:600">R0 确定性算法</td><td>自己写的 ffmpeg/Pillow/OCR 脚本</td><td class="num" style="color:var(--gr)">$0</td><td>出<b>事实</b>：有没有片子、动不动、字幕读不读得出、颜色脏不脏</td><td style="color:var(--dim)">不给"好不好看"打分</td></tr>
+<tr><td style="font-weight:600">R1 参考模型</td><td>DOVER / Q-Align / LAION-Aesthetic / VBench</td><td class="num">本地几秒/条</td><td>出<b>参考序</b>：美学分、技术质量、主体一致性</td><td style="color:var(--dim)">这些模型在自然视频上训练，对"深色底+大字排版"是<b>分布外</b>，不能当主判</td></tr>
+<tr><td style="font-weight:600">R2 MLLM 成对评审</td><td>两个不同家族的 MLLM 做裁判</td><td class="num">$0.01–0.05/次</td><td>只判<b>两条谁更好</b>，且必须换序两次防位置偏见</td><td style="color:var(--dim)">不判绝对分；不判时序与镜头轨迹（FrontierVideo 已证不可靠）</td></tr>
+<tr><td style="font-weight:600">R3 人类</td><td>盲投 + 专家 rubric</td><td class="num">6–8 人时</td><td><b>金标准</b>：真正的好坏排序</td><td style="color:var(--dim)">不能做大规模（成本高，只做锚点）</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<div class="sec-head"><h2><span class="num">02</span>10 个可观察信号（每项 1–5 分，锚点写死）</h2></div>
+<p class="sub">这是把三个模糊词拆开之后的全部内容。每一项都能用算法算，也都能被人复核。</p>
+<table class="data"><thead><tr><th>组</th><th>信号</th><th>测什么（算法）</th><th>1 分</th><th>3 分</th><th>5 分</th></tr></thead><tbody>
+${SIGNAL_GROUPS.map(([gk, gname, keys]) => keys.map((k, idx) => {
+  const sig = SC.signals[k], a = SC.anchors[k];
+  return `<tr>${idx === 0 ? `<td rowspan="${keys.length}" style="font-weight:700;vertical-align:top;white-space:nowrap;color:${gk === 'A' ? 'var(--vi)' : gk === 'E' ? 'var(--cy)' : 'var(--pk)'}">${gname}</td>` : ''}
+  <td style="font-weight:600">${k} · ${esc(sig.name)}</td>
+  <td style="color:var(--dim);white-space:normal;min-width:220px">${esc(sig.algo)}</td>
+  <td style="color:var(--rd);white-space:normal;font-size:12.5px">${esc(a['1'])}</td>
+  <td style="color:var(--am);white-space:normal;font-size:12.5px">${esc(a['3'])}</td>
+  <td style="color:var(--gr);white-space:normal;font-size:12.5px">${esc(a['5'])}</td></tr>`;
+}).join('')).join('')}
+</tbody></table>
+</section>
+
+<section>
+<div class="sec-head"><h2><span class="num">03</span>场景不同，权重必须不同</h2></div>
+<p class="sub">同一个模型在 45 秒广告上强、在 150 秒科普上弱是常态。所以权重按场景重算，每个场景独立成榜。<b>权重是先验设定，不是拟合值</b>，所以必须做 ±20% 扰动检验。</p>
+<div style="overflow-x:auto"><table class="data"><thead><tr><th>场景</th><th>时长</th><th class="no">美观</th><th class="no">表现力</th><th class="no">张力</th><th class="no">合规</th><th>为什么这么配</th></tr></thead><tbody>
+${SCEN.map((sc) => { const w = SC.scenario_weights[sc.id]; return `<tr>
+<td style="font-weight:600"><a href="scenario-${sc.id}.html">${sc.id} · ${esc(sc.name)}</a></td>
+<td class="num">${sc.duration}s</td>
+<td class="num" style="color:var(--vi)">${w.A}%</td><td class="num" style="color:var(--cy)">${w.E}%</td>
+<td class="num" style="color:var(--pk)">${w.T}%</td><td class="num" style="color:${sc.regulated ? 'var(--am)' : 'var(--dim)'}">${w.compliance}%</td>
+<td style="color:var(--dim);white-space:normal">${esc(w.why)}</td></tr>`; }).join('')}
+</tbody></table></div>
+</section>
+
+<section>
+<div class="sec-head"><h2><span class="num">04</span>怎么证明这些分数是准的（6 道关卡）</h2></div>
+<div class="grid3">
+<div class="card"><div class="k">① 人类金标准</div><h3>每场景 8 条盲投</h3><p>成对盲投出人类排序（Bradley–Terry），作为本项目语料内的标尺。</p></div>
+<div class="card"><div class="k">② 机器 vs 人</div><h3>Kendall τ ≥ 0.5</h3><p>自动指标排序 vs 人类排序。不达标的指标<b>从主榜移除</b>，只在方法页当诊断值。</p></div>
+<div class="card"><div class="k">③ 已知答案集</div><h3>20 条故意崩坏</h3><p>黑屏、文字溢出、全程静止、配色脏、字幕裁切 —— 机器必须全判低分，一条误判都不许有。</p></div>
+<div class="card"><div class="k">④ 重复性</div><h3>R0 方差 = 0</h3><p>同一条片子跑 3 次，确定性指标必须完全一致；参考模型方差 &lt;5%。</p></div>
+<div class="card"><div class="k">⑤ 评审者一致性</div><h3>Krippendorff α ≥ 0.667</h3><p>两名评审同一批 rubric。α 低说明锚点写得不清，要重写。</p></div>
+<div class="card"><div class="k">⑥ 双家族稳健</div><h3>Spearman ≥ 0.6</h3><p>两个不同家族的 MLLM 裁判排序要一致；不一致就不报 MLLM 分。</p></div>
+</div>
+<p class="sub" style="margin-top:14px"><b>一句话</b>：任何一个自动指标，只有同时通过 ①②③④ 才能进主榜；否则只能在方法页出现，标注"诊断值，不进分"。</p>
+</section>
+
+<section>
+<div class="sec-head"><h2><span class="num">05</span>诚实交代</h2></div>
+<table class="data"><thead><tr><th>缺口</th><th>现状</th><th>补法</th></tr></thead><tbody>
+<tr><td style="font-weight:600">美感没有公认标尺</td><td style="color:var(--dim)">设计圈本身对"好看"就没有统一标准</td><td>用人类 BT 作为<b>本项目语料内</b>的标尺，只声明"在本语料上"，不宣称普适</td></tr>
+<tr><td style="font-weight:600">参考模型分布外</td><td style="color:var(--dim)">DOVER / LAION 在照片与 UGC 视频上训的</td><td>只当参考列；τ 不达标就移除</td></tr>
+<tr><td style="font-weight:600">MLLM 时序不可靠</td><td style="color:var(--dim)">FrontierVideo 已证</td><td>不让它判时序；时序只信 R0 的逐秒运动包络</td></tr>
+<tr><td style="font-weight:600">E1 语义承载难自动</td><td style="color:var(--dim)">图文配对靠规则</td><td>规则 + R3 抽查，报"抽查一致率"</td></tr>
+<tr><td style="font-weight:600">人类样本小</td><td style="color:var(--dim)">每场景 8 条 × 2 人</td><td>明确标 n，不给跨场景推广结论</td></tr>
+</tbody></table>
+</section></div>`;
+
 /* ============ 写文件 ============ */
 writeFileSync(join(HERE, 'index.html'), page({ title: '总览', path: 'index.html', body: indexBody, desc: '代码动画审美评测：13 个模型 × 12 个场景 × 2 套渲染栈。' }));
 writeFileSync(join(HERE, 'leaderboard.html'), lbPage('pass_rate', '排行榜 · 按合格率', '默认排序键是<b>合格率</b>（层 A 全过且审美 ≥ 3.0），不是加权总分。同档模型 CI 重叠，档内不宣称高下。', 'leaderboard.html'));
@@ -404,9 +553,11 @@ writeFileSync(join(HERE, 'leaderboard-aesthetic.html'), lbPage('aesthetic', '排
 writeFileSync(join(HERE, 'leaderboard-cost.html'), lbPage('cost_per_pass', '排行榜 · 按 $/合格片', '最实际的成本列：分母只算合格片。跑不通、违规、审美不达标的都进不了分母。', 'leaderboard-cost.html'));
 writeFileSync(join(HERE, 'compare.html'), page({ title: '对比板', path: 'compare.html', body: cmpBody, desc: '同一场景下 13 个模型 × 2 套栈的抽帧条并排对比。' }));
 writeFileSync(join(HERE, 'scenarios.html'), page({ title: '场景', path: 'scenarios.html', body: scenBody, desc: '12 个大众关注场景，含时长、任务与前三名模型。' }));
+for (const s of SCEN) writeFileSync(join(HERE, `scenario-${s.id}.html`), scenarioPage(s));
+writeFileSync(join(HERE, 'rubric.html'), page({ title: '打分口径', path: 'rubric.html', body: rubricBody, desc: '四个评审者、10 个可观察信号、场景权重、6 道证伪关卡。' }));
 writeFileSync(join(HERE, 'runs.html'), page({ title: '作品墙', path: 'runs.html', body: runsBody, desc: '全部 run 的抽帧条。' }));
 writeFileSync(join(HERE, 'fidelity.html'), page({ title: '保真度', path: 'fidelity.html', body: fidBody, desc: '六项模型保真度探针。' }));
 writeFileSync(join(HERE, 'method.html'), page({ title: '方法', path: 'method.html', body: methodBody, desc: '四层指标、已定口径与局限。' }));
 const pub = RUNS.filter((r) => (r.scenario.id === 'A' || r.scenario.id === 'H') && r.stack.id === 'S1');
 for (const r of pub) writeFileSync(join(HERE, `run-${r.run_id}.html`), runPage(r));
-console.log(JSON.stringify({ ok: true, pages: 9 + pub.length }));
+console.log(JSON.stringify({ ok: true, pages: 10 + SCEN.length + pub.length }));
