@@ -2,277 +2,312 @@
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>数据新闻财报 · 60s · Code Video Bench</title>
 <meta name="description" content="数据新闻财报：60 秒，13 模型 × 2 栈全部片子与该场景的评分口径。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="数据新闻财报 · 60s · Code Video Bench"/>
+<meta property="og:description" content="数据新闻财报：60 秒，13 模型 × 2 栈全部片子与该场景的评分口径。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
 <link rel="stylesheet" href="assets/style.css"/>
 </head><body>
 <nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
-  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="on">场景</a><a href="method.html" class="">方法</a></div>
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="on">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="method.html" class="">方法</a></div>
 </div></nav>
-<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
 <div class="wrap">
-<div class="topline"><div class="tl-left">
-  <div class="eyebrow">场景热度 #8</div>
-  <h1 class="tl-title">数据新闻财报 <span style="font-size:.55em;color:var(--dim);font-weight:400">60s · 16:9</span></h1>
-  <p class="tl-sub">十年 GDP 趋势　视觉语法：趋势线 + 榜单</p>
-  <p class="tl-sub" style="color:var(--dim2);font-size:12.5px">热度依据：数据新闻/财报解读为媒体与券商刚需（估计）</p>
-</div><div class="tl-right"><span class="stat"><b>权重</b> 美观 40 · 表现 30 · 张力 20</span><span class="stat"><b>片子</b> 26 条</span></div></div>
+<div class="crumb"><a href="index.html">排行榜</a><i>/</i><a href="scenarios.html">场景</a><i>/</i><span>数据新闻财报</span></div>
+<div class="sc-head">
+  <div class="eyebrow">场景热度 #8 · 76/100</div>
+  <h1>数据新闻财报<span>60s · 16:9</span></h1>
+  <p class="lede" style="margin-top:12px">十年 GDP 趋势　<span style="color:var(--dim2)">视觉语法：</span>趋势线 + 榜单</p>
+  <p class="small" style="margin-top:8px">热度依据：数据新闻/财报解读为媒体与券商刚需（估计）· 热度只决定先看哪个，不参与打分。</p>
+  <div class="sc-meta">
+    <span class="stat"><b>26</b> 条片子</span>
+    <span class="stat"><b>13</b> 个模型</span>
+    <span class="stat"><b>n=2</b> 每模型</span>
+    <span class="stat"><b>常规</b> 场景</span>
+  </div>
+</div>
+<div class="weightstrip">
+  <div class="wcell"><div class="wk">美观</div><div class="wv" style="color:var(--amber)">40%</div><div class="wd">构图 · 配色 · 排印 · 密度</div></div>
+  <div class="wcell"><div class="wk">表现力</div><div class="wv" style="color:var(--paper)">30%</div><div class="wd">语义承载 · 视觉化 · 可读性</div></div>
+  <div class="wcell"><div class="wk">张力</div><div class="wv" style="color:var(--coral)">20%</div><div class="wd">节奏 · 剪辑 · 积累-释放</div></div>
+  <div class="wcell"><div class="wk">合规</div><div class="wv" style="color:var(--dim2)">10%</div><div class="wd">数字看不清等于没做</div></div>
+</div>
 
-<section style="padding:22px 0 6px"><div class="watchgrid">
-  <a class="wvideo" href="run-p1-J-S1-gemini-4-carbon-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-gemini-4-carbon-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Gemini 4 Carbon</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.72</span><span class="num dim">审美 4.35</span><span class="num dim">静止 25%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-gemini-4-carbon-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-gemini-4-carbon-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Gemini 4 Carbon</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.84</span><span class="num dim">审美 4.43</span><span class="num dim">静止 21%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-claude-fable-5-2-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-claude-fable-5-2-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Claude Fable 5.2</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.71</span><span class="num dim">审美 4.02</span><span class="num dim">静止 18%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-claude-fable-5-2-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-claude-fable-5-2-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Claude Fable 5.2</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.73</span><span class="num dim">审美 4.37</span><span class="num dim">静止 24%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-qwen4-max-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-qwen4-max-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Qwen4-Max</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.66</span><span class="num dim">审美 4.03</span><span class="num dim">静止 22%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-qwen4-max-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-qwen4-max-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Qwen4-Max</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.66</span><span class="num dim">审美 3.85</span><span class="num dim">静止 13%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-kimi-k3.1-pro-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-kimi-k3.1-pro-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Kimi K3.1 Pro</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.57</span><span class="num dim">审美 4.07</span><span class="num dim">静止 26%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-kimi-k3.1-pro-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-kimi-k3.1-pro-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Kimi K3.1 Pro</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.72</span><span class="num dim">审美 4.01</span><span class="num dim">静止 24%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-claude-opus-5-5-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-claude-opus-5-5-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Claude Opus 5.5</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.57</span><span class="num dim">审美 4.20</span><span class="num dim">静止 14%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-claude-opus-5-5-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-claude-opus-5-5-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Claude Opus 5.5</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.67</span><span class="num dim">审美 3.94</span><span class="num dim">静止 16%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-gpt-6.2-sol-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-gpt-6.2-sol-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">GPT-6.2 Sol</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.63</span><span class="num dim">审美 3.97</span><span class="num dim">静止 22%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-gpt-6.2-sol-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-gpt-6.2-sol-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">GPT-6.2 Sol</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.58</span><span class="num dim">审美 4.20</span><span class="num dim">静止 12%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-glm-5.4-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-glm-5.4-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">GLM-5.4</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.66</span><span class="num dim">审美 4.14</span><span class="num dim">静止 25%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-glm-5.4-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-glm-5.4-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">GLM-5.4</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.52</span><span class="num dim">审美 3.64</span><span class="num dim">静止 14%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-gemini-4-neon-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-gemini-4-neon-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Gemini 4 Neon</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.60</span><span class="num dim">审美 3.74</span><span class="num dim">静止 19%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-gemini-4-neon-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-gemini-4-neon-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Gemini 4 Neon</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.55</span><span class="num dim">审美 3.56</span><span class="num dim">静止 14%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-deepseek-v4.1-flash-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-deepseek-v4.1-flash-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">DeepSeek V4.1 Flash</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.33</span><span class="num dim">审美 3.12</span><span class="num dim">静止 18%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-deepseek-v4.1-flash-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-deepseek-v4.1-flash-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">DeepSeek V4.1 Flash</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.46</span><span class="num dim">审美 3.05</span><span class="num dim">静止 25%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-gpt-6.3-astra-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-gpt-6.3-astra-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">GPT-6.3 Astra</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.74</span><span class="num dim">审美 4.07</span><span class="num dim">静止 20%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-gpt-6.3-astra-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-gpt-6.3-astra-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">GPT-6.3 Astra</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 1.00</span><span class="num dim">审美 1.00</span><span class="num dim">静止 100%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-gemini-4-hydrogen-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-gemini-4-hydrogen-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Gemini 4 Hydrogen</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.49</span><span class="num dim">审美 3.09</span><span class="num dim">静止 17%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-gemini-4-hydrogen-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-gemini-4-hydrogen-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Gemini 4 Hydrogen</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 1.00</span><span class="num dim">审美 1.00</span><span class="num dim">静止 100%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-claude-haiku-5-5-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-claude-haiku-5-5-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Claude Haiku 5.5</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.40</span><span class="num dim">审美 3.38</span><span class="num dim">静止 24%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-claude-haiku-5-5-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-claude-haiku-5-5-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">Claude Haiku 5.5</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 1.00</span><span class="num dim">审美 1.00</span><span class="num dim">静止 100%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S1-minimax-m4-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S1-minimax-m4-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">MiniMax-M4</span><span class="fright">HTML · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.38</span><span class="num dim">审美 3.60</span><span class="num dim">静止 16%</span><span class="num dim">合格</span></div>
-  </a>
-  <a class="wvideo" href="run-p1-J-S2-minimax-m4-raw-1.html">
-    <div class="frame"><img src="assets/stills/p1-J-S2-minimax-m4-raw-1.jpg" alt=""/>
-      <div class="fbar"><span class="fleft">MiniMax-M4</span><span class="fright">Remotion · 60s</span></div>
-      <div class="play">▶</div></div>
-    <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 1.00</span><span class="num dim">审美 1.00</span><span class="num dim">静止 100%</span><span class="num dim">合格</span></div>
-  </a></div></section>
+<section style="padding-top:26px">
+  <div class="sec-head"><h2>全部片子</h2><span class="note">13 模型 × 2 栈 · 按本场景参考分排序 · 分数只是参考，先自己看</span></div>
+  <div class="watchgrid">
+    <a class="wvideo" href="run-p1-J-S1-gemini-4-carbon-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-gemini-4-carbon-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Gemini 4 Carbon</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.72</span><span class="num">审美 4.35</span><span class="num">静止 25%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-gemini-4-carbon-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-gemini-4-carbon-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Gemini 4 Carbon</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.84</span><span class="num">审美 4.43</span><span class="num">静止 21%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-claude-fable-5-2-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-claude-fable-5-2-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Claude Fable 5.2</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.71</span><span class="num">审美 4.02</span><span class="num">静止 18%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-claude-fable-5-2-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-claude-fable-5-2-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Claude Fable 5.2</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.73</span><span class="num">审美 4.37</span><span class="num">静止 24%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-qwen4-max-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-qwen4-max-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Qwen4-Max</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.66</span><span class="num">审美 4.03</span><span class="num">静止 22%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-qwen4-max-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-qwen4-max-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Qwen4-Max</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.66</span><span class="num">审美 3.85</span><span class="num">静止 13%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-kimi-k3.1-pro-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-kimi-k3.1-pro-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Kimi K3.1 Pro</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.57</span><span class="num">审美 4.07</span><span class="num">静止 26%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-kimi-k3.1-pro-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-kimi-k3.1-pro-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Kimi K3.1 Pro</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.72</span><span class="num">审美 4.01</span><span class="num">静止 24%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-claude-opus-5-5-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-claude-opus-5-5-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Claude Opus 5.5</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.57</span><span class="num">审美 4.20</span><span class="num">静止 14%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-claude-opus-5-5-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-claude-opus-5-5-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Claude Opus 5.5</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.67</span><span class="num">审美 3.94</span><span class="num">静止 16%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-gpt-6.2-sol-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-gpt-6.2-sol-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">GPT-6.2 Sol</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.63</span><span class="num">审美 3.97</span><span class="num">静止 22%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-gpt-6.2-sol-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-gpt-6.2-sol-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">GPT-6.2 Sol</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.58</span><span class="num">审美 4.20</span><span class="num">静止 12%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-glm-5.4-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-glm-5.4-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">GLM-5.4</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.66</span><span class="num">审美 4.14</span><span class="num">静止 25%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-glm-5.4-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-glm-5.4-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">GLM-5.4</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.52</span><span class="num">审美 3.64</span><span class="num">静止 14%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-gemini-4-neon-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-gemini-4-neon-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Gemini 4 Neon</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.60</span><span class="num">审美 3.74</span><span class="num">静止 19%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-gemini-4-neon-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-gemini-4-neon-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Gemini 4 Neon</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.55</span><span class="num">审美 3.56</span><span class="num">静止 14%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-deepseek-v4.1-flash-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-deepseek-v4.1-flash-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">DeepSeek V4.1 Flash</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.33</span><span class="num">审美 3.12</span><span class="num">静止 18%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-deepseek-v4.1-flash-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-deepseek-v4.1-flash-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">DeepSeek V4.1 Flash</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.46</span><span class="num">审美 3.05</span><span class="num">静止 25%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-gpt-6.3-astra-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-gpt-6.3-astra-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">GPT-6.3 Astra</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.74</span><span class="num">审美 4.07</span><span class="num">静止 20%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-gpt-6.3-astra-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-gpt-6.3-astra-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">GPT-6.3 Astra</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 1.00</span><span class="num">审美 1.00</span><span class="num">静止 100%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-gemini-4-hydrogen-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-gemini-4-hydrogen-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Gemini 4 Hydrogen</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.49</span><span class="num">审美 3.09</span><span class="num">静止 17%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-gemini-4-hydrogen-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-gemini-4-hydrogen-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Gemini 4 Hydrogen</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 1.00</span><span class="num">审美 1.00</span><span class="num">静止 100%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-claude-haiku-5-5-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-claude-haiku-5-5-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Claude Haiku 5.5</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.40</span><span class="num">审美 3.38</span><span class="num">静止 24%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-claude-haiku-5-5-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-claude-haiku-5-5-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">Claude Haiku 5.5</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 1.00</span><span class="num">审美 1.00</span><span class="num">静止 100%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S1-minimax-m4-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S1-minimax-m4-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">MiniMax-M4</span><span class="fright">HTML · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 3.38</span><span class="num">审美 3.60</span><span class="num">静止 16%</span><span class="ok">合格</span></div>
+    </a>
+    <a class="wvideo" href="run-p1-J-S2-minimax-m4-raw-1.html">
+      <div class="frame"><img src="assets/stills/p1-J-S2-minimax-m4-raw-1.jpg" alt=""/><div class="play"><span>▶</span></div>
+      <div class="fbar"><span class="fleft">MiniMax-M4</span><span class="fright">Remotion · 60s</span></div></div>
+      <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 1.00</span><span class="num">审美 1.00</span><span class="num">静止 100%</span><span class="ok">合格</span></div>
+    </a></div>
+</section>
 
-<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">排名</span>该场景参考排名</h2><span class="sub" style="margin:0">n=2 / 模型（每栈 1 条）</span></div>
-<table class="data"><thead><tr><th class="no">#</th><th>模型</th><th>档</th><th class="no">加权 ↑</th><th class="no">exec ↑</th><th class="no">美观</th><th class="no">表现力</th><th class="no">张力</th><th class="no">合格</th></tr></thead><tbody>
-<tr><td class="num" style="color:var(--dim2)">1</td>
-<td style="font-weight:600"><a href="model-gemini-4-carbon.html">Gemini 4 Carbon</a></td><td><span class="badge">T1</span></td>
-<td><span class="num" style="color:#efedff;background:rgba(105,92,192,0.3622222222222221);padding:1px 6px;border-radius:4px;font-weight:700">3.78</span></td>
-<td class="num">100%</td>
-<td class="num dim">3.84</td>
-<td class="num dim">3.40</td>
-<td class="num dim">3.63</td>
-<td class="num">2/2</td></tr><tr><td class="num" style="color:var(--dim2)">2</td>
-<td style="font-weight:600"><a href="model-claude-fable-5-2.html">Claude Fable 5.2</a></td><td><span class="badge">T1</span></td>
-<td><span class="num" style="color:#efedff;background:rgba(102,89,186,0.3488888888888889);padding:1px 6px;border-radius:4px;font-weight:700">3.72</span></td>
-<td class="num">100%</td>
-<td class="num dim">3.64</td>
-<td class="num dim">3.61</td>
-<td class="num dim">3.41</td>
-<td class="num">2/2</td></tr><tr><td class="num" style="color:var(--dim2)">3</td>
-<td style="font-weight:600"><a href="model-qwen4-max.html">Qwen4-Max</a></td><td><span class="badge">T1</span></td>
-<td><span class="num" style="color:#efedff;background:rgba(98,86,180,0.3355555555555555);padding:1px 6px;border-radius:4px;font-weight:700">3.66</span></td>
-<td class="num">100%</td>
-<td class="num dim">3.58</td>
-<td class="num dim">3.42</td>
-<td class="num dim">3.50</td>
-<td class="num">2/2</td></tr><tr><td class="num" style="color:var(--dim2)">4</td>
-<td style="font-weight:600"><a href="model-kimi-k3.1-pro.html">Kimi K3.1 Pro</a></td><td><span class="badge">T2</span></td>
-<td><span class="num" style="color:#efedff;background:rgba(98,85,179,0.33333333333333326);padding:1px 6px;border-radius:4px;font-weight:700">3.65</span></td>
-<td class="num">100%</td>
-<td class="num dim">3.49</td>
-<td class="num dim">3.40</td>
-<td class="num dim">3.63</td>
-<td class="num">2/2</td></tr><tr><td class="num" style="color:var(--dim2)">5</td>
-<td style="font-weight:600"><a href="model-claude-opus-5-5.html">Claude Opus 5.5</a></td><td><span class="badge">T2</span></td>
-<td><span class="num" style="color:#efedff;background:rgba(96,84,176,0.32666666666666666);padding:1px 6px;border-radius:4px;font-weight:700">3.62</span></td>
-<td class="num">100%</td>
-<td class="num dim">3.54</td>
-<td class="num dim">3.28</td>
-<td class="num dim">3.61</td>
-<td class="num">2/2</td></tr><tr><td class="num" style="color:var(--dim2)">6</td>
-<td style="font-weight:600"><a href="model-gpt-6.2-sol.html">GPT-6.2 Sol</a></td><td><span class="badge">T2</span></td>
-<td><span class="num" style="color:#efedff;background:rgba(95,83,174,0.3222222222222222);padding:1px 6px;border-radius:4px;font-weight:700">3.60</span></td>
-<td class="num">100%</td>
-<td class="num dim">3.34</td>
-<td class="num dim">3.60</td>
-<td class="num dim">3.42</td>
-<td class="num">2/2</td></tr><tr><td class="num" style="color:var(--dim2)">7</td>
-<td style="font-weight:600"><a href="model-glm-5.4.html">GLM-5.4</a></td><td><span class="badge">T2</span></td>
-<td><span class="num" style="color:#efedff;background:rgba(94,82,173,0.31999999999999995);padding:1px 6px;border-radius:4px;font-weight:700">3.59</span></td>
-<td class="num">100%</td>
-<td class="num dim">3.53</td>
-<td class="num dim">3.40</td>
-<td class="num dim">3.28</td>
-<td class="num">2/2</td></tr><tr><td class="num" style="color:var(--dim2)">8</td>
-<td style="font-weight:600"><a href="model-gemini-4-neon.html">Gemini 4 Neon</a></td><td><span class="badge">T2</span></td>
-<td><span class="num" style="color:#efedff;background:rgba(94,82,172,0.31777777777777777);padding:1px 6px;border-radius:4px;font-weight:700">3.58</span></td>
-<td class="num">100%</td>
-<td class="num dim">3.46</td>
-<td class="num dim">3.37</td>
-<td class="num dim">3.42</td>
-<td class="num">2/2</td></tr><tr><td class="num" style="color:var(--dim2)">9</td>
-<td style="font-weight:600"><a href="model-deepseek-v4.1-flash.html">DeepSeek V4.1 Flash</a></td><td><span class="badge">T3</span></td>
-<td><span class="num" style="color:#a9a2d0;background:rgba(84,73,153,0.2777777777777777);padding:1px 6px;border-radius:4px;font-weight:700">3.40</span></td>
-<td class="num">100%</td>
-<td class="num dim">3.19</td>
-<td class="num dim">3.23</td>
-<td class="num dim">3.24</td>
-<td class="num">2/2</td></tr><tr><td class="num" style="color:var(--dim2)">10</td>
-<td style="font-weight:600"><a href="model-gpt-6.3-astra.html">GPT-6.3 Astra</a></td><td><span class="badge">T1</span></td>
-<td><span class="num" style="color:#a9a2d0;background:rgba(40,33,72,0.1);padding:1px 6px;border-radius:4px;font-weight:700">2.37</span></td>
-<td class="num">50%</td>
-<td class="num dim">2.31</td>
-<td class="num dim">2.26</td>
-<td class="num dim">2.33</td>
-<td class="num">1/2</td></tr><tr><td class="num" style="color:var(--dim2)">11</td>
-<td style="font-weight:600"><a href="model-gemini-4-hydrogen.html">Gemini 4 Hydrogen</a></td><td><span class="badge">T3</span></td>
-<td><span class="num" style="color:#a9a2d0;background:rgba(40,33,72,0.1);padding:1px 6px;border-radius:4px;font-weight:700">2.25</span></td>
-<td class="num">50%</td>
-<td class="num dim">2.16</td>
-<td class="num dim">2.17</td>
-<td class="num dim">2.13</td>
-<td class="num">1/2</td></tr><tr><td class="num" style="color:var(--dim2)">12</td>
-<td style="font-weight:600"><a href="model-claude-haiku-5-5.html">Claude Haiku 5.5</a></td><td><span class="badge">T3</span></td>
-<td><span class="num" style="color:#a9a2d0;background:rgba(40,33,72,0.1);padding:1px 6px;border-radius:4px;font-weight:700">2.20</span></td>
-<td class="num">50%</td>
-<td class="num dim">2.09</td>
-<td class="num dim">2.19</td>
-<td class="num dim">2.03</td>
-<td class="num">1/2</td></tr><tr><td class="num" style="color:var(--dim2)">13</td>
-<td style="font-weight:600"><a href="model-minimax-m4.html">MiniMax-M4</a></td><td><span class="badge">T3</span></td>
-<td><span class="num" style="color:#a9a2d0;background:rgba(40,33,72,0.1);padding:1px 6px;border-radius:4px;font-weight:700">2.19</span></td>
-<td class="num">50%</td>
-<td class="num dim">2.14</td>
-<td class="num dim">2.07</td>
-<td class="num dim">2.06</td>
-<td class="num">1/2</td></tr>
-</tbody></table></section>
+<section>
+  <div class="sec-head"><h2>该场景参考排名</h2><span class="note">双栈合并 · 加权分只在本场景内可比</span></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>#</th><th>模型</th><th>档</th><th>加权 ↑</th><th>exec ↑</th><th>美观</th><th>表现力</th><th>张力</th><th>合格</th></tr></thead><tbody>
+  <tr>
+    <td class="m dim2">1</td>
+    <td><a href="model-gemini-4-carbon.html" style="font-weight:600">Gemini 4 Carbon</a></td>
+    <td><span class="badge">T1</span></td>
+    <td class="m amber" style="font-weight:700">3.78</td>
+    <td class="m">100%</td>
+    <td class="m dim">3.84</td>
+    <td class="m dim">3.40</td>
+    <td class="m dim">3.63</td>
+    <td class="m">2/2</td></tr><tr>
+    <td class="m dim2">2</td>
+    <td><a href="model-claude-fable-5-2.html" style="font-weight:600">Claude Fable 5.2</a></td>
+    <td><span class="badge">T1</span></td>
+    <td class="m amber" style="font-weight:700">3.72</td>
+    <td class="m">100%</td>
+    <td class="m dim">3.64</td>
+    <td class="m dim">3.61</td>
+    <td class="m dim">3.41</td>
+    <td class="m">2/2</td></tr><tr>
+    <td class="m dim2">3</td>
+    <td><a href="model-qwen4-max.html" style="font-weight:600">Qwen4-Max</a></td>
+    <td><span class="badge">T1</span></td>
+    <td class="m amber" style="font-weight:700">3.66</td>
+    <td class="m">100%</td>
+    <td class="m dim">3.58</td>
+    <td class="m dim">3.42</td>
+    <td class="m dim">3.50</td>
+    <td class="m">2/2</td></tr><tr>
+    <td class="m dim2">4</td>
+    <td><a href="model-kimi-k3.1-pro.html" style="font-weight:600">Kimi K3.1 Pro</a></td>
+    <td><span class="badge">T2</span></td>
+    <td class="m amber" style="font-weight:700">3.65</td>
+    <td class="m">100%</td>
+    <td class="m dim">3.49</td>
+    <td class="m dim">3.40</td>
+    <td class="m dim">3.63</td>
+    <td class="m">2/2</td></tr><tr>
+    <td class="m dim2">5</td>
+    <td><a href="model-claude-opus-5-5.html" style="font-weight:600">Claude Opus 5.5</a></td>
+    <td><span class="badge">T2</span></td>
+    <td class="m amber" style="font-weight:700">3.62</td>
+    <td class="m">100%</td>
+    <td class="m dim">3.54</td>
+    <td class="m dim">3.28</td>
+    <td class="m dim">3.61</td>
+    <td class="m">2/2</td></tr><tr>
+    <td class="m dim2">6</td>
+    <td><a href="model-gpt-6.2-sol.html" style="font-weight:600">GPT-6.2 Sol</a></td>
+    <td><span class="badge">T2</span></td>
+    <td class="m amber" style="font-weight:700">3.60</td>
+    <td class="m">100%</td>
+    <td class="m dim">3.34</td>
+    <td class="m dim">3.60</td>
+    <td class="m dim">3.42</td>
+    <td class="m">2/2</td></tr><tr>
+    <td class="m dim2">7</td>
+    <td><a href="model-glm-5.4.html" style="font-weight:600">GLM-5.4</a></td>
+    <td><span class="badge">T2</span></td>
+    <td class="m amber" style="font-weight:700">3.59</td>
+    <td class="m">100%</td>
+    <td class="m dim">3.53</td>
+    <td class="m dim">3.40</td>
+    <td class="m dim">3.28</td>
+    <td class="m">2/2</td></tr><tr>
+    <td class="m dim2">8</td>
+    <td><a href="model-gemini-4-neon.html" style="font-weight:600">Gemini 4 Neon</a></td>
+    <td><span class="badge">T2</span></td>
+    <td class="m amber" style="font-weight:700">3.58</td>
+    <td class="m">100%</td>
+    <td class="m dim">3.46</td>
+    <td class="m dim">3.37</td>
+    <td class="m dim">3.42</td>
+    <td class="m">2/2</td></tr><tr>
+    <td class="m dim2">9</td>
+    <td><a href="model-deepseek-v4.1-flash.html" style="font-weight:600">DeepSeek V4.1 Flash</a></td>
+    <td><span class="badge">T3</span></td>
+    <td class="m amber" style="font-weight:700">3.40</td>
+    <td class="m">100%</td>
+    <td class="m dim">3.19</td>
+    <td class="m dim">3.23</td>
+    <td class="m dim">3.24</td>
+    <td class="m">2/2</td></tr><tr>
+    <td class="m dim2">10</td>
+    <td><a href="model-gpt-6.3-astra.html" style="font-weight:600">GPT-6.3 Astra</a></td>
+    <td><span class="badge">T1</span></td>
+    <td class="m amber" style="font-weight:700">2.37</td>
+    <td class="m">50%</td>
+    <td class="m dim">2.31</td>
+    <td class="m dim">2.26</td>
+    <td class="m dim">2.33</td>
+    <td class="m">1/2</td></tr><tr>
+    <td class="m dim2">11</td>
+    <td><a href="model-gemini-4-hydrogen.html" style="font-weight:600">Gemini 4 Hydrogen</a></td>
+    <td><span class="badge">T3</span></td>
+    <td class="m amber" style="font-weight:700">2.25</td>
+    <td class="m">50%</td>
+    <td class="m dim">2.16</td>
+    <td class="m dim">2.17</td>
+    <td class="m dim">2.13</td>
+    <td class="m">1/2</td></tr><tr>
+    <td class="m dim2">12</td>
+    <td><a href="model-claude-haiku-5-5.html" style="font-weight:600">Claude Haiku 5.5</a></td>
+    <td><span class="badge">T3</span></td>
+    <td class="m amber" style="font-weight:700">2.20</td>
+    <td class="m">50%</td>
+    <td class="m dim">2.09</td>
+    <td class="m dim">2.19</td>
+    <td class="m dim">2.03</td>
+    <td class="m">1/2</td></tr><tr>
+    <td class="m dim2">13</td>
+    <td><a href="model-minimax-m4.html" style="font-weight:600">MiniMax-M4</a></td>
+    <td><span class="badge">T3</span></td>
+    <td class="m amber" style="font-weight:700">2.19</td>
+    <td class="m">50%</td>
+    <td class="m dim">2.14</td>
+    <td class="m dim">2.07</td>
+    <td class="m dim">2.06</td>
+    <td class="m">1/2</td></tr>
+  </tbody></table></div>
+</section>
 
-<section style="padding-top:26px"><div class="sec-head"><h2><span class="num">失败模式</span>这一类题最容易死在哪</h2></div>
-<div class="panel"><div class="kv" style="grid-template-columns:1fr auto"><div class="k" style="font-family:var(--mono);text-transform:none;font-size:12.5px">render_failed</div><div class="v">4 条</div><div class="k" style="font-family:var(--mono);text-transform:none;font-size:12.5px">static_run</div><div class="v">3 条</div></div></div>
-<p class="sub" style="margin-top:10px">失败模式比名次更有用：它告诉你"这类题该避免什么"，也告诉你我们的指标是不是在真的抓问题。</p></section></div>
-<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测「代码生成的短视频」，不是视频生成模型</span></div></footer>
+<section>
+  <div class="sec-head"><h2>失败模式</h2><span class="note">这一类题最容易死在哪</span></div>
+  <div class="issues"><div class="issue"><span class="t">✗ render_failed</span><span class="d">4 条</span></div><div class="issue"><span class="t">✗ static_run</span><span class="d">3 条</span></div></div>
+  <p class="sub" style="margin-top:10px">失败模式比名次更有用：它告诉你这类题该避免什么，也告诉你指标是不是在真的抓问题。</p>
+</section>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">做一条 Code2Video</a><a href="tools.html">工具与方法论</a><a href="method.html">方法与口径</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
 </body></html>

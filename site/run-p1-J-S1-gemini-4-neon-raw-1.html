@@ -1,40 +1,71 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Gemini 4 Neon · 数据新闻财报 · Code Video Bench</title>
-<meta name="description" content="Gemini 4 Neon 在 数据新闻财报 上的证据页"/>
+<meta name="description" content="Gemini 4 Neon 在 数据新闻财报 上的证据页：成片、抽帧、崩点与成本。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Gemini 4 Neon · 数据新闻财报 · Code Video Bench"/>
+<meta property="og:description" content="Gemini 4 Neon 在 数据新闻财报 上的证据页：成片、抽帧、崩点与成本。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
 <link rel="stylesheet" href="assets/style.css"/>
 </head><body>
 <nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
-  <div class="nav-links"><a href="index.html" class="on">排行榜</a><a href="scenarios.html" class="">场景</a><a href="method.html" class="">方法</a></div>
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="on">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="method.html" class="">方法</a></div>
 </div></nav>
-<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
-<div class="wrap"><div class="topline"><div class="tl-left">
-  <div class="eyebrow">run evidence</div>
-  <h1 class="tl-title">Gemini 4 Neon <span style="color:var(--dim);font-weight:400">/</span> 数据新闻财报 <span style="color:var(--dim);font-weight:400">/</span> HTML / GSAP</h1>
-  <p class="tl-sub"><code style="font-family:var(--mono);font-size:12px;color:var(--dim2)">p1-J-S1-gemini-4-neon-raw-1</code> · 十年 GDP 趋势</p></div></div>
-<section style="padding-top:16px"><div class="kpis" style="grid-template-columns:repeat(4,1fr)">
-  <div class="kpi"><div class="n c1 num">3.60</div><div class="l">场景加权分（0–5）</div></div>
-  <div class="kpi"><div class="n c2 num">3.74</div><div class="l">审美 / 5</div></div>
-  <div class="kpi"><div class="n c3 num">19%</div><div class="l">静止秒 ↓（红线 25%）</div></div>
-  <div class="kpi"><div class="n c4 num">$0.816</div><div class="l">成本 · 3 轮 · 482s</div></div>
-</div></section>
-<section style="padding-top:12px"><div class="panel"><div class="kv" style="grid-template-columns:repeat(6,minmax(0,1fr))">
-  <div><div class="k">exec</div><div class="v" style="text-align:left;color:var(--gr)">通过</div></div>
-  <div><div class="k">运动 ↑</div><div class="v" style="text-align:left">3.43</div></div>
-  <div><div class="k">死帧 ↓</div><div class="v" style="text-align:left">2.34%</div></div>
-  <div><div class="k">OCR ↑</div><div class="v" style="text-align:left">98%</div></div>
-  <div><div class="k">合规</div><div class="v" style="text-align:left;color:var(--gr)">yes</div></div>
-  <div><div class="k">时长</div><div class="v" style="text-align:left">60.58s / 60s</div></div>
-</div></div></section>
-<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">成片</span>MOCK 单帧</h2></div>
-<img class="strip" style="max-width:960px" src="assets/stills/p1-J-S1-gemini-4-neon-raw-1.jpg" alt="单帧封面"/><p class="sub" style="margin-top:8px">当前是 MOCK 单帧；真实跑批后此处按 <code>run.json → video{provider,id}</code> 懒加载 B站 / YouTube 播放器。</p></section>
-<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">抽帧</span>5 帧条</h2><span class="sub" style="margin:0">10 / 30 / 50 / 70 / 90%</span></div><img class="strip" src="assets/strips/p1-J-S1-gemini-4-neon-raw-1.jpg" alt="5 帧条"/></section>
-<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">崩点</span>按四层归因</h2></div>
-<div class="panel"><div class="tl"><div class="it bad"><span class="t">层 B</span><span class="d">死帧率 2.34%</span></div></div></div></section>
-<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">证据</span>文件</h2></div>
-<details class="drawer" open><summary>展开</summary><div class="body">
-<div class="evidence"><div class="fn">video.mp4</div><div class="ds">真实数据：B站/YouTube 嵌入或本地文件</div></div><div class="evidence"><div class="fn">source/</div><div class="ds">模型写出的工程与重建命令</div></div><div class="evidence"><div class="fn">render.log</div><div class="ds">渲染器输出全文</div></div><div class="evidence"><div class="fn">score.json</div><div class="ds">层 A/B/C/D 原始指标</div></div><div class="evidence"><div class="fn">run.json</div><div class="ds">prompt/参数/token/provider/成本</div></div>
-</div></details></section></div>
-<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测「代码生成的短视频」，不是视频生成模型</span></div></footer>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="crumb"><a href="index.html">排行榜</a><i>/</i><a href="scenario-J.html">场景</a><i>/</i><span>数据新闻财报</span><i>/</i><span>run</span></div>
+<div class="runhead">
+  <h1>Gemini 4 Neon <span style="color:var(--dim2);font-weight:400">/</span> 数据新闻财报 <span style="color:var(--dim2);font-weight:400">/</span> HTML / GSAP</h1>
+  <div class="rid">p1-J-S1-gemini-4-neon-raw-1 · 十年 GDP 趋势 · <a href="model-gemini-4-neon.html" style="color:var(--amber)">模型页 →</a> <a href="scenario-J.html" style="color:var(--amber)">场景页 →</a></div>
+  <div class="verdict"><span class="badge ok">合格片</span><span class="v">加权 3.60 · 审美 3.74 · 静止秒 19% · 第 3 次迭代出片 · $0.816</span></div>
+  <div class="kpis" style="margin-top:14px">
+    <div class="kpi"><div class="n amber num">3.60</div><div class="l">场景加权分（0–5）</div></div>
+    <div class="kpi"><div class="n num">3.74</div><div class="l">审美 / 5</div></div>
+    <div class="kpi"><div class="n num num">19%</div><div class="l">静止秒 ↓（红线 25%）</div></div>
+    <div class="kpi"><div class="n num">$0.816</div><div class="l">成本 · 3 轮 · 482s</div></div>
+  </div>
+  <div class="metastrip">
+    <div class="m"><div class="k">exec</div><div class="v" style="color:var(--mint)">通过</div></div>
+    <div class="m"><div class="k">运动 ↑</div><div class="v">3.43</div></div>
+    <div class="m"><div class="k">死帧 ↓</div><div class="v">2.34%</div></div>
+    <div class="m"><div class="k">OCR ↑</div><div class="v">98%</div></div>
+    <div class="m"><div class="k">合规</div><div class="v" style="color:var(--mint)">yes</div></div>
+    <div class="m"><div class="k">时长</div><div class="v">60.58s / 60s</div></div>
+  </div>
+</div>
+
+<section style="padding-top:26px">
+  <div class="sec-head"><h2>成片</h2><span class="note">MOCK 单帧 · 真实跑批后此处懒加载 B站 / YouTube 播放器</span></div>
+  <img class="media" style="max-width:960px" src="assets/stills/p1-J-S1-gemini-4-neon-raw-1.jpg" alt="MOCK 单帧"/>
+</section>
+
+<section>
+  <div class="sec-head"><h2>抽帧</h2><span class="note">5 帧条 · 10 / 30 / 50 / 70 / 90%</span></div>
+  <img class="media" src="assets/strips/p1-J-S1-gemini-4-neon-raw-1.jpg" alt="5 帧条"/>
+  
+</section>
+
+<section>
+  <div class="sec-head"><h2>崩在哪</h2><span class="note">按四层归因</span></div>
+  <div class="issues"><div class="issue"><span class="t">层 B</span><span class="d">死帧率 2.34%</span></div></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>证据文件</h2><span class="note">真实跑批后每一项都是可下载的实体文件</span></div>
+  <details class="drawer" open><summary>展开全部证据（5 项）</summary>
+  <div class="evbody"><div class="evidence"><div class="fn">video.mp4</div><div class="ds">B站 / YouTube 嵌入或本地文件；run.json → video{provider,id}</div></div><div class="evidence"><div class="fn">source/</div><div class="ds">模型写出的工程与一条命令重建说明</div></div><div class="evidence"><div class="fn">render.log</div><div class="ds">渲染器 stdout / stderr 全文</div></div><div class="evidence"><div class="fn">score.json</div><div class="ds">层 A/B/C/D 原始指标与 10 信号</div></div><div class="evidence"><div class="fn">run.json</div><div class="ds">prompt / 参数 / token / provider / 成本</div></div></div></details>
+</section>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">做一条 Code2Video</a><a href="tools.html">工具与方法论</a><a href="method.html">方法与口径</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
 </body></html>

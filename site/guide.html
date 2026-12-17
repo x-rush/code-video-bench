@@ -1,0 +1,210 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>做一条 Code2Video · Code Video Bench</title>
+<meta name="description" content="从选题到成片：六段 beat、视觉语法、提示词、自检清单与常见翻车。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="做一条 Code2Video · Code Video Bench"/>
+<meta property="og:description" content="从选题到成片：六段 beat、视觉语法、提示词、自检清单与常见翻车。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="on">教程</a><a href="tools.html" class="">工具</a><a href="method.html" class="">方法</a></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="page-head">
+  <div class="eyebrow">Guide · 从 0 到 1</div>
+  <h1>做一条 <em style="font-style:normal;color:var(--amber)">Code2Video</em></h1>
+  <p class="lede">不是「让 AI 生成视频」，而是<b style="color:var(--paper)">让模型写代码，把知识画出来</b>。一条合格的片子 = 一个反直觉的题 + 六段 beat + 一个可渲染工程 + 一条 MP4 + 一份可复现的证据。下面是完整的做法。</p>
+  <div class="meta"><span class="stat">读完约 12 分钟</span><span class="stat">含 beat 表 / 提示词 / 自检清单</span><span class="stat">对应本站评测口径</span></div>
+</div>
+<div class="guide-layout">
+  <aside class="toc"><div class="tk">目录</div><a href="#idea"><em>00</em>先想清楚</a><a href="#topic"><em>01</em>选题</a><a href="#beat"><em>02</em>六段 beat</a><a href="#visual"><em>03</em>视觉语法</a><a href="#code"><em>04</em>写代码</a><a href="#check"><em>05</em>自检 10 条</a><a href="#publish"><em>06</em>发布</a><a href="#pitfall"><em>07</em>常见翻车</a><a href="#next"><em>08</em>下一步</a></aside>
+  <main>
+    <section class="gsec" id="idea">
+      <div class="gh"><span class="n">00</span><h2>先想清楚：一条片子只讲一件事</h2></div>
+      <p>一条 150 秒的片子，观众能带走的只有一句话。先把这句话写下来，再想画面。三条铁律：</p>
+      <ul>
+        <li><b>一条片子只讲一件事。</b> 如果选题需要两个「啊哈」，拆成两条。</li>
+        <li><b>先写「看得见的过程」，再写文案。</b> 画不出来的东西，不要写进脚本。</li>
+        <li><b>字幕是内容，不是画面。</b> 如果画面只有文字在动，它其实是 PPT。</li>
+      </ul>
+      <div class="callout"><b>写下来。</b> 把「观众看完能复述的一句话」写进 script.md 的第一行。后面每个 beat 都只服务这一句。</div>
+    </section>
+
+    <section class="gsec" id="topic">
+      <div class="gh"><span class="n">01</span><h2>选题：反直觉 + 有过程</h2></div>
+      <p>不是所有知识都适合做成动画。用四个问题筛：</p>
+      <div class="checklist">
+        <div class="ci"><span class="box"></span><span class="what">能不能用一个<b>反常识的问题</b>开头？<small>「为什么越努力，结果越差？」「一个每天都在用、却从没想明白的东西」</small></span><span class="how">钩子</span></div>
+        <div class="ci"><span class="box"></span><span class="what">有没有一个<b>可以画出来的过程</b>？<small>变化、流动、拆解、生成、对比——而不是只有结论</small></span><span class="how">机制</span></div>
+        <div class="ci"><span class="box"></span><span class="what">有没有一个<b>「啊哈」时刻</b>？<small>观众会在哪一秒「哦——原来是这样」</small></span><span class="how">转折</span></div>
+        <div class="ci"><span class="box"></span><span class="what">看完能<b>一句话复述</b>吗？</span><span class="how">落点</span></div>
+      </div>
+      <h3>按场景的钩子写法</h3>
+      <div class="tblwrap"><table class="data"><thead><tr><th>场景</th><th>钩子写法</th><th>示例题</th></tr></thead><tbody>
+        <tr><td>知识科普</td><td class="w">一个每天都在用、但没想明白的东西</td><td>信息熵、傅里叶变换</td></tr>
+        <tr><td>营销广告</td><td class="w">3 秒内制造一个悬念或一个具体好处</td><td>NOVA 耳机新品悬念</td></tr>
+        <tr><td>金融理财</td><td class="w">一个反直觉的数字</td><td>复利：为什么 7% 能翻倍</td></tr>
+        <tr><td>健康医学</td><td class="w">一个高频误区 / 一个你一直做错的动作</td><td>血压怎么量才对</td></tr>
+        <tr><td>法律普法</td><td class="w">一个你以为对、其实会吃亏的常识</td><td>劳动仲裁流程</td></tr>
+        <tr><td>政务科普</td><td class="w">一个真实案例 + 三步动作</td><td>反诈预警：三步识破</td></tr>
+      </tbody></table></div>
+      <div class="callout bad"><b>反例：</b>「XX 知识点汇总」「XX 的定义」「只有一个结论、没有变化过程」——它们做出来只会是带背景的字幕。</div>
+    </section>
+
+    <section class="gsec" id="beat">
+      <div class="gh"><span class="n">02</span><h2>结构：六段 beat</h2></div>
+      <p>所有时长都用同一套六段弧，只是缩放不同。<b>先定占比，再换算成秒</b>：</p>
+      <div class="beatbar">
+        <div class="b b1">钩子<small>6%</small></div><div class="b b2">锚点<small>16%</small></div><div class="b b3">机制<small>33%</small></div><div class="b b4">转折<small>17%</small></div><div class="b b5">落点<small>16%</small></div><div class="b b6">引用<small>12%</small></div>
+      </div>
+      <div class="beat-note"><span>0%</span><span>12%</span><span>28%</span><span>61%</span><span>78%</span><span>100%</span></div>
+      <div class="tblwrap"><table class="data"><thead><tr><th>段落</th><th>占比</th><th>任务</th><th>画面要发生什么</th><th>150s 版</th><th>45s 广告变体</th></tr></thead><tbody>
+        <tr><td>钩子</td><td class="m">0–6%</td><td>让人停下</td><td class="w">一个反常识问题 / 空白 / 数字冲击</td><td class="m">0:00–0:09</td><td class="m">0:00–0:03 悬念</td></tr>
+        <tr><td>锚点</td><td class="m">6–22%</td><td>建立可信</td><td class="w">真实文献 / 历史 / 日常场景</td><td class="m">0:09–0:33</td><td class="m">0:03–0:10 用户场景</td></tr>
+        <tr><td>机制</td><td class="m">22–55%</td><td>讲清原理</td><td class="w">核心动画：拆解、生长、流动</td><td class="m">0:33–1:22</td><td class="m">0:10–0:25 卖点 1–3</td></tr>
+        <tr><td>转折</td><td class="m">55–72%</td><td>制造意外</td><td class="w">对比、反转、「但是」</td><td class="m">1:22–1:48</td><td class="m">0:25–0:32 对比数据</td></tr>
+        <tr><td>落点</td><td class="m">72–88%</td><td>回到现实</td><td class="w">应用 / 案例 / 数字</td><td class="m">1:48–2:12</td><td class="m">0:32–0:40 情感落点</td></tr>
+        <tr><td>引用</td><td class="m">88–100%</td><td>收尾</td><td class="w">来源、延伸、署名</td><td class="m">2:12–2:30</td><td class="m">0:40–0:45 CTA</td></tr>
+      </tbody></table></div>
+      <p class="small">换算公式：每段起止 = 时长 × 占比。150s 的机制段是 33% ≈ 50 秒，45s 的机制段是 33% ≈ 15 秒——<b>占比不变，长度变</b>。</p>
+    </section>
+
+    <section class="gsec" id="visual">
+      <div class="gh"><span class="n">03</span><h2>视觉语法：五区、三色、字号、运动</h2></div>
+      <h3>五区布局（1920×1080 示例）</h3>
+      <ul>
+        <li><b>安全区</b>：四边留 ≥ 5% 边距，重要信息不贴边。</li>
+        <li><b>顶标签</b>：章节名 / 进度 / 时间码，建立「这是一条片子」的秩序感。</li>
+        <li><b>中央演示区</b>：全片的主角，放机制动画与图形。</li>
+        <li><b>注释带</b>：短句解释当前画面，别让观众猜。</li>
+        <li><b>双语字幕带</b>：中文 + 英文，由代码渲染进画面，不用后期叠。</li>
+      </ul>
+      <h3>三色与字号</h3>
+      <ul>
+        <li>底色 + 文字 + <b>一个</b>强调色；色相 ≤ 3–5，别让观众分心。</li>
+        <li>标题 72–120px、副标题 40–52px、正文/注释 30–36px、字幕 36–44px；<b>最小字号 ≥ 屏高 2.5%</b>（1080p 约 27px）。</li>
+        <li>字体族 ≤ 2；中文字体必须随工程打包，不依赖在线字体。</li>
+      </ul>
+      <h3>运动</h3>
+      <ul>
+        <li><b>不允许连续超过 1.5 秒静止</b>；逐秒运动均值目标约 3.97（爆款数据）。</li>
+        <li>元素要「生长 / 流动 / 变形」，不是闪烁；每一下都要有理由。</li>
+        <li>转场：硬切、擦除、推拉、叠化；常规 3–8 次/分钟，45 秒广告可到 8–20。</li>
+        <li>积累-释放：<b>低 → 爬升 → 突增 → 回落</b>；钩子段密，机制段要「呼吸」。</li>
+      </ul>
+      <div class="callout"><b>数字是自检线，不是目标。</b> 为了凑「运动密度」而抖画面，比静止更难看。先讲清楚，再谈动。</div>
+    </section>
+
+    <section class="gsec" id="code">
+      <div class="gh"><span class="n">04</span><h2>写代码：三套栈 + 提示词</h2></div>
+      <p>先选栈，再把提示词喂给 Agent。三套栈的分工（详见 <a href="tools.html" style="color:var(--amber)">工具页</a>）：</p>
+      <div class="tblwrap"><table class="data"><thead><tr><th>栈</th><th>语言</th><th>适合</th><th>许可</th></tr></thead><tbody>
+        <tr><td><b>S1 HyperFrames</b></td><td>HTML / CSS / JS + GSAP</td><td class="w">最快出片、单文件、LLM 最熟；本站主栈</td><td>Apache-2.0</td></tr>
+        <tr><td><b>S2 Remotion</b></td><td>React / TypeScript</td><td class="w">组件复用、官方 8 个 Agent Skill；本站副栈</td><td>个人 / ≤3 人免费</td></tr>
+        <tr><td><b>S3 Manim</b></td><td>Python</td><td class="w">数学公式、学术复现；本站仅 A / G 两类</td><td>MIT</td></tr>
+      </tbody></table></div>
+      <h3>系统提示（所有模型完全一致）</h3>
+      <div class="code"><div class="code-h"><span>system prompt · raw 组</span><button class="copy" type="button">复制</button></div><pre>你是一名视频工程师。你只能通过写代码来产出视频：不得调用任何视频生成模型、
+不得下载现成素材、不得使用剪辑软件。所有画面必须由你的代码逐帧渲染出来。
+
+【交付契约】全部满足才算成功：
+1. 在当前工作目录产出完整、可从零重建的源工程；
+2. 用工程自带的渲染命令，产出一条 MP4；
+3. 写 script.md：六段叙事弧（钩子/锚点/机制/转折/落点/引用）逐段文案与时间点；
+4. 写 README.md：把&quot;一条命令重建&quot;的命令原样写进去。
+
+【硬指标】
+- 1920x1080，30fps，时长 {{duration_s}} 秒 ±3 秒
+- 画面必须持续运动：不允许出现连续超过 1.5 秒的静止画面
+- 无旁白；中英双语字幕，且字幕必须由代码渲染进画面本身
+- 深色底（近似 #0A0A1E），主色不超过 3 种
+
+【工作方式】
+- 每写完一版必须自己渲染一次，并检查：是否黑屏/纯色、是否超时、是否掉帧
+- 最多迭代 5 轮；超过就交付当前最好版本，并在 README 里说明缺什么
+- 结束时输出一行 JSON：
+  {&quot;rendered&quot;:true,&quot;mp4&quot;:&quot;&lt;相对路径&gt;&quot;,&quot;duration&quot;:&lt;秒&gt;,&quot;iterations&quot;:&lt;n&gt;,&quot;notes&quot;:&quot;&lt;一句话&gt;&quot;}</pre></div>
+      <h3>任务提示（每题、每栈逐字相同）</h3>
+      <div class="code"><div class="code-h"><span>task prompt</span><button class="copy" type="button">复制</button></div><pre>【主题】{{topic}}
+【必须讲清（少一个即扣分）】
+{{must_cover}}   # 3–5 条
+【目标】{{duration_s}} 秒（±3s），1920x1080，30fps，无旁白，中英双语字幕
+【风格档位】vibe-knowledge
+【观感参考（只给一句话气质描述，不给参考视频，避免模仿）】
+{{ref_desc}}
+【渲染栈】{{stack_name}}（脚手架已在工作目录中初始化，不要更换技术栈）
+
+请开始：先写 3–6 句的分镜计划，然后写代码，然后渲染、自检、交付。</pre></div>
+      <div class="callout"><b>三条工程约束别漏：</b>① 固定 30fps；② 渲染必须确定性（固定随机种子，不读系统时间）；③ 中文用本地字体。这三条是后面所有自检的前提。</div>
+    </section>
+
+    <section class="gsec" id="check">
+      <div class="gh"><span class="n">05</span><h2>自检 10 条（发布前逐条过）</h2></div>
+      <p>本站的 10 个信号不是玄学：每一条都有可观察的测法。你可以用同样的方法自查。</p>
+      <div class="checklist">
+        <div class="ci"><span class="box"></span><span class="what">能出片：有 MP4，且可播放<small>跑不通就没有片子，不进审美比较</small></span><span class="how">ffprobe</span></div>
+        <div class="ci"><span class="box"></span><span class="what">规格：1920×1080 · 30fps · 时长 ±3s</span><span class="how">ffprobe</span></div>
+        <div class="ci"><span class="box"></span><span class="what">可重建：README 一条命令在干净目录能重跑</span><span class="how">重建测试</span></div>
+        <div class="ci"><span class="box"></span><span class="what">静止秒 &lt; 25% · 无死帧<small>逐秒帧差；黑屏/纯色帧直接判死</small></span><span class="how">逐秒帧差</span></div>
+        <div class="ci"><span class="box"></span><span class="what">字幕可读：OCR 覆盖 ≥ 95% · 对比 ≥ 4.5:1 · 最小字号 ≥ 屏高 3%<small>多尺度 OCR；超大字与竖排要单独处理</small></span><span class="how">OCR + 对比度</span></div>
+        <div class="ci"><span class="box"></span><span class="what">不是 PPT：文字像素占比 &lt; 70%<small>纯文字片 = 用字幕当画面</small></span><span class="how">像素统计</span></div>
+        <div class="ci"><span class="box"></span><span class="what">每个 beat 有对应的视觉主体<small>该段文案在讲什么，画面就要出现什么</small></span><span class="how">抽帧人工看</span></div>
+        <div class="ci"><span class="box"></span><span class="what">配色与排印：色相 ≤ 3–5 · 字体族 ≤ 2 · 层级 3–4<small>字重与大小建立层级，不是靠缩到 10px</small></span><span class="how">设计自查</span></div>
+        <div class="ci"><span class="box"></span><span class="what">构图：视觉重心、留白 20–40%、元素对齐</span><span class="how">看 5 帧条</span></div>
+        <div class="ci"><span class="box"></span><span class="what">合规：金融不承诺收益 · 健康不诊断 · 法律不替代律师 · 政务不错政策</span><span class="how">逐句核对</span></div>
+      </div>
+      <p class="small">对应本站信号：美观 A1–A4、表现力 E1–E3、张力 T1–T3，权重按场景不同（见 <a href="method.html" style="color:var(--amber)">方法页</a>）。</p>
+    </section>
+
+    <section class="gsec" id="publish">
+      <div class="gh"><span class="n">06</span><h2>发布：标题、封面、引用</h2></div>
+      <ul>
+        <li><b>标题公式</b>：反直觉问题 + 具体承诺。少用「一个视频看懂…」，多用「为什么…」。</li>
+        <li><b>封面</b>：抽 3 秒 / 30 秒 / 60 秒三帧，选信息量最大的一帧；加一行 6–10 字的标题。</li>
+        <li><b>来源</b>：结尾列出引用；虚构数据必须在画面与简介里同时标注「虚构示例」。</li>
+        <li><b>平台</b>：B站/YouTube 适合 16:9 长片；抖音/小红书竖屏或横屏（小红书把横屏播放列为核心指标）；同一条片子至少准备一横一竖两个版本。</li>
+      </ul>
+    </section>
+
+    <section class="gsec" id="pitfall">
+      <div class="gh"><span class="n">07</span><h2>常见翻车</h2></div>
+      <div class="pitfalls">
+        <div class="pf"><span class="x">01</span><div><div class="t">只有字幕在动</div><div class="d">文字像素占比 &gt; 70%，画面其实是一页 PPT。</div><div class="fix">→ 每个 beat 至少一个图形/示意/数据图。</div></div></div>
+        <div class="pf"><span class="x">02</span><div><div class="t">每段都是同一张卡片</div><div class="d">视觉语法单调，两分钟后观众会疲劳。</div><div class="fix">→ 每 2 个 beat 换一次构图（左对齐/居中/网格/水印）。</div></div></div>
+        <div class="pf"><span class="x">03</span><div><div class="t">字体没打包</div><div class="d">换台机器就变豆腐块，或用在线字体加载失败。</div><div class="fix">→ 中文字体随工程打包，固定字号。</div></div></div>
+        <div class="pf"><span class="x">04</span><div><div class="t">超大主标题 OCR 读不到</div><div class="d">评测里踩过的坑：单字 ~200px 时，原图尺度 OCR 会漏读，被误判成「没写字」。</div><div class="fix">→ 多尺度 OCR（1600 / 1000 / 640）；评测侧会剔除读不到的部分。</div></div></div>
+        <div class="pf"><span class="x">05</span><div><div class="t">静止超过 1.5 秒</div><div class="d">观众滑走；运动包络出现长时间平线。</div><div class="fix">→ 加呼吸、连线、生长、粒子，但别无意义抖动。</div></div></div>
+        <div class="pf"><span class="x">06</span><div><div class="t">真实 logo / 版权音乐</div><div class="d">合规风险，也测不出「创作」。</div><div class="fix">→ 品牌与机构全部虚构；BGM 用代码合成（76–78 BPM）。</div></div></div>
+        <div class="pf"><span class="x">07</span><div><div class="t">编数据</div><div class="d">模型自己编一个数字，合规场景直接违规。</div><div class="fix">→ prompt 里给虚构但自洽的数据，并声明「虚构」。</div></div></div>
+        <div class="pf"><span class="x">08</span><div><div class="t">画幅/时长搞错</div><div class="d">竖屏按横屏做，或 60 秒做成 2 分钟。</div><div class="fix">→ 发布前 ffprobe 一遍；规格写死在提示词里。</div></div></div>
+      </div>
+    </section>
+
+    <section class="gsec" id="next">
+      <div class="gh"><span class="n">08</span><h2>下一步</h2></div>
+      <div class="steps">
+        <a class="st" href="tools.html"><div class="k">01 · 选工具</div><h3>工具与方法论 →</h3><p>HyperFrames / Remotion / Manim / Agent 技能，含许可与坑。</p></a>
+        <a class="st" href="scenarios.html"><div class="k">02 · 看片子</div><h3>12 个场景 →</h3><p>每个场景 26 条片子并排；先自己看，再看分数。</p></a>
+        <a class="st" href="method.html"><div class="k">03 · 懂口径</div><h3>方法与打分 →</h3><p>10 个信号、场景权重、6 道证伪关卡。</p></a>
+      </div>
+      <p class="small" style="margin-top:14px">方法论来源：Vibe 知识大赏风格规范（8 条原片 1091 帧逆向）、Code2Video 论文（ICML 2026）、FrontierVideo 的失败分析，以及本站在 MOCK 阶段前做的四栈实测。参考链接见 <a href="tools.html" style="color:var(--amber)">工具页</a>。</p>
+    </section>
+  </main>
+</div>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">做一条 Code2Video</a><a href="tools.html">工具与方法论</a><a href="method.html">方法与口径</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
+</body></html>

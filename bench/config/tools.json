@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-17",
+  "note": "Code2Video 生态的开源工具与技能。star 数为 2026-12-17 通过 GitHub API 读取。",
+  "groups": [
+    {
+      "id": "stacks",
+      "title": "渲染栈（宿主框架）",
+      "desc": "负责时间线、逐帧渲染、导出 MP4。选哪套栈，决定了你的模型写什么语言、能拿到哪些官方技能。",
+      "tools": [
+        {
+          "name": "HyperFrames",
+          "repo": "heygen-com/hyperframes",
+          "stars": 109357,
+          "license": "Apache-2.0",
+          "lang": "HTML / CSS / JS + GSAP",
+          "role": "单文件 HTML 写视频，浏览器渲染",
+          "why": "许可最干净、上手最快、LLM 最熟（HTML/CSS/JS）；本评测 S1 主栈。",
+          "install": "npx hyperframes init my-video",
+          "install2": "npx skills add heygen-com/hyperframes",
+          "url": "https://github.com/heygen-com/hyperframes",
+          "docs": "https://hyperframes.heygen.com/",
+          "caution": "仍处 0.x 快速迭代；需要 Node.js 22.19+ 与 FFmpeg；GSAP 免费但非 OSI 开源。"
+        },
+        {
+          "name": "Remotion",
+          "repo": "remotion-dev/remotion",
+          "stars": 79960,
+          "license": "双轨（个人与 ≤3 人团队免费；更大公司需付费）",
+          "lang": "React / TypeScript",
+          "role": "用 React 组件写视频，CLI 逐帧渲染",
+          "why": "生态最大、官方 8 个 Agent Skill、组件复用方便；本评测 S2 副栈。",
+          "install": "npx create-video@latest --yes --blank --skills my-video",
+          "install2": "npx remotion skills add",
+          "url": "https://github.com/remotion-dev/remotion",
+          "docs": "https://www.remotion.dev/docs/agents/skills",
+          "caution": "主包不是 MIT：个人与 ≤3 人免费，4+ 公司需 Creators / Automators 许可（$0.01/渲染，$100/月起）。子包写 MIT 不代表整条链路 MIT。"
+        },
+        {
+          "name": "Manim",
+          "repo": "ManimCommunity/manim",
+          "stars": 44321,
+          "license": "MIT",
+          "lang": "Python",
+          "role": "数学与公式动画（3Blue1Brown 同款）",
+          "why": "学术基准（Code2Video / MMMC）都用它；数学推导、几何动画的语汇最成熟。",
+          "install": "pip install manim && manim scene.py SceneName",
+          "install2": "",
+          "url": "https://github.com/ManimCommunity/manim",
+          "docs": "https://docs.manim.community/",
+          "caution": "只擅长数学/公式类，排版海报与电影感叙事不如 HTML/React 栈。"
+        },
+        {
+          "name": "Motion Canvas",
+          "repo": "motion-canvas/motion-canvas",
+          "stars": 21267,
+          "license": "MIT",
+          "lang": "TypeScript",
+          "role": "TS generator + 可视化编辑器",
+          "why": "generator/beat 范式优雅，适合有人参与的时间线编辑。",
+          "install": "npx @motion-canvas/cli create",
+          "install2": "",
+          "url": "https://github.com/motion-canvas/motion-canvas",
+          "docs": "https://motioncanvas.io/",
+          "caution": "v3 没有 CLI 渲染入口（只能点编辑器 RENDER）；上游更新慢，不适合当基准主栈。"
+        },
+        {
+          "name": "Revideo",
+          "repo": "redotvideo/revideo",
+          "stars": 4279,
+          "license": "MIT",
+          "lang": "TypeScript",
+          "role": "Motion Canvas 血统 + 无头渲染 API",
+          "why": "补上了 CLI / renderVideo API，适合程序化生成视频。",
+          "install": "npm create revideo@latest",
+          "install2": "",
+          "url": "https://github.com/redotvideo/revideo",
+          "docs": "https://docs.revvideo.dev/",
+          "caution": "上游节奏偏慢；生态远小于 Remotion。"
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Agent 技能与方法论",
+      "desc": "把「怎么拍一条 Vibe 知识视频」写成 skill / AGENTS.md，模型照着执行——这是 2026 年 Code2Video 能爆发的原因。",
+      "tools": [
+        {
+          "name": "Remotion Agent Skills",
+          "repo": "remotion-dev/skills",
+          "stars": 9601,
+          "license": "见仓库",
+          "lang": "Skill",
+          "role": "Remotion 官方技能包（8 个 skill）",
+          "why": "写 Remotion 前先读它；覆盖最佳实践、字幕、元素、交互、许可、地图等，避免模型踩已知坑。",
+          "install": "npx skills add remotion-dev/skills",
+          "install2": "npx remotion skills add",
+          "url": "https://github.com/remotion-dev/skills",
+          "docs": "https://www.remotion.dev/docs/agents/skills",
+          "caution": "官方 2026-01 发布后爆红（一周 1300 万浏览）；它的约定优先于模型默认习惯。"
+        },
+        {
+          "name": "vibe-knowledge-video",
+          "repo": "xiazhuo123456789/vibe-knowledge-video",
+          "stars": 274,
+          "license": "见仓库",
+          "lang": "Skill（Claude / 通用 Agent）",
+          "role": "Vibe 知识大赏风格 · 纯代码知识短视频",
+          "why": "把 8 条抖音爆款原片逐帧（1091 帧）逆向成风格规范：1920×1080、30fps、2:00–2:45、无旁白、BGM 76–78 BPM、#0A0A1E、五区布局、六段叙事弧。",
+          "install": "git clone https://github.com/xiazhuo123456789/vibe-knowledge-video.git && cp -r vibe-knowledge-video ~/.codebuddy/skills/",
+          "install2": "",
+          "url": "https://github.com/xiazhuo123456789/vibe-knowledge-video",
+          "docs": "https://github.com/xiazhuo123456789/vibe-knowledge-video",
+          "caution": "知识文档任何 AI 都能读，但渲染流水线需要能执行命令的环境；许可需自行核对。"
+        },
+        {
+          "name": "knowledge-video",
+          "repo": "Win-Hao/knowledge-video",
+          "stars": 69,
+          "license": "MIT",
+          "lang": "Skill（HyperFrames）",
+          "role": "把选题变成 1–3 分钟知识短片",
+          "why": "面向 HyperFrames 的轻量 skill，硬规则清晰：每个事实有来源、每个素材有许可、不给真人画 AI 脸、帧要可复现。",
+          "install": "git clone https://github.com/Win-Hao/knowledge-video.git",
+          "install2": "",
+          "url": "https://github.com/Win-Hao/knowledge-video",
+          "docs": "https://github.com/Win-Hao/knowledge-video",
+          "caution": "较新、star 少；适合作为风格参考与硬规则清单。"
+        },
+        {
+          "name": "vibe-knowledge",
+          "repo": "andyhuo520/vibe-knowledge",
+          "stars": 1206,
+          "license": "MIT",
+          "lang": "Claude Code Skill",
+          "role": "从选题到 1080p60 成片的完整流程（含旁白 · 44 套风格）",
+          "why": "覆盖选题 → 查证 → 写稿 → 配音 → 代码成片 → 质检 → 发布包；适合要旁白与多风格的人。",
+          "install": "git clone https://github.com/andyhuo520/vibe-knowledge.git",
+          "install2": "",
+          "url": "https://github.com/andyhuo520/vibe-knowledge",
+          "docs": "https://github.com/andyhuo520/vibe-knowledge",
+          "caution": "带旁白与配音，与本评测「无旁白」口径不同；引入外部服务时注意账号与费用。"
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "title": "学术与基准",
+      "desc": "想读论文、复现实验或做二次开发，从这里开始。",
+      "tools": [
+        {
+          "name": "Code2Video",
+          "repo": "showlab/Code2Video",
+          "stars": 2558,
+          "license": "MIT",
+          "lang": "Python + Manim",
+          "role": "代码中心的教学视频生成范式 + MMMC 数据集",
+          "why": "ICML 2026；本评测的范式来源。Planner → Coder → Reviewer 的代码生成流水线，是「写代码做视频」最完整的学术实现。",
+          "install": "git clone https://github.com/showlab/Code2Video && pip install -r requirements.txt",
+          "install2": "",
+          "url": "https://github.com/showlab/Code2Video",
+          "docs": "https://showlab.github.io/Code2Video/",
+          "caution": "面向 Manim 教学片，不覆盖排版海报/广告片；本评测的 12 场景里它只对应 A / G 两类。"
+        },
+        {
+          "name": "FrontierVideo",
+          "repo": "FrontierVideo/FrontierVideo",
+          "stars": null,
+          "license": "见论文仓库",
+          "lang": "Remotion / three.js / Blender",
+          "role": "编程 Agent 的专业视频制作基准（100 题 / 5 类能力）",
+          "why": "指出「帧级指标只看单帧、单一相似度分无法定位元素错误、MLLM 时序不可靠」——本评测的时序定位与三源思路正是回应它。",
+          "install": "见项目主页",
+          "install2": "",
+          "url": "https://frontiervideo.github.io/",
+          "docs": "https://ar5iv.labs.arxiv.org/html/2611.39988",
+          "caution": "每条约 6 小时、成本高；其表达质量留给人工研究，不进主分。"
+        },
+        {
+          "name": "DataMagic",
+          "repo": "—",
+          "stars": null,
+          "license": "论文 / 代码见 arXiv",
+          "lang": "Remotion",
+          "role": "数据视频的多 Agent 编排与评测",
+          "why": "给出 Exec Rate + Intent / Insight / Narrative / Animation / Aesthetic 五维 1–5 分；本评测的「先看 exec，再看分项」顺序与它一致。",
+          "install": "见论文附录",
+          "install2": "",
+          "url": "https://arxiv.org/html/2609.33403v1",
+          "docs": "https://arxiv.org/html/2609.33403v1",
+          "caution": "面向数据视频，品类与本评测的 12 场景不完全重合。"
+        }
+      ]
+    }
+  ]
+}

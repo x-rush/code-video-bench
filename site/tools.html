@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>工具与方法论 · Code Video Bench</title>
+<meta name="description" content="Code2Video 生态的开源渲染栈、Agent 技能与学术基准。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="工具与方法论 · Code Video Bench"/>
+<meta property="og:description" content="Code2Video 生态的开源渲染栈、Agent 技能与学术基准。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="on">工具</a><a href="method.html" class="">方法</a></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="page-head">
+  <div class="eyebrow">Ecosystem · 工具与方法论</div>
+  <h1>开源工具与方法论</h1>
+  <p class="lede">Code2Video 在 2026 年爆发，靠的不是某个模型，而是<b style="color:var(--paper)">「渲染栈 + Agent 技能 + 风格规范」</b>这三样东西被开源出来。下面按用途整理，star 数为 2026-12-17 通过 GitHub API 读取。</p>
+  <div class="meta"><span class="stat">12 个工具 / 技能</span><span class="stat">3 类：渲染栈 · 技能 · 基准</span><span class="stat">更新 2026-12-17</span></div>
+</div>
+
+<section style="padding-top:10px">
+  <div class="sec-head"><h2>怎么选：三个问题</h2></div>
+  <div class="choose">
+    <div class="row"><div class="q">想最快出片、团队小、熟 HTML/CSS？</div><div class="a">选 <b>HyperFrames</b> — 单 HTML、Apache-2.0、渲染最快；本评测 S1 主栈。</div></div>
+    <div class="row"><div class="q">要 React 生态、官方 Agent Skill、组件复用？</div><div class="a">选 <b>Remotion</b> — 生态最大、8 个官方 skill；个人与 ≤3 人团队免费。</div></div>
+    <div class="row"><div class="q">数学公式 / 学术复现？</div><div class="a">选 <b>Manim</b> 或 <b>Code2Video</b> — 3Blue1Brown 同款语汇；MMMC 数据集可直接跑。</div></div>
+    <div class="row"><div class="q">想直接抄 Vibe 爆款的六段结构？</div><div class="a">看 <b>vibe-knowledge-video</b>（无旁白风格规范）或 <b>knowledge-video</b>（HyperFrames 技能）。</div></div>
+    <div class="row"><div class="q">要旁白 + 多风格 + 1080p60？</div><div class="a">看 <b>vibe-knowledge</b>（Claude Code 技能，44 套风格）。</div></div>
+  </div>
+</section>
+
+<section class="toolgroup" id="stacks">
+  <div class="tg-head"><h2>渲染栈（宿主框架）</h2><span class="count">5 个</span></div>
+  <p class="sub">负责时间线、逐帧渲染、导出 MP4。选哪套栈，决定了你的模型写什么语言、能拿到哪些官方技能。</p>
+  <div class="tool">
+  <div class="tool-top"><span class="name">HyperFrames</span><span class="stars">★ 109,357</span><span class="lic">Apache-2.0</span><span class="repo">heygen-com/hyperframes</span></div>
+  <div class="tool-meta"><span><b>HTML / CSS / JS + GSAP</b></span><span>单文件 HTML 写视频，浏览器渲染</span></div>
+  <p class="why">许可最干净、上手最快、LLM 最熟（HTML/CSS/JS）；本评测 S1 主栈。</p>
+  <div class="caution">注意：仍处 0.x 快速迭代；需要 Node.js 22.19+ 与 FFmpeg；GSAP 免费但非 OSI 开源。</div>
+  <div class="cmd"><code>npx hyperframes init my-video</code><button class="copy" type="button">复制</button><code>npx skills add heygen-com/hyperframes</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">GitHub ↗</a><a href="https://hyperframes.heygen.com/" target="_blank" rel="noopener">文档 ↗</a></div>
+</div><div class="tool">
+  <div class="tool-top"><span class="name">Remotion</span><span class="stars">★ 79,960</span><span class="lic">双轨（个人与 ≤3 人团队免费；更大公司需付费）</span><span class="repo">remotion-dev/remotion</span></div>
+  <div class="tool-meta"><span><b>React / TypeScript</b></span><span>用 React 组件写视频，CLI 逐帧渲染</span></div>
+  <p class="why">生态最大、官方 8 个 Agent Skill、组件复用方便；本评测 S2 副栈。</p>
+  <div class="caution">注意：主包不是 MIT：个人与 ≤3 人免费，4+ 公司需 Creators / Automators 许可（$0.01/渲染，$100/月起）。子包写 MIT 不代表整条链路 MIT。</div>
+  <div class="cmd"><code>npx create-video@latest --yes --blank --skills my-video</code><button class="copy" type="button">复制</button><code>npx remotion skills add</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/remotion-dev/remotion" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.remotion.dev/docs/agents/skills" target="_blank" rel="noopener">文档 ↗</a></div>
+</div><div class="tool">
+  <div class="tool-top"><span class="name">Manim</span><span class="stars">★ 44,321</span><span class="lic">MIT</span><span class="repo">ManimCommunity/manim</span></div>
+  <div class="tool-meta"><span><b>Python</b></span><span>数学与公式动画（3Blue1Brown 同款）</span></div>
+  <p class="why">学术基准（Code2Video / MMMC）都用它；数学推导、几何动画的语汇最成熟。</p>
+  <div class="caution">注意：只擅长数学/公式类，排版海报与电影感叙事不如 HTML/React 栈。</div>
+  <div class="cmd"><code>pip install manim &amp;&amp; manim scene.py SceneName</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/ManimCommunity/manim" target="_blank" rel="noopener">GitHub ↗</a><a href="https://docs.manim.community/" target="_blank" rel="noopener">文档 ↗</a></div>
+</div><div class="tool">
+  <div class="tool-top"><span class="name">Motion Canvas</span><span class="stars">★ 21,267</span><span class="lic">MIT</span><span class="repo">motion-canvas/motion-canvas</span></div>
+  <div class="tool-meta"><span><b>TypeScript</b></span><span>TS generator + 可视化编辑器</span></div>
+  <p class="why">generator/beat 范式优雅，适合有人参与的时间线编辑。</p>
+  <div class="caution">注意：v3 没有 CLI 渲染入口（只能点编辑器 RENDER）；上游更新慢，不适合当基准主栈。</div>
+  <div class="cmd"><code>npx @motion-canvas/cli create</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/motion-canvas/motion-canvas" target="_blank" rel="noopener">GitHub ↗</a><a href="https://motioncanvas.io/" target="_blank" rel="noopener">文档 ↗</a></div>
+</div><div class="tool">
+  <div class="tool-top"><span class="name">Revideo</span><span class="stars">★ 4,279</span><span class="lic">MIT</span><span class="repo">redotvideo/revideo</span></div>
+  <div class="tool-meta"><span><b>TypeScript</b></span><span>Motion Canvas 血统 + 无头渲染 API</span></div>
+  <p class="why">补上了 CLI / renderVideo API，适合程序化生成视频。</p>
+  <div class="caution">注意：上游节奏偏慢；生态远小于 Remotion。</div>
+  <div class="cmd"><code>npm create revideo@latest</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/redotvideo/revideo" target="_blank" rel="noopener">GitHub ↗</a><a href="https://docs.revvideo.dev/" target="_blank" rel="noopener">文档 ↗</a></div>
+</div>
+</section><section class="toolgroup" id="skills">
+  <div class="tg-head"><h2>Agent 技能与方法论</h2><span class="count">4 个</span></div>
+  <p class="sub">把「怎么拍一条 Vibe 知识视频」写成 skill / AGENTS.md，模型照着执行——这是 2026 年 Code2Video 能爆发的原因。</p>
+  <div class="tool">
+  <div class="tool-top"><span class="name">Remotion Agent Skills</span><span class="stars">★ 9,601</span><span class="lic">见仓库</span><span class="repo">remotion-dev/skills</span></div>
+  <div class="tool-meta"><span><b>Skill</b></span><span>Remotion 官方技能包（8 个 skill）</span></div>
+  <p class="why">写 Remotion 前先读它；覆盖最佳实践、字幕、元素、交互、许可、地图等，避免模型踩已知坑。</p>
+  <div class="caution">注意：官方 2026-01 发布后爆红（一周 1300 万浏览）；它的约定优先于模型默认习惯。</div>
+  <div class="cmd"><code>npx skills add remotion-dev/skills</code><button class="copy" type="button">复制</button><code>npx remotion skills add</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.remotion.dev/docs/agents/skills" target="_blank" rel="noopener">文档 ↗</a></div>
+</div><div class="tool">
+  <div class="tool-top"><span class="name">vibe-knowledge-video</span><span class="stars">★ 274</span><span class="lic">见仓库</span><span class="repo">xiazhuo123456789/vibe-knowledge-video</span></div>
+  <div class="tool-meta"><span><b>Skill（Claude / 通用 Agent）</b></span><span>Vibe 知识大赏风格 · 纯代码知识短视频</span></div>
+  <p class="why">把 8 条抖音爆款原片逐帧（1091 帧）逆向成风格规范：1920×1080、30fps、2:00–2:45、无旁白、BGM 76–78 BPM、#0A0A1E、五区布局、六段叙事弧。</p>
+  <div class="caution">注意：知识文档任何 AI 都能读，但渲染流水线需要能执行命令的环境；许可需自行核对。</div>
+  <div class="cmd"><code>git clone https://github.com/xiazhuo123456789/vibe-knowledge-video.git &amp;&amp; cp -r vibe-knowledge-video ~/.codebuddy/skills/</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/xiazhuo123456789/vibe-knowledge-video" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/xiazhuo123456789/vibe-knowledge-video" target="_blank" rel="noopener">文档 ↗</a></div>
+</div><div class="tool">
+  <div class="tool-top"><span class="name">knowledge-video</span><span class="stars">★ 69</span><span class="lic">MIT</span><span class="repo">Win-Hao/knowledge-video</span></div>
+  <div class="tool-meta"><span><b>Skill（HyperFrames）</b></span><span>把选题变成 1–3 分钟知识短片</span></div>
+  <p class="why">面向 HyperFrames 的轻量 skill，硬规则清晰：每个事实有来源、每个素材有许可、不给真人画 AI 脸、帧要可复现。</p>
+  <div class="caution">注意：较新、star 少；适合作为风格参考与硬规则清单。</div>
+  <div class="cmd"><code>git clone https://github.com/Win-Hao/knowledge-video.git</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/Win-Hao/knowledge-video" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/Win-Hao/knowledge-video" target="_blank" rel="noopener">文档 ↗</a></div>
+</div><div class="tool">
+  <div class="tool-top"><span class="name">vibe-knowledge</span><span class="stars">★ 1,206</span><span class="lic">MIT</span><span class="repo">andyhuo520/vibe-knowledge</span></div>
+  <div class="tool-meta"><span><b>Claude Code Skill</b></span><span>从选题到 1080p60 成片的完整流程（含旁白 · 44 套风格）</span></div>
+  <p class="why">覆盖选题 → 查证 → 写稿 → 配音 → 代码成片 → 质检 → 发布包；适合要旁白与多风格的人。</p>
+  <div class="caution">注意：带旁白与配音，与本评测「无旁白」口径不同；引入外部服务时注意账号与费用。</div>
+  <div class="cmd"><code>git clone https://github.com/andyhuo520/vibe-knowledge.git</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/andyhuo520/vibe-knowledge" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/andyhuo520/vibe-knowledge" target="_blank" rel="noopener">文档 ↗</a></div>
+</div>
+</section><section class="toolgroup" id="bench">
+  <div class="tg-head"><h2>学术与基准</h2><span class="count">3 个</span></div>
+  <p class="sub">想读论文、复现实验或做二次开发，从这里开始。</p>
+  <div class="tool">
+  <div class="tool-top"><span class="name">Code2Video</span><span class="stars">★ 2,558</span><span class="lic">MIT</span><span class="repo">showlab/Code2Video</span></div>
+  <div class="tool-meta"><span><b>Python + Manim</b></span><span>代码中心的教学视频生成范式 + MMMC 数据集</span></div>
+  <p class="why">ICML 2026；本评测的范式来源。Planner → Coder → Reviewer 的代码生成流水线，是「写代码做视频」最完整的学术实现。</p>
+  <div class="caution">注意：面向 Manim 教学片，不覆盖排版海报/广告片；本评测的 12 场景里它只对应 A / G 两类。</div>
+  <div class="cmd"><code>git clone https://github.com/showlab/Code2Video &amp;&amp; pip install -r requirements.txt</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://github.com/showlab/Code2Video" target="_blank" rel="noopener">GitHub ↗</a><a href="https://showlab.github.io/Code2Video/" target="_blank" rel="noopener">文档 ↗</a></div>
+</div><div class="tool">
+  <div class="tool-top"><span class="name">FrontierVideo</span><span class="lic">见论文仓库</span><span class="repo">FrontierVideo/FrontierVideo</span></div>
+  <div class="tool-meta"><span><b>Remotion / three.js / Blender</b></span><span>编程 Agent 的专业视频制作基准（100 题 / 5 类能力）</span></div>
+  <p class="why">指出「帧级指标只看单帧、单一相似度分无法定位元素错误、MLLM 时序不可靠」——本评测的时序定位与三源思路正是回应它。</p>
+  <div class="caution">注意：每条约 6 小时、成本高；其表达质量留给人工研究，不进主分。</div>
+  <div class="cmd"><code>见项目主页</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://frontiervideo.github.io/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://ar5iv.labs.arxiv.org/html/2611.39988" target="_blank" rel="noopener">文档 ↗</a></div>
+</div><div class="tool">
+  <div class="tool-top"><span class="name">DataMagic</span><span class="lic">论文 / 代码见 arXiv</span><span class="repo">—</span></div>
+  <div class="tool-meta"><span><b>Remotion</b></span><span>数据视频的多 Agent 编排与评测</span></div>
+  <p class="why">给出 Exec Rate + Intent / Insight / Narrative / Animation / Aesthetic 五维 1–5 分；本评测的「先看 exec，再看分项」顺序与它一致。</p>
+  <div class="caution">注意：面向数据视频，品类与本评测的 12 场景不完全重合。</div>
+  <div class="cmd"><code>见论文附录</code><button class="copy" type="button">复制</button></div>
+  <div class="links"><a href="https://arxiv.org/html/2609.33403v1" target="_blank" rel="noopener">GitHub ↗</a><a href="https://arxiv.org/html/2609.33403v1" target="_blank" rel="noopener">文档 ↗</a></div>
+</div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>许可与坑（先看这段）</h2></div>
+  <div class="callout bad"><b>Remotion 不是 MIT。</b> 主包是双轨许可：个人与 ≤3 人公司免费；4+ 公司需 Company License（Creators $25/席/月，或 Automators $0.01/渲染、$100/月起）。子包写 MIT，不代表整条链路 MIT。</div>
+  <div class="callout"><b>HyperFrames 仍是 0.x。</b> 迭代很快（2026-12 已到 0.10.x），接口可能变；需要 Node.js 22.19+ 与 FFmpeg。GSAP 免费但非 OSI 开源。</div>
+  <div class="callout"><b>两个不存在的包。</b> <code>@remotion/elements</code> 与 <code>@remotion/shader</code> 从未发布；要 GLSL 只能走 <code>@remotion/three</code> 的 ShaderMaterial 或 Skia 的 RuntimeEffect。（来源：四栈实测）</div>
+  <div class="callout"><b>Motion Canvas 没有 CLI 渲染。</b> v3 只能点编辑器里的 RENDER，不适合当自动评测的主栈。</div>
+  <div class="callout ok"><b>方法论不是玄学。</b> 六段 beat、五区布局、运动密度 3.97、静止秒 &lt;25%、BGM 76–78 BPM 这些数字，来自对 8 条抖音原片 1091 帧的逐秒逆向；本站把同一套口径做成了 10 个可观察信号。</div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>继续读</h2></div>
+  <div class="cols3">
+    <div class="col"><div class="k">教程</div><h3>做一条 Code2Video</h3><p>从选题、六段 beat、视觉语法到自检清单与常见翻车。<a href="guide.html">开始 →</a></p></div>
+    <div class="col"><div class="k">口径</div><h3>方法与打分</h3><p>四类评审者、10 个信号与 1/3/5 锚点、场景权重、6 道证伪关卡。<a href="method.html">查看 →</a></p></div>
+    <div class="col"><div class="k">来源</div><h3>参考链接</h3><p><a href="https://github.com/showlab/Code2Video" target="_blank" rel="noopener">Code2Video</a> · <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> · <a href="https://www.remotion.dev/docs/agents/skills" target="_blank" rel="noopener">Remotion Skills</a> · <a href="https://github.com/xiazhuo123456789/vibe-knowledge-video" target="_blank" rel="noopener">vibe-knowledge-video</a> · <a href="https://cloud.tencent.com.cn/developer/article/2765339" target="_blank" rel="noopener">四栈实测</a></p></div>
+  </div>
+</section>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">做一条 Code2Video</a><a href="tools.html">工具与方法论</a><a href="method.html">方法与口径</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
+</body></html>
