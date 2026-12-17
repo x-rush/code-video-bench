@@ -124,12 +124,15 @@ def main():
     runs = json.load(open('site/data/runs.json'))['runs']
     os.makedirs('site/assets/strips', exist_ok=True)
     os.makedirs('site/assets/covers', exist_ok=True)
+    os.makedirs('site/assets/stills', exist_ok=True)
     FW, FH, N = 288, 162, 5
     for r in runs:
         strip = Image.new('RGB', (FW*N, FH), (9,11,17))
         for i in range(N):
             strip.paste(draw_strip_frame(r, i, N, FW, FH), (i*FW, 0))
-        strip.save(f'site/assets/strips/{r["run_id"]}.jpg', quality=72, optimize=True, progressive=True)
+        strip.save(f'site/assets/strips/{r["run_id"]}.jpg', quality=74, optimize=True)
+        # 单帧 16:9 海报（片卡/播放器封面用）：取 40% 进度的一帧
+        draw_strip_frame(r, 2, 5, 960, 540).save(f'site/assets/stills/{r["run_id"]}.jpg', quality=82, optimize=True)
 
     def cover(sc):
         W, H = 960, 540; accent = hx(sc['accent'])
@@ -147,7 +150,7 @@ def main():
         im.save(f'site/assets/covers/{sc["id"]}.jpg', quality=84, optimize=True)
 
     for sc in json.load(open('bench/config/scenarios.json'))['scenarios']: cover(sc)
-    print(json.dumps({'ok': True, 'strips': len(runs), 'covers': 12}))
+    print(json.dumps({'ok': True, 'strips': len(runs), 'stills': len(runs), 'covers': 12}))
 
 if __name__ == '__main__':
     main()

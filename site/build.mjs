@@ -1,20 +1,21 @@
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+// 清掉上一轮生成、但本轮已不存在的页面（避免旧 IA 的页面残留成死链）
+for (const f of readdirSync(HERE)) if (f.endsWith('.html')) rmSync(join(HERE, f));
 const DATA = join(HERE, 'data');
 const RUNS = JSON.parse(readFileSync(join(DATA, 'runs.json'), 'utf8')).runs;
 const SUM = JSON.parse(readFileSync(join(DATA, 'summary.json'), 'utf8'));
 const SC = SUM.scoring;
 const MODELS = SUM.models;
 const SCEN = [...SUM.scenarios].sort((a, b) => a.heatRank - b.heatRank);
-const SRANK = new Map(summaryRanks());
+const SRANK = new Map((SUM.scenarioRanks || []).map((r) => [r.id, r]));
 const M = new Map(MODELS.map((m) => [m.id, m]));
 const STACKS = [{ id: 'S1', name: 'HTML / GSAP', short: 'HTML' }, { id: 'S2', name: 'React / Remotion', short: 'Remotion' }];
 const MOCK = true;
 
-function summaryRanks() { return SUM.scenarioRanks || []; }
 function heatOf(id) { return SCEN.find((s) => s.id === id) || {}; }
 
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -102,7 +103,8 @@ const boardBody = `<div class="wrap">
     <div class="seg" id="stk"></div>
     <span class="ctl-l" style="margin-left:16px">显示</span>
     <div class="seg" id="tier"></div>
-    <span class="ctl-l" style="margin-left:auto;color:var(--dim2)" id="hint">点列头排序 · 点行展开片子</span>
+    <span class="ctl-l" style="margin-left:auto">点列头排序 · 点行展开看片</span>
+    <a id="scdetail" href="scenario-A.html" style="font-size:12.5px;color:var(--cy);margin-left:12px">场景详情 →</a>
   </div>
 </div>
 
@@ -133,153 +135,202 @@ const boardBody = `<div class="wrap">
 </div>
 </section></div>
 <script>
-const M=${JSON.stringify(MODELS.map((m) => ({ id: m.id, label: m.label, tier: m.tier, vendor: m.vendor, route: m.route, exec: m.exec_rate, aes: m.aesthetic, w: m.weighted_score, pass: m.pass_rate, cpr: m.cost_per_run, cpp: m.cost_per_pass, lat: m.latency_s, it: m.iterations, ci: AES_HALF[m.id], sig: m.signals })))};
-const RUNS=${JSON.stringify(RUNS.map((r) => ({ id: r.run_id, mid: r.model.id, model: r.model.label, tier: r.model.tier, st: r.stack.id, stn: r.stack.short, sc: r.scenario.id, pass: r.pass, fail: r.failure, cost: r.cost_usd, w: r.metrics.weighted_score, a: r.metrics.aesthetic, stat: r.metrics.static_second_ratio, it: r.metrics.iterations_to_first_render, ocr: r.metrics.ocr_coverage, sig: r.metrics.signals })))};
+const M=${JSON.stringify(MODELS.map((m) => ({ id: m.id, label: m.label, tier: m.tier, vendor: m.vendor, route: m.route, ci: AES_HALF[m.id] })))};
+const RUNS=${JSON.stringify(RUNS.map((r) => ({ id: r.run_id, mid: r.model.id, model: r.model.label, tier: r.model.tier, st: r.stack.id, stn: r.stack.short, sc: r.scenario.id, pass: r.pass, fail: r.failure, cost: r.cost_usd, w: r.metrics.weighted_score, a: r.metrics.aesthetic, stat: r.metrics.static_second_ratio, it: r.metrics.iterations_to_first_render, lat: r.metrics.latency_s, ocr: r.metrics.ocr_coverage, sig: r.metrics.signals, video: r.video || null })))};
 const SCEN=${JSON.stringify(SCEN.map((s) => ({ id: s.id, short: s.short, name: s.name, duration: s.duration, accent: s.accent, heat: s.heat, rank: s.heatRank, w: s.weights })))};
 const WJ=${JSON.stringify(SC.scenario_weights)};
-const GRP=${JSON.stringify(Object.fromEntries(GRP))};
-const SGN=${JSON.stringify(Object.fromEntries(Object.entries(SC.signals).map(([k, v]) => [k, v.name])) || {})};
+const SGN=${JSON.stringify(Object.fromEntries(Object.entries(SC.signals).map(([k, v]) => [k, v.name])))};
 
-let sc='A', stk='all', tier='all', sortKey='weighted', dir=-1;
+var q = new URLSearchParams(location.search);
+var sc = q.get('s') && SCEN.some(function(x){return x.id===q.get('s');}) ? q.get('s') : SCEN[0].id;
+var stk = 'all', tier = 'all', sortKey = 'weighted', dir = -1, expandId = q.get('m') || null;
 
-function scenRuns(id){ return RUNS.filter(r=>r.sc===id); }
-function scoreFor(mid){ // 当前场景的加权分
-  const rs = scenRuns(sc).filter(r=>r.mid===mid);
-  return rs.length ? rs.reduce((a,r)=>a+r.w,0)/rs.length : 0;
-}
 function heat(v){var lo=2.6,hi=4.4,t=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));
   var a=[40,33,72],b=[139,123,255],c=a.map(function(x,i){return Math.round(x+(b[i]-x)*t);});
   return {bg:'rgba('+c.join(',')+','+(0.10+0.40*t)+')',fg:t>0.5?'#efedff':'#a9a2d0'};}
-const GRP_N = Math.max.apply(null, Object.keys(GRP).map(function(k){return GRP[k];}));
-function groupLetter(id){ return GRP_N <= 1 ? '—' : String.fromCharCode(64 + Math.min(26, (GRP[id]||1))); }
-function ciHalf(mid){ const rs=scenRuns(sc).filter(r=>r.mid===mid); if(!rs.length) return 0;
-  const n=rs.length, avg=rs.reduce((a,r)=>a+r.w,0)/n;
-  const sd=Math.sqrt(rs.reduce((a,r)=>a+(r.w-avg)**2,0)/Math.max(1,n-1));
-  return 1.96*sd/Math.sqrt(n); }
+
+function scenRuns(id){ return RUNS.filter(function(r){return r.sc===id;}); }
+
 function rows(){
-  let out = M.filter(m=>tier==='all'||m.tier===tier).map(m=>{
-    const rs = scenRuns(sc).filter(r=>r.mid===m.id && (stk==='all'||r.st===stk));
-    const ok = rs.filter(r=>r.fail===null||r.fail==='static_run'||r.fail===undefined);
-    const execOk = rs.length? rs.filter(r=>!['render_failed','spec_failed'].includes(r.fail)).length/rs.length : 0;
-    return {...m, scW: rs.length? rs.reduce((a,r)=>a+r.w,0)/rs.length : 0,
-      scA: rs.filter(r=>r.a>1).length? rs.filter(r=>r.a>1).reduce((a,r)=>a+r.a,0)/rs.filter(r=>r.a>1).length : 0,
-      scExec: execOk, n: rs.length, ci: ciHalf(m.id)};
+  var out = M.filter(function(m){return tier==='all'||m.tier===tier;}).map(function(m){
+    var rs = scenRuns(sc).filter(function(r){return r.mid===m.id && (stk==='all'||r.st===stk);});
+    var n = rs.length;
+    var ok = rs.filter(function(r){return r.fail!=='render_failed';});
+    var passN = rs.filter(function(r){return r.pass;}).length;
+    var sum = function(fn){ return rs.reduce(function(a,r){return a+fn(r);},0); };
+    var scW = n ? sum(function(r){return r.w;})/n : 0;
+    var scA = ok.length ? ok.reduce(function(a,r){return a+r.a;},0)/ok.length : 0;
+    var scExec = n ? ok.length/n : 0;
+    var scPass = n ? passN/n : 0;
+    var scCpr = n ? sum(function(r){return r.cost;})/n : 0;
+    var scCpp = passN ? sum(function(r){return r.cost;})/passN : 0;
+    var scIt = n ? sum(function(r){return r.it;})/n : 0;
+    var scLat = n ? sum(function(r){return r.lat;})/n : 0;
+    var sd = n>1 ? Math.sqrt(rs.reduce(function(a,r){return a+(r.w-scW)*(r.w-scW);},0)/(n-1)) : 0;
+    var ci = n>1 ? 1.96*sd/Math.sqrt(n) : 0;
+    return {id:m.id,label:m.label,tier:m.tier,vendor:m.vendor,ci:ci,n:n,scW:scW,scA:scA,scExec:scExec,scPass:scPass,scCpr:scCpr,scCpp:scCpp,scIt:scIt,scLat:scLat};
   });
-  const key = {weighted:'scW', aesthetic:'scA', exec:'scExec', cpp:'cpp', cpr:'cpr', lat:'lat', it:'it'}[sortKey] || 'scW';
-  out.sort((a,b)=> (typeof a[key]==='string'? dir*a[key].localeCompare(b[key]) : dir*(a[key]-b[key])));
+  var key = {weighted:'scW',aesthetic:'scA',exec:'scExec',pass:'scPass',cpp:'scCpp',cpr:'scCpr',it:'scIt',lat:'scLat'}[sortKey] || 'scW';
+  out.sort(function(a,b){ return dir*(a[key]-b[key]); });
   return out;
 }
-const COLS = [
-  {k:'name', t:'模型', no:true},
-  {k:'weighted', t:'加权分', arrow:'↑', sub:'本场景'},
-  {k:'aesthetic', t:'审美', arrow:'↑'},
-  {k:'exec', t:'exec', arrow:'↑'},
-  {k:'pass', t:'合格率', arrow:'↑'},
-  {k:'cpp', t:'$/合格片', arrow:'↓'},
-  {k:'cpr', t:'$/条', arrow:'↓'},
-  {k:'it', t:'迭代', arrow:'↓'},
-  {k:'lat', t:'耗时', arrow:'↓'},
-];
-function renderHead(){
-  document.querySelector('#lbhead').innerHTML = '<div class="lbc pos">#</div><div class="lbc grp" title="区间重叠即同档">档</div>' +
-    COLS.map(c=>'<div class="lbc '+(c.no?'wide':'')+' '+(['weighted','aesthetic','exec','pass','cpp','cpr','it','lat'].includes(c.k)?'n':'')+' '+(sortKey===c.k?'sorted':'')+'" '+(c.no?'':'data-k="'+c.k+'"')+'>'+c.t+(c.arrow?'<span class="ar">'+c.arrow+'</span>':'')+'</div>').join('');
-  document.querySelectorAll('[data-k]').forEach(el=>{ el.onclick=()=>{ const k=el.dataset.k; dir = (k===sortKey)? -dir : (['cpp','cpr','it','lat'].includes(k)?1:-1); sortKey=k; render(); }; });
+
+// 同档：当前场景 + 当前栈下的加权分 95% CI 重叠即同档
+function groupLetters(rs){
+  // 按加权分从高到低；当前组的最低下界与下一名的上界不重叠 → 开新组（链式重叠）
+  var m = {}, g = 0, curBot = null;
+  var sorted = rs.slice().sort(function(a,b){return b.scW-a.scW;});
+  sorted.forEach(function(r){
+    var lo = r.scW - r.ci, hi = r.scW + r.ci;
+    if (curBot === null || hi < curBot) { g++; curBot = lo; }
+    else { curBot = Math.min(curBot, lo); }
+    m[r.id] = g;
+  });
+  return {map:m, count:g};
 }
+
+var COLS = [
+  {k:'name', t:'模型', no:true},
+  {k:'weighted', t:'加权分', arrow:'↑', title:'本场景 10 个信号按该场景权重合成'},
+  {k:'aesthetic', t:'审美', arrow:'↑', title:'本场景审美均值（仅执行成功）'},
+  {k:'exec', t:'exec', arrow:'↑', title:'层 A 执行成功率'},
+  {k:'pass', t:'合格率', arrow:'↑', title:'层 A 全过 且 加权≥3.0'},
+  {k:'cpp', t:'$/合格片', arrow:'↓', title:'本场景总成本 ÷ 合格片数'},
+  {k:'cpr', t:'$/条', arrow:'↓', title:'本场景单条平均成本'},
+  {k:'it', t:'迭代', arrow:'↓', title:'几次迭代才首次出片'},
+  {k:'lat', t:'耗时', arrow:'↓', title:'单条平均耗时'}
+];
+
+function renderHead(){
+  document.querySelector('#lbhead').innerHTML = '<div class="lbc pos">#</div><div class="lbc grp" title="当前场景、当前栈下的 95% CI；区间重叠即为同档">同档</div>' +
+    COLS.map(function(c){
+      return '<div class="lbc '+(c.no?'wide':'')+' '+(c.no?'':'n')+' '+(sortKey===c.k?'sorted':'')+'" '+(c.no?'':'data-k="'+c.k+'" title="'+c.title+'"')+'>'+c.t+(c.arrow?'<span class="ar">'+c.arrow+'</span>':'')+'</div>';
+    }).join('');
+  document.querySelectorAll('#lbhead [data-k]').forEach(function(el){
+    el.onclick = function(){
+      var k = el.dataset.k;
+      dir = (k===sortKey) ? -dir : (['cpp','cpr','it','lat'].includes(k) ? 1 : -1);
+      sortKey = k; render();
+    };
+  });
+}
+
+function expandRow(box, r, gmap){
+  var rs = scenRuns(sc).filter(function(x){return x.mid===r.id;});
+  var sigKeys = ['A1','A2','A3','A4','E1','E2','E3','T1','T2','T3'];
+  var vids = rs.map(function(x){
+    var media = x.video
+      ? '<iframe src="'+videoSrc(x.video)+'" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000"></iframe>'
+      : '<div class="mockvid"><img src="assets/stills/'+x.id+'.jpg" alt=""/><span class="mvtag">MOCK · 真实跑批后此处嵌入 B站 / YouTube</span></div>';
+    return '<div class="xvid'+(x.fail?' bad':'')+'"><div class="thumbwrap">'+media+'</div>'+
+      '<div class="xcap"><b>'+x.stn+'</b><span>'+x.model+' · '+r.tier+'</span></div>'+
+      '<div class="xref">加权 '+x.w.toFixed(2)+' · 静止 '+(x.stat*100).toFixed(0)+'% · $'+x.cost.toFixed(3)+(x.fail?' · <span style="color:var(--rd)">✗ '+x.fail+'</span>':'')+' <a href="run-'+x.id+'.html" style="color:var(--cy);float:right">证据 →</a></div></div>';
+  }).join('');
+  var sigs = sigKeys.map(function(k){
+    var v = rs.length ? rs.reduce(function(a,x){return a+(x.sig?x.sig[k]:0);},0)/rs.length : 0;
+    return '<div class="sigrow"><span class="sl">'+k+' '+SGN[k]+'</span><span class="sb"><i style="width:'+(v/5*100)+'%"></i></span><span class="sv">'+v.toFixed(2)+'</span></div>';
+  }).join('');
+  box.innerHTML = '<div class="xp"><div class="xvids">'+vids+'</div>'+
+    '<div class="xsig"><div class="xsighead">本场景 10 个信号（1–5，双栈均值）</div>'+sigs+
+    '<div class="xsighint">权重：美观 '+WJ[sc].A+'% · 表现力 '+WJ[sc].E+'% · 张力 '+WJ[sc].T+'% · 合规 '+WJ[sc].compliance+'%</div>'+
+    '<a class="xlink" href="model-'+r.id+'.html">看这个模型的完整画像 →</a></div></div>';
+}
+
+function videoSrc(v){
+  if (v.provider === 'bilibili') return 'https://player.bilibili.com/player.html?bvid='+v.id+'&page='+(v.page||1)+'&autoplay=0&danmaku=0&high_quality=1';
+  if (v.provider === 'youtube') return 'https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&modestbranding=1';
+  return v.src || '';
+}
+
 function render(){
-  document.querySelectorAll('#scen [data-id]').forEach(b=>b.classList.toggle('on', b.dataset.id===sc));
-  document.querySelectorAll('[data-stk]').forEach(b=>b.classList.toggle('on', b.dataset.stk===stk));
-  document.querySelectorAll('[data-tier]').forEach(b=>b.classList.toggle('on', b.dataset.tier===tier));
+  document.querySelectorAll('#scen [data-id]').forEach(function(b){ b.classList.toggle('on', b.dataset.id===sc); });
+  document.querySelectorAll('[data-stk]').forEach(function(b){ b.classList.toggle('on', b.dataset.stk===stk); });
+  document.querySelectorAll('[data-tier]').forEach(function(b){ b.classList.toggle('on', b.dataset.tier===tier); });
+  var r = rows();
+  var gl = groupLetters(r);
+  var meta = SCEN.find(function(x){return x.id===sc;});
+  document.querySelector('#scdetail').href = 'scenario-'+sc+'.html';
+  document.querySelector('#scdetail').textContent = meta.short + ' 场景详情 →';
   renderHead();
-  const r = rows();
   document.querySelector('#lbrows').innerHTML = r.map(function(m,i){
     var hf = heat(m.scW);
     return '<div class="lbrow" data-mid="'+m.id+'">'
       + '<div class="lbc pos">'+(i+1)+'</div>'
-      + '<div class="lbc grp"><span class="gl">'+groupLetter(m.id)+'</span></div>'
+      + '<div class="lbc grp"><span class="gl">'+(gl.count<=1?'—':String.fromCharCode(64+gl.map[m.id]))+'</span></div>'
       + '<div class="lbc wide name"><span class="ply">▶</span><span class="nm">'+m.label+'</span><span class="vendor">'+m.vendor+'</span><span class="tierb">'+m.tier+'</span></div>'
       + '<div class="lbc n"><span class="big" style="color:'+hf.fg+';background:'+hf.bg+'">'+m.scW.toFixed(2)+'</span><span class="ci">±'+m.ci.toFixed(2)+'</span></div>'
       + '<div class="lbc n">'+(m.scA>0?m.scA.toFixed(2):'—')+'</div>'
       + '<div class="lbc n"><span class="ex">'+(m.scExec*100).toFixed(0)+'%</span><span class="bar mini"><i style="width:'+(m.scExec*100)+'%"></i></span></div>'
-      + '<div class="lbc n">'+(m.pass*100).toFixed(0)+'%</div>'
-      + '<div class="lbc n'+(m.cpp<1?' cheap':'')+'">$'+m.cpp.toFixed(3)+'</div>'
-      + '<div class="lbc n dim">$'+m.cpr.toFixed(3)+'</div>'
-      + '<div class="lbc n dim">'+m.it.toFixed(1)+'</div>'
-      + '<div class="lbc n dim">'+m.lat+'s</div>'
+      + '<div class="lbc n">'+(m.scPass*100).toFixed(0)+'%</div>'
+      + '<div class="lbc n'+(m.scCpp<1?' cheap':'')+'">'+(m.scCpp?('$'+m.scCpp.toFixed(3)):'—')+'</div>'
+      + '<div class="lbc n dim">$'+m.scCpr.toFixed(3)+'</div>'
+      + '<div class="lbc n dim">'+m.scIt.toFixed(1)+'</div>'
+      + '<div class="lbc n dim">'+Math.round(m.scLat)+'s</div>'
       + '</div><div class="lbexpand" id="x-'+m.id+'"></div>';
   }).join('');
 
-  for (const row of document.querySelectorAll('.lbrow')) {
-    row.onclick = () => {
-      const id = row.dataset.mid;
-      const box = document.querySelector('#x-'+id);
-      const isOpen = row.classList.toggle('open');
-      document.querySelectorAll('.lbrow').forEach(o=>{ if(o!==row) o.classList.remove('open'); });
-      document.querySelectorAll('.lbexpand').forEach(o=>{ if(o!==box) o.innerHTML=''; });
-      if (!isOpen) { box.innerHTML=''; return; }
-      const rs = scenRuns(sc).filter(r=>r.mid===id);
-      const m = M.find(x=>x.id===id) || {};
-      const sigKeys = ['A1','A2','A3','A4','E1','E2','E3','T1','T2','T3'];
-      box.innerHTML = '<div class="xp">' +
-        '<div class="xvids">' + rs.map(r=>'<div class="xvid'+(r.fail?' bad':'')+'"><div class="thumbwrap">'+
-            '<img src="assets/strips/'+r.id+'.jpg" alt=""/><div class="tplay" data-play="'+r.id+'">▶</div></div>'+
-            '<div class="xcap"><b>'+r.stn+'</b><span>'+r.model+' · '+(m.tier||'')+'</span></div>'+
-            '<div class="xref">加权 '+r.w.toFixed(2)+' · 静止 '+(r.stat*100).toFixed(0)+'% · '+('$'+r.cost.toFixed(3))+(r.fail?' · <span style="color:var(--rd)">✗ '+r.fail+'</span>':'')+'</div>'+
-            '</div>').join('') + '</div>' +
-        '<div class="xsig"><div class="xsighead">本场景 10 个信号（1–5）</div>' +
-          sigKeys.map(k=>{ const v = rs.length? rs.reduce((a,r)=>a+(r.sig?r.sig[k]:0),0)/rs.length : 0;
-            const name=(SGN[k]||k);
-            return '<div class="sigrow"><span class="sl">'+k+' '+name+'</span><span class="sb"><i style="width:'+(v/5*100)+'%"></i></span><span class="sv">'+v.toFixed(2)+'</span></div>'; }).join('') +
-          '<div class="xsighint">权重：美观 '+WJ[sc].A+'% · 表现力 '+WJ[sc].E+'% · 张力 '+WJ[sc].T+'% · 合规 '+WJ[sc].compliance+'%</div>' +
-          '<a class="xlink" href="model-'+id+'.html">看这个模型的完整画像 →</a></div>'+
-        '</div>';
-      box.querySelectorAll('[data-play]').forEach(el=>el.onclick=(e)=>{e.stopPropagation(); playVideo(el, el.dataset.play);});
+  document.querySelectorAll('.lbrow').forEach(function(row){
+    row.onclick = function(){
+      var id = row.dataset.mid;
+      var box = document.getElementById('x-'+id);
+      var opening = !row.classList.contains('open');
+      document.querySelectorAll('.lbrow').forEach(function(o){ o.classList.remove('open'); });
+      document.querySelectorAll('.lbexpand').forEach(function(o){ o.innerHTML=''; });
+      if (!opening) return;
+      row.classList.add('open');
+      var rrow = r.find(function(x){return x.id===id;});
+      expandRow(box, rrow, gl.map);
     };
+  });
+
+  if (expandId) {
+    var target = document.querySelector('.lbrow[data-mid="'+expandId+'"]');
+    if (target) { expandId = null; target.click(); target.scrollIntoView({block:'center'}); }
   }
   renderScatter(r);
-  document.querySelector('#hint').textContent = '场景：'+SCEN.find(s=>s.id===sc).short+' · 点列头排序 · 点行展开片子';
 }
-function playVideo(el, rid){
-  // 真实数据：run.json 的 video 字段决定嵌入 bilibili / youtube；此处 MOCK 只能给抽帧条 + 外链占位
-  const wrap = el.parentElement;
-  wrap.innerHTML = '<div class="playerph"><span>真实跑批后此处直接嵌入 B站 / YouTube 播放器</span>' +
-    '<span class="u">run.json → video{provider,id}</span></div>';
-}
+
 function renderScatter(rowsArr){
-  const W=300,H=210,pad=34;
-  const xs = rowsArr.map(m=>m.cpp), ys = rowsArr.map(m=>m.scW);
-  const xmin=Math.min(...xs)*0.85, xmax=Math.max(...xs)*1.15;
-  const ymin=Math.min(...ys)-0.3, ymax=Math.max(...ys)+0.2;
-  const sx = v => pad + (Math.log(v)-Math.log(xmin))/(Math.log(xmax)-Math.log(xmin))*(W-pad-14);
-  const sy = v => H-pad - (v-ymin)/(ymax-ymin)*(H-pad-16);
-  const sorted = [...rowsArr].sort((a,b)=>a.scW-b.scW);
-  const labelSet = new Set(sorted.slice(-5).concat(sorted.slice(0,3)).map(m=>m.id));
-  const pts = sorted.map(function(m,i){
-    var fill = m.tier==='T1'?'#8b7bff':m.tier==='T2'?'#5defff':'#4fe39a';
-    var lab = labelSet.has(m.id);
-    var right = sx(m.cpp) > W*0.62;
-    return '<g title="'+m.label+' · 加权 '+m.scW.toFixed(2)+' · $'+m.cpp.toFixed(2)+'/合格片">'+
-      '<circle cx="'+sx(m.cpp)+'" cy="'+sy(m.scW)+'" r="'+(lab?5:3.5)+'" fill="'+fill+'" opacity="'+(lab?'.95':'.6')+'"/>'+
-      (lab ? '<text x="'+(sx(m.cpp)+(right?-7:7))+'" y="'+(sy(m.scW)+3+(i%3)*7)+'" text-anchor="'+(right?'end':'start')+'" fill="#c9c4e0" font-size="8" font-family="ui-monospace,monospace">'+m.label.replace(/\s+/g,'')+'</text>' : '')+
-      '</g>';
+  var W=300,H=238,pad=38;
+  var xs = rowsArr.map(function(m){return m.scCpp || 0.001;});
+  var ys = rowsArr.map(function(m){return m.scW;});
+  var xmin=Math.min.apply(null,xs)*0.85, xmax=Math.max.apply(null,xs)*1.15;
+  var ymin=Math.min.apply(null,ys)-0.3, ymax=Math.max.apply(null,ys)+0.25;
+  var sx=function(v){return pad+(Math.log(v)-Math.log(xmin))/(Math.log(xmax)-Math.log(xmin))*(W-pad-16);};
+  var sy=function(v){return H-pad-(v-ymin)/(ymax-ymin)*(H-pad-22);};
+  var sorted=[...rowsArr].sort(function(a,b){return a.scW-b.scW;});
+  var labelSet={}; sorted.slice(-4).concat(sorted.slice(0,2)).forEach(function(m){labelSet[m.id]=1;});
+  var pts=sorted.map(function(m){
+    var fill=m.tier==='T1'?'#8b7bff':m.tier==='T2'?'#5defff':'#4fe39a';
+    var lab=!!labelSet[m.id], right=sx(m.scCpp)>W*0.6;
+    return '<g title="'+m.label+' · 加权 '+m.scW.toFixed(2)+' · $'+m.scCpp.toFixed(2)+'/合格片 · n='+m.n+'">'
+      + '<circle cx="'+sx(m.scCpp)+'" cy="'+sy(m.scW)+'" r="'+(lab?5:3.5)+'" fill="'+fill+'" opacity="'+(lab?'.95':'.55')+'"/>'
+      + (lab?'<text x="'+(sx(m.scCpp)+(right?-7:7))+'" y="'+(sy(m.scW)+3)+'" text-anchor="'+(right?'end':'start')+'" fill="#c9c4e0" font-size="8" font-family="ui-monospace,monospace">'+m.label.replace(/\s+/g,'')+'</text>':'')
+      + '</g>';
   }).join('');
   document.querySelector('#scatter').innerHTML =
-    '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+
-    '<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-8)+'" y2="'+(H-pad)+'" stroke="#2a2540"/>'+
-    '<line x1="'+pad+'" y1="16" x2="'+pad+'" y2="'+(H-pad)+'" stroke="#2a2540"/>'+
-    '<text x="'+pad+'" y="'+(H-pad+14)+'" fill="#6b6483" font-size="8.5">$/合格片（对数）→ 越左越省</text>'+
-    '<text x="0" y="0" fill="#6b6483" font-size="8.5" transform="translate(10,'+(H/2)+') rotate(-90)" text-anchor="middle">场景加权分 → 越上越好</text>'+
-    pts+
-    '<text x="'+(sx(xmin)+2)+'" y="'+(H-pad+14)+'" fill="#4a445e" font-size="7.5">'+('$'+Math.round(xmin))+'</text>'+
-    '<text x="'+(sx(xmax)-14)+'" y="'+(H-pad+14)+'" fill="#4a445e" font-size="7.5">'+('$'+Math.round(xmax))+'</text>'+
-    '</svg>';
+    '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'
+    + '<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-8)+'" y2="'+(H-pad)+'" stroke="#2a2540"/>'
+    + '<line x1="'+pad+'" y1="14" x2="'+pad+'" y2="'+(H-pad)+'" stroke="#2a2540"/>'
+    + '<text x="'+pad+'" y="'+(H-4)+'" fill="#6b6483" font-size="8">本场景 $/合格片（对数）→ 越左越省</text>'
+    + '<text x="10" y="'+(H/2)+'" fill="#6b6483" font-size="8" transform="rotate(-90 10 '+(H/2)+')" text-anchor="middle">本场景加权分 → 越上越好</text>'
+    + pts
+    + '<text x="'+(sx(xmin))+'" y="'+(H-pad+13)+'" fill="#4a445e" font-size="7.5">$'+(xmin<1?xmin.toFixed(2):Math.round(xmin))+'</text>'
+    + '<text x="'+(sx(xmax)-24)+'" y="'+(H-pad+13)+'" fill="#4a445e" font-size="7.5">$'+(xmax<1?xmax.toFixed(2):Math.round(xmax))+'</text>'
+    + '</svg>';
 }
-document.querySelector('#scen').innerHTML = SCEN.map(s=>'<button class="chip-tab" data-id="'+s.id+'"><em>'+s.rank+'</em>'+s.short+'<span>'+s.duration+'s</span></button>').join('');
-document.querySelector('#stk').innerHTML = [['all','全部'],['S1','HTML/GSAP'],['S2','Remotion']].map(([k,t])=>'<button class="tab sm" data-stk="'+k+'">'+t+'</button>').join('');
-document.querySelector('#tier').innerHTML = [['all','全部'],['T1','T1'],['T2','T2'],['T3','T3']].map(([k,t])=>'<button class="tab sm" data-tier="'+k+'">'+t+'</button>').join('');
-document.querySelector('#heatlist').innerHTML = SCEN.slice(0,6).map(s=>'<a class="hrow" href="scenario-'+s.id+'.html"><span class="hr">'+s.rank+'</span><span class="hn">'+s.short+'</span><span class="hv">'+s.heat.score+'</span></a>').join('');
-document.querySelectorAll('#scen [data-id]').forEach(b=>b.onclick=()=>{ sc=b.dataset.id; render(); });
-document.querySelectorAll('[data-stk]').forEach(b=>b.onclick=()=>{ stk=b.dataset.stk; render(); });
-document.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{ tier=b.dataset.tier; render(); });
+
+document.querySelector('#scen').innerHTML = SCEN.map(function(s){
+  return '<button class="chip-tab" data-id="'+s.id+'" title="'+s.heat.label+'（'+s.heat.source+'）"><em>'+s.rank+'</em>'+s.short+'<span>'+s.duration+'s</span></button>';
+}).join('');
+document.querySelector('#stk').innerHTML = [['all','全部'],['S1','HTML/GSAP'],['S2','Remotion']].map(function(p){return '<button class="tab sm" data-stk="'+p[0]+'">'+p[1]+'</button>';}).join('');
+document.querySelector('#tier').innerHTML = [['all','全部'],['T1','T1'],['T2','T2'],['T3','T3']].map(function(p){return '<button class="tab sm" data-tier="'+p[0]+'">'+p[1]+'</button>';}).join('');
+document.querySelector('#heatlist').innerHTML = SCEN.slice(0,6).map(function(s){
+  return '<a class="hrow" href="scenario-'+s.id+'.html"><span class="hr">'+s.rank+'</span><span class="hn">'+s.short+'</span><span class="hv">'+s.heat.score+'</span></a>';
+}).join('');
+document.querySelectorAll('#scen [data-id]').forEach(function(b){ b.onclick=function(){ sc=b.dataset.id; render(); }; });
+document.querySelectorAll('[data-stk]').forEach(function(b){ b.onclick=function(){ stk=b.dataset.stk; render(); }; });
+document.querySelectorAll('[data-tier]').forEach(function(b){ b.onclick=function(){ tier=b.dataset.tier; render(); }; });
 render();
 </script>`;
 
@@ -303,7 +354,7 @@ function scenarioPage(s) {
 
 <section style="padding:22px 0 6px"><div class="watchgrid">${vids.map((r) => `
   <a class="wvideo${r.fail ? ' bad' : ''}" href="run-${r.run_id}.html">
-    <div class="frame"><img src="assets/strips/${r.run_id}.jpg" alt=""/>
+    <div class="frame"><img src="assets/stills/${r.run_id}.jpg" alt=""/>
       <div class="fbar"><span class="fleft">${esc(r.model.label)}</span><span class="fright">${r.stack.short} · ${r.scenario.duration}s</span></div>
       <div class="play">▶</div></div>
     <div class="ref"><span class="ref-tag">参考</span><span class="num">加权 ${f2(r.metrics.weighted_score)}</span><span class="num dim">审美 ${r.fail ? '—' : f2(r.metrics.aesthetic)}</span><span class="num dim">静止 ${pct(r.metrics.static_second_ratio)}</span><span class="num dim">${r.fail ? `✗ ${r.fail}` : '合格'}</span></div>
@@ -341,6 +392,13 @@ function modelPage(m) {
   const fails = rs.filter((r) => r.failure).map((r) => [r.scenario.name, r.stack.short, r.failure]);
   const sigAvgs = Object.keys(SC.signals).map((k) => [k, SC.signals[k].name, rs.filter((r) => r.metrics.exec_ok).reduce((a, r) => a + r.metrics.signals[k], 0) / Math.max(1, rs.filter((r) => r.metrics.exec_ok).length)]);
   const ci = AES.get(m.id);
+  const HOT = SCEN.slice(0, 6);
+  const hotRuns = rs.filter((r) => HOT.some((s) => s.id === r.scenario.id));
+  const hotW = hotRuns.reduce((a, r) => a + r.metrics.weighted_score, 0) / hotRuns.length;
+  const allW = rs.reduce((a, r) => a + r.metrics.weighted_score, 0) / rs.length;
+  const hotPass = hotRuns.filter((r) => r.pass).length / hotRuns.length;
+  const allPass = rs.filter((r) => r.pass).length / rs.length;
+  const wall = [...rs].sort((a, b) => a.scenario.heatRank - b.scenario.heatRank || a.stack.id.localeCompare(b.stack.id));
   return page({
     title: m.label, path: 'index.html', desc: `${m.label}：12 场景表现、信号分项、成本与失败清单。`,
     body: `<div class="wrap">
@@ -352,6 +410,15 @@ function modelPage(m) {
 </div><div class="tl-right">
   <span class="stat"><b>合格率</b> ${pct(m.pass_rate)}</span><span class="stat"><b>exec</b> ${pct(m.exec_rate)}</span>
   <span class="stat"><b>$/合格片</b> ${usd(m.cost_per_pass)}</span><span class="stat"><b>单条</b> ${m.latency_s}s / ${f2(m.iterations)} 轮</span></div></div>
+
+<section style="padding-top:18px">
+<div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+  <div class="kpi"><div class="n c1 num">${f2(hotW)}</div><div class="l">热门 6 场景加权均分 · 合格率 ${pct(hotPass)}</div></div>
+  <div class="kpi"><div class="n c2 num">${f2(allW)}</div><div class="l">全 12 场景加权均分 · 合格率 ${pct(allPass)}</div></div>
+  <div class="kpi"><div class="n c3 num">${f2(hotW - allW) >= 0 ? '+' : ''}${f2(hotW - allW)}</div><div class="l">热门 vs 全场景差（>0 说明热门场景更擅长）</div></div>
+  <div class="kpi"><div class="n c4 num">${m.sig ? '' : ''}${pct(m.exec_rate)}</div><div class="l">exec（全场景）</div></div>
+</div>
+</section>
 
 <section style="padding-top:22px"><div class="sec-head"><h2><span class="num">01</span>12 个场景：偏科在哪</h2></div>
 <p class="sub">按外部热度排序。同一个模型在不同场景的差距越大，说明它"偏科"越严重——这也是不建议只看总分的原因。</p>
@@ -374,7 +441,7 @@ ${fails.length ? `<table class="data"><thead><tr><th>场景</th><th>栈</th><th>
 </section>
 
 <section style="padding-top:26px"><div class="sec-head"><h2><span class="num">05</span>它的片子</h2></div>
-<div class="watchgrid">${rs.slice(0, 24).map((r) => `<a class="wvideo${r.failure ? ' bad' : ''}" href="run-${r.run_id}.html"><div class="frame"><img src="assets/strips/${r.run_id}.jpg" alt=""/><div class="fbar"><span class="fleft">${esc(r.scenario.short)}</span><span class="fright">${r.stack.short} · ${r.scenario.duration}s</span></div></div><div class="ref"><span class="ref-tag">参考</span><span class="num">加权 ${f2(r.metrics.weighted_score)}</span><span class="num dim">${r.failure ? '✗ ' + r.failure : '合格'}</span></div></a>`).join('')}</div></section></div>`,
+<div class="watchgrid">${wall.map((r) => `<a class="wvideo${r.failure ? ' bad' : ''}" href="run-${r.run_id}.html"><div class="frame"><img src="assets/stills/${r.run_id}.jpg" alt=""/><div class="fbar"><span class="fleft">${esc(r.scenario.short)}</span><span class="fright">${r.stack.short} · ${r.scenario.duration}s</span></div></div><div class="ref"><span class="ref-tag">参考</span><span class="num">加权 ${f2(r.metrics.weighted_score)}</span><span class="num dim">${r.failure ? '✗ ' + r.failure : '合格'}</span></div></a>`).join('')}</div></section></div>`,
   });
 }
 
@@ -441,6 +508,11 @@ ${[['P1', '已知答案集', 20, '模型必须稳定答对', '通过'], ['P2', '
 <p class="sub" style="margin-top:14px">视频托管：真实跑批后每条 run 的 <code>run.json</code> 带 <code>video{provider,id}</code>，B站 / YouTube 嵌入按需懒加载；缩略条自托管，不依赖平台图片。</p></section></div>`;
 
 /* ================= run 证据页 ================= */
+function videoSrc(v) {
+  if (v.provider === 'bilibili') return `https://player.bilibili.com/player.html?bvid=${v.id}&page=${v.page || 1}&autoplay=0&danmaku=0&high_quality=1`;
+  if (v.provider === 'youtube') return `https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1`;
+  return v.src || '';
+}
 function runPage(r) {
   const m = r.model, sc = r.scenario, met = r.metrics;
   const issues = [];
@@ -448,7 +520,7 @@ function runPage(r) {
   if (met.static_second_ratio > 0.25) issues.push(['层 B', `静止秒比 ${pct(met.static_second_ratio)} 超过 25% 红线`]);
   if (met.dead_frame_rate > 0) issues.push(['层 B', `死帧率 ${f2(met.dead_frame_rate)}%`]);
   if (met.ocr_coverage < 0.95) issues.push(['层 B', `字幕 OCR 覆盖 ${pct(met.ocr_coverage)}`]);
-  if (met.aesthetic < 3.0) issues.push(['层 C', `审美 ${f2(met.aesthetic)} 低于 3.0`]);
+  if (met.weighted_score < 3.0) issues.push(['层 C', `场景加权分 ${f2(met.weighted_score)} 低于合格线 3.0`]);
   if (!met.compliant) issues.push(['层 D', '触碰合规红线']);
   return page({
     title: `${m.label} · ${sc.name}`, path: 'index.html', desc: `${m.label} 在 ${sc.name} 上的证据页`,
@@ -456,22 +528,28 @@ function runPage(r) {
   <div class="eyebrow">run evidence</div>
   <h1 class="tl-title">${esc(m.label)} <span style="color:var(--dim);font-weight:400">/</span> ${esc(sc.name)} <span style="color:var(--dim);font-weight:400">/</span> ${r.stack.name}</h1>
   <p class="tl-sub"><code style="font-family:var(--mono);font-size:12px;color:var(--dim2)">${esc(r.run_id)}</code> · ${esc(r.task)}</p></div></div>
-<section style="padding-top:16px"><div class="panel"><div class="kv">
-  <div class="k">加权分</div><div class="v">${f2(met.weighted_score)}</div>
-  <div class="k">审美</div><div class="v">${f2(met.aesthetic)} / 5</div>
-  <div class="k">exec</div><div class="v">${met.exec_ok ? '通过' : '失败'}</div>
-  <div class="k">静止秒 ↓</div><div class="v">${pct(met.static_second_ratio)}</div>
-  <div class="k">运动 ↑</div><div class="v">${f2(met.motion_density)}</div>
-  <div class="k">OCR ↑</div><div class="v">${pct(met.ocr_coverage)}</div>
-  <div class="k">迭代</div><div class="v">${met.iterations_to_first_render}</div>
-  <div class="k">成本</div><div class="v">${usd(r.cost_usd)}</div>
+<section style="padding-top:16px"><div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+  <div class="kpi"><div class="n c1 num">${f2(met.weighted_score)}</div><div class="l">场景加权分（0–5）</div></div>
+  <div class="kpi"><div class="n c2 num">${f2(met.aesthetic)}</div><div class="l">审美 / 5</div></div>
+  <div class="kpi"><div class="n c3 num">${pct(met.static_second_ratio)}</div><div class="l">静止秒 ↓（红线 25%）</div></div>
+  <div class="kpi"><div class="n c4 num">${usd(r.cost_usd)}</div><div class="l">成本 · ${met.iterations_to_first_render} 轮 · ${met.latency_s ?? '—'}s</div></div>
+</div></section>
+<section style="padding-top:12px"><div class="panel"><div class="kv" style="grid-template-columns:repeat(6,minmax(0,1fr))">
+  <div><div class="k">exec</div><div class="v" style="text-align:left;color:${met.exec_ok ? 'var(--gr)' : 'var(--rd)'}">${met.exec_ok ? '通过' : '失败'}</div></div>
+  <div><div class="k">运动 ↑</div><div class="v" style="text-align:left">${f2(met.motion_density)}</div></div>
+  <div><div class="k">死帧 ↓</div><div class="v" style="text-align:left">${f2(met.dead_frame_rate)}%</div></div>
+  <div><div class="k">OCR ↑</div><div class="v" style="text-align:left">${pct(met.ocr_coverage)}</div></div>
+  <div><div class="k">合规</div><div class="v" style="text-align:left;color:${met.compliant ? 'var(--gr)' : 'var(--rd)'}">${met.compliant ? 'yes' : 'no'}</div></div>
+  <div><div class="k">时长</div><div class="v" style="text-align:left">${met.duration_s}s / ${sc.duration}s</div></div>
 </div></div></section>
-<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">抽帧</span>5 帧条</h2></div><img class="strip" src="assets/strips/${r.run_id}.jpg" alt=""/></section>
+<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">成片</span>${r.video ? '播放' : 'MOCK 单帧'}</h2></div>
+${r.video ? `<iframe src="${videoSrc(r.video)}" loading="lazy" allowfullscreen style="width:100%;max-width:960px;aspect-ratio:16/9;border:0;border-radius:10px;background:#000"></iframe>` : `<img class="strip" style="max-width:960px" src="assets/stills/${r.run_id}.jpg" alt="单帧封面"/><p class="sub" style="margin-top:8px">当前是 MOCK 单帧；真实跑批后此处按 <code>run.json → video{provider,id}</code> 懒加载 B站 / YouTube 播放器。</p>`}</section>
+<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">抽帧</span>5 帧条</h2><span class="sub" style="margin:0">10 / 30 / 50 / 70 / 90%</span></div><img class="strip" src="assets/strips/${r.run_id}.jpg" alt="5 帧条"/></section>
 <section style="padding-top:20px"><div class="sec-head"><h2><span class="num">崩点</span>按四层归因</h2></div>
 ${issues.length ? `<div class="panel"><div class="tl">${issues.map(([l, d]) => `<div class="it bad"><span class="t">${l}</span><span class="d">${esc(d)}</span></div>`).join('')}</div></div>` : `<div class="panel"><p style="color:var(--gr)">四层全部通过。</p></div>`}</section>
 <section style="padding-top:20px"><div class="sec-head"><h2><span class="num">证据</span>文件</h2></div>
 <details class="drawer" open><summary>展开</summary><div class="body">
-${[['video.mp4', '真实数据：B站/YouTube 嵌入或本地文件'], ['source/', '模型写出的工程与重建命令'], ['render.log', '渲染器输出全文'], ['score.json', '层 A/B 原始指标'], ['run.json', 'prompt/参数/token/provider/成本']].map(([f, d]) => `<div class="evidence"><div class="fn">${f}</div><div class="ds">${esc(d)}</div></div>`).join('')}
+${[['video.mp4', '真实数据：B站/YouTube 嵌入或本地文件'], ['source/', '模型写出的工程与重建命令'], ['render.log', '渲染器输出全文'], ['score.json', '层 A/B/C/D 原始指标'], ['run.json', 'prompt/参数/token/provider/成本']].map(([f, d]) => `<div class="evidence"><div class="fn">${f}</div><div class="ds">${esc(d)}</div></div>`).join('')}
 </div></details></section></div>`,
   });
 }
@@ -482,6 +560,5 @@ writeFileSync(join(HERE, 'scenarios.html'), page({ title: '场景', path: 'scena
 writeFileSync(join(HERE, 'method.html'), page({ title: '方法', path: 'method.html', body: methodBody, desc: '四层指标、10 个信号、场景权重、6 道证伪关卡与保真度探针。' }));
 for (const s of SCEN) writeFileSync(join(HERE, `scenario-${s.id}.html`), scenarioPage(s));
 for (const m of MODELS) writeFileSync(join(HERE, `model-${m.id}.html`), modelPage(m));
-const pub = RUNS.filter((r) => (r.scenario.id === 'A' || r.scenario.id === 'H') && r.stack.id === 'S1');
-for (const r of pub) writeFileSync(join(HERE, `run-${r.run_id}.html`), runPage(r));
-console.log(JSON.stringify({ ok: true, pages: 3 + SCEN.length + MODELS.length + pub.length }));
+for (const r of RUNS) writeFileSync(join(HERE, `run-${r.run_id}.html`), runPage(r));
+console.log(JSON.stringify({ ok: true, pages: 3 + SCEN.length + MODELS.length + RUNS.length, runs: RUNS.length }));

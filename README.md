@@ -2,57 +2,54 @@
 
 **评测文本大模型"写代码生成短视频"的能力——重点不是对不对，是好不好看、像不像爆款、崩在第几秒。**
 
-同一套题、同一套渲染管线、同一套评测口径，让不同模型自己写代码、自己渲染，然后把每条片子的代码、成片、指标、失败位置全部公开。
+同一套题、同一套渲染管线、同一把尺子：13 个模型 × 12 个场景 × 2 套渲染栈，共 312 条片子（当前为 MOCK 数据，结构真实）。每条分数都能点回源工程、成片、抽帧、成本与崩溃位置。
 
-## 现状
-
-需求与方案阶段，尚未开跑。见：
+## 文档
 
 | 文档 | 内容 |
 |---|---|
-| [docs/01-需求.md](docs/01-需求.md) | 测什么、目标视频规格、3 套工程、12 场景、四层维度、4 个实验因子、边界 |
-| [docs/02-模型矩阵.md](docs/02-模型矩阵.md) | 在架模型（发布日 + 官方价）、13 个测试池、调用通道 |
-| [docs/03-执行计划.md](docs/03-执行计划.md) | 脚手架、提示词、横屏对比、矩阵批次与成本、跑法、时间表 |
-| [docs/06-打分体系.md](docs/06-打分体系.md) | 谁打分（4 类评审者）、10 个可观察信号与 1/3/5 分锚点、按场景权重、6 道证伪关卡 |
-| [docs/04-场景调研.md](docs/04-场景调研.md) | 场景需求证据、12 个入选场景与 60 道题、虚构原则、扩展场景的三阶段安排 |
+| [docs/01-需求.md](docs/01-需求.md) | 测什么、视频规格、3 套工程、12 场景、四层维度、已定口径、成本 |
+| [docs/02-模型矩阵.md](docs/02-模型矩阵.md) | 13 个模型（2026-12 在架）、官方价、调用通道（内置 Agent Plan + OpenRouter，已免费校验 11/11） |
+| [docs/03-执行计划.md](docs/03-执行计划.md) | DSH 提示词、看片方式、矩阵批次、跑法与目录、时间表 |
+| [docs/04-场景调研.md](docs/04-场景调研.md) | 12 个大众场景、热度分与依据、60 道题、虚构原则、合规硬约束 |
+| [docs/05-打分体系.md](docs/05-打分体系.md) | 谁打分（R0–R3）、10 个可观察信号与 1/3/5 锚点、场景权重、6 道证伪关卡 |
+| [docs/06-网站设计.md](docs/06-网站设计.md) | AA 式排行榜的 IA、每页内容、视频托管契约、视觉系统、UX 清单 |
 
-## 规模
-
-12 个场景 × 5 题 = **60 题**；时长按场景分档 45 / 60 / 90 / 120 / 150 秒；统一 1920×1080 横屏。
-首版 216 条（9 模型 × 2 栈 × 12 场景）≈ $125；完整套件 1080 条 ≈ $625。
-
-## 和别人的区别
-
-学术上已有 Code2Video（Manim 教学片）、DataMagic（数据视频）、FrontierVideo（专业品牌片交付）——都**不做审美主评**或**明确留给人工**。
-本项目把审美做成主分（三源共识），并输出**"第 X 秒、哪个元素、出了什么问题"**的时序定位表，这是现有工作公认的空白。
-
-## 站点（静态，纯 HTML/CSS，无框架）
+## 网站（静态，纯 HTML/CSS，无框架）
 
 ```bash
-node bench/mock/gen.mjs        # 生成 mock 数据（确定性）
-python3 bench/mock/strips.py   # 生成抽帧条与场景封面
-python3 bench/mock/contact.py  # 生成 12 帧 contact sheet
-node site/build.mjs            # 生成 35 个页面
-cd site && python3 -m http.server 8820
+node bench/mock/gen.mjs          # 生成确定性 MOCK 数据
+python3 bench/mock/strips.py     # 312 张单帧 + 312 条 5 帧条 + 12 张场景封面
+python3 bench/mock/contact.py    # 26 张 12 帧 contact sheet
+node site/build.mjs              # 清旧页并生成 340 个页面
+cd site && python3 -m http.server 8820   # http://127.0.0.1:8820
 ```
 
-页面：`index` 总览 · `leaderboard` 排行榜（按合格率/审美/$合格片 三份静态变体）· `compare` 对比板（13 模型 × 2 栈）· `scenarios` 12 场景 · `runs` 作品墙 · `run-*` 证据页（结论→崩点→指标→12 帧 contact sheet→证据抽屉）· `fidelity` 保真度探针 · `method` 方法与口径。
+**3 个入口**：
 
-**当前站内是 MOCK 数据**：所有分数与帧条由脚本绘制，页面上有黄色横幅标注，不代表任何真实模型表现。跑批后由 `bench/score.mjs` + `bench/aggregate.mjs` 产出同结构数据替换。
+- `index.html` —— **排行榜**：按外部热度切换 12 个场景；13 个模型可排序列（加权分 ±CI、审美、exec、合格率、$/合格片、$/条、迭代、耗时）；点行展开看两栈成片与 10 信号分项；右栏价格×交付象限与场景热度。深链 `?s=H&m=gpt-6.3-astra`。
+- `scenarios.html` → `scenario-A..L.html` —— **场景页**：热度依据、权重、26 条片子并排、参考排名、失败模式。
+- `model-*.html` —— **模型页**：热门 6 场景 vs 全 12 场景、12 场景横条、10 信号、成本、失败清单、全部 24 条片子。
+- `run-*.html` —— **证据页**（312 个）：成片/抽帧、崩点归因、12 帧 contact sheet、证据文件。
+- `method.html` —— 口径、锚点、权重、证伪关卡、保真度、局限。
+
+`docs/screenshots/` 有当前页面截图。**MOCK 横幅**在每页顶部，真实跑批后替换 `site/data/*.json` 与 `assets/` 即可，页面代码不变。
 
 ## 跑批脚手架（已就位，不需要 API key）
 
 | 文件 | 作用 |
 |---|---|
 | `bench/config/models.json` | 13 个模型：档位、官方价、通道、发布日 |
-| `bench/config/scenarios.json` | 12 个场景：时长、画幅、accents、任务、是否受管 |
-| `bench/providers.yml` | DSH ACP 补丁：内置 Agent Plan（DeepSeek/Kimi）+ OpenRouter（其余 11）|
-| `bench/fidelity.mjs` | 保真度探针；`--free` 不花钱校验在架与报价（已通过 11/11）|
+| `bench/config/scenarios.json` | 12 个场景：时长、画幅、accent、任务、热度分、是否受管 |
+| `bench/config/scoring.json` | 10 信号、1/3/5 锚点、场景权重、合格线、校验阈值（唯一真源） |
+| `bench/providers.yml` | DSH ACP 补丁：内置 Agent Plan（DeepSeek/Kimi）+ OpenRouter（其余 11） |
+| `bench/fidelity.mjs` | 保真度探针；`--free` 校验在架与报价（已通过 11/11） |
 
-## 交付形态（规划）
+## 现状
 
-- 每条 run：源工程 + MP4 + script.md + run.json（prompt / 参数 / token / 成本 / 渲染日志）
-- 每个任务：一张 6 模型 × 2 栈的**横屏对比板**（每格抽 5 帧）
-- 每个指标：可复算脚本 + 抽帧证据
+- **P0 尚未开跑**：站点全部为 MOCK 数据，用于评审 UI 与口径。
+- 已花钱：0（只用免费接口校验了 OpenRouter 在架与价格）。
+- 下一步：P0 冒烟 8 条（4 模型 × 2 栈 × A 首题，约 $5.6），需 OpenRouter key + 少量充值。
+- 视频托管：B站 / YouTube，`run.json` 带 `video{provider,id}`，iframe 懒加载（见 06）。
 
 MIT

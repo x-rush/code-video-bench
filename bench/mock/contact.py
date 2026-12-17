@@ -33,5 +33,5 @@ for r in pub:
         # 帧下时间码
         d2 = ImageDraw.Draw(sheet)
         d2.text((x + 6, y + 3), f"{int(r['scenario']['duration'] * i / (N - 1)):02d}s", font=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial.ttf', 10), fill=(120, 134, 152))
-    sheet.save(f'site/assets/contact/{r["run_id"]}.jpg', quality=74, optimize=True, progressive=True)
+    sheet.save(f'site/assets/contact/{r["run_id"]}.jpg', quality=74, optimize=True)
 print(json.dumps({'ok': True, 'sheets': len(pub)}))

@@ -8,3 +8,4 @@ runs/**/work/node_modules/
 
 # 抽帧/对比图目录可由脚本重建
 compare/*.jpg
+__pycache__/
