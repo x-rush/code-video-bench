@@ -1,170 +1,31 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>法律普法 · 90s · Code Video Bench</title>
-<meta name="description" content="法律普法：90 秒，13 模型 × 2 栈，按该场景权重打分。"/>
+<meta name="description" content="法律普法：90 秒，13 模型 × 2 栈全部片子与该场景的评分口径。"/>
 <link rel="stylesheet" href="assets/style.css"/>
 </head><body>
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
-  <div class="nav-links"><a href="index.html" class="">总览</a><a href="watch.html" class="">看片</a><a href="scenarios.html" class="on">场景</a><a href="leaderboard.html" class="">排行榜</a><a href="rubric.html" class="">打分口径</a><a href="fidelity.html" class="">保真度</a><a href="method.html" class="">方法</a></div>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="on">场景</a><a href="method.html" class="">方法</a></div>
 </div></nav>
-<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 所有分数、帧条、失败定位均由脚本生成，用于评审 UI 与数据口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
 <div class="wrap">
-<div class="hero" style="padding-bottom:8px"><div class="eyebrow">Scenario</div>
-<h1 style="font-size:clamp(24px,3vw,38px)">法律普法<span style="font-size:.5em;color:var(--dim);font-weight:400"> · 90s · 16:9</span></h1>
-<p class="lede">任务：劳动仲裁流程　视觉语法：流程图 + 条文层级　<span class="badge warn">合规硬约束</span></p></div>
+<div class="topline"><div class="tl-left">
+  <div class="eyebrow">场景热度 #12</div>
+  <h1 class="tl-title">法律普法 <span style="font-size:.55em;color:var(--dim);font-weight:400">90s · 16:9</span></h1>
+  <p class="tl-sub">劳动仲裁流程　视觉语法：流程图 + 条文层级　<span class="badge warn">合规硬约束</span></p>
+  <p class="tl-sub" style="color:var(--dim2);font-size:12.5px">热度依据：普法律师赛道稳定但偏垂直（估计）</p>
+</div><div class="tl-right"><span class="stat"><b>权重</b> 美观 30 · 表现 30 · 张力 10</span><span class="stat"><b>片子</b> 0 条</span></div></div>
 
-<section style="padding-top:6px">
-<div class="sec-head"><h2><span class="num">权重</span>这个场景更看重什么</h2><span class="sub" style="margin:0">违规即不合格</span></div>
-<div class="kpis" style="grid-template-columns:repeat(4,1fr);margin-top:4px">
-  <div class="kpi"><div class="n num" style="color:var(--vi)">30%</div><div class="l">美观</div></div>
-  <div class="kpi"><div class="n num" style="color:var(--cy)">30%</div><div class="l">表现力</div></div>
-  <div class="kpi"><div class="n num" style="color:var(--pk)">10%</div><div class="l">张力</div></div>
-  <div class="kpi"><div class="n num" style="color:var(--am)">30%</div><div class="l">合规（违规一票否决）</div></div>
-</div>
-</section>
+<section style="padding:22px 0 6px"><div class="watchgrid"></div></section>
 
-<section>
-<div class="sec-head"><h2><span class="num">01</span>13 模型 × 2 栈（按本场景加权分排序）</h2><span class="sub" style="margin:0">n=2 / 模型（每栈 1 条）</span></div>
-<div style="overflow-x:auto"><table class="data"><thead><tr>
-<th class="no">#</th><th>模型</th><th>档</th><th class="no">加权 ↑</th><th class="no">exec ↑</th>
-<th class="no">美观</th><th class="no">表现力</th><th class="no">张力</th>
-<th class="no">静止秒 ↓</th><th class="no">合格</th>
-</tr></thead><tbody>
-<tr>
-<td class="num" style="color:var(--dim2)">1</td>
-<td style="font-weight:600">Claude Fable 5.2</td>
-<td><span class="badge">T1</span></td>
-<td><span class="num" style="color:#efeaff;font-weight:700;background:rgba(112,99,205,0.40449999999999997);padding:1px 6px;border-radius:4px">4.05</span></td>
-<td class="num">100%</td>
-<td class="num" style="color:var(--dim)">3.67</td><td class="num" style="color:var(--dim)">3.53</td><td class="num" style="color:var(--dim)">3.95</td>
-<td class="num">24%</td>
-<td class="num">2/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">2</td>
-<td style="font-weight:600">GPT-6.3 Astra</td>
-<td><span class="badge">T1</span></td>
-<td><span class="num" style="color:#efeaff;font-weight:700;background:rgba(112,98,204,0.4024);padding:1px 6px;border-radius:4px">4.04</span></td>
-<td class="num">100%</td>
-<td class="num" style="color:var(--dim)">3.70</td><td class="num" style="color:var(--dim)">3.59</td><td class="num" style="color:var(--dim)">3.54</td>
-<td class="num">19%</td>
-<td class="num">2/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">3</td>
-<td style="font-weight:600">Gemini 4 Carbon</td>
-<td><span class="badge">T1</span></td>
-<td><span class="num" style="color:#efeaff;font-weight:700;background:rgba(108,95,198,0.38770000000000004);padding:1px 6px;border-radius:4px">3.97</span></td>
-<td class="num">100%</td>
-<td class="num" style="color:var(--dim)">3.52</td><td class="num" style="color:var(--dim)">3.49</td><td class="num" style="color:var(--dim)">3.65</td>
-<td class="num">21%</td>
-<td class="num">2/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">4</td>
-<td style="font-weight:600">Kimi K3.1 Pro</td>
-<td><span class="badge">T2</span></td>
-<td><span class="num" style="color:#efeaff;font-weight:700;background:rgba(103,90,188,0.36460000000000004);padding:1px 6px;border-radius:4px">3.86</span></td>
-<td class="num">100%</td>
-<td class="num" style="color:var(--dim)">3.31</td><td class="num" style="color:var(--dim)">3.38</td><td class="num" style="color:var(--dim)">3.52</td>
-<td class="num">23%</td>
-<td class="num">2/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">5</td>
-<td style="font-weight:600">MiniMax-M4</td>
-<td><span class="badge">T3</span></td>
-<td><span class="num" style="color:#efeaff;font-weight:700;background:rgba(101,88,184,0.3541000000000001);padding:1px 6px;border-radius:4px">3.81</span></td>
-<td class="num">100%</td>
-<td class="num" style="color:var(--dim)">3.29</td><td class="num" style="color:var(--dim)">3.34</td><td class="num" style="color:var(--dim)">3.19</td>
-<td class="num">18%</td>
-<td class="num">2/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">6</td>
-<td style="font-weight:600">Gemini 4 Hydrogen</td>
-<td><span class="badge">T3</span></td>
-<td><span class="num" style="color:#efeaff;font-weight:700;background:rgba(98,85,178,0.3415);padding:1px 6px;border-radius:4px">3.75</span></td>
-<td class="num">100%</td>
-<td class="num" style="color:var(--dim)">3.09</td><td class="num" style="color:var(--dim)">3.32</td><td class="num" style="color:var(--dim)">3.30</td>
-<td class="num">26%</td>
-<td class="num">2/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">7</td>
-<td style="font-weight:600">DeepSeek V4.1 Flash</td>
-<td><span class="badge">T3</span></td>
-<td><span class="num" style="color:#efeaff;font-weight:700;background:rgba(98,85,178,0.3415);padding:1px 6px;border-radius:4px">3.75</span></td>
-<td class="num">100%</td>
-<td class="num" style="color:var(--dim)">3.32</td><td class="num" style="color:var(--dim)">3.09</td><td class="num" style="color:var(--dim)">3.25</td>
-<td class="num">22%</td>
-<td class="num">2/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">8</td>
-<td style="font-weight:600">GLM-5.4</td>
-<td><span class="badge">T2</span></td>
-<td><span class="num" style="color:rgb(196,176,255);font-weight:700;background:rgba(75,64,136,0.24279999999999996);padding:1px 6px;border-radius:4px">3.28</span></td>
-<td class="num">100%</td>
-<td class="num" style="color:var(--dim)">3.37</td><td class="num" style="color:var(--dim)">3.40</td><td class="num" style="color:var(--dim)">3.47</td>
-<td class="num">20%</td>
-<td class="num">1/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">9</td>
-<td style="font-weight:600">Qwen4-Max</td>
-<td><span class="badge">T1</span></td>
-<td><span class="num" style="color:rgb(134,114,255);font-weight:700;background:rgba(42,34,74,0.1);padding:1px 6px;border-radius:4px">2.58</span></td>
-<td class="num">50%</td>
-<td class="num" style="color:var(--dim)">2.40</td><td class="num" style="color:var(--dim)">2.36</td><td class="num" style="color:var(--dim)">2.51</td>
-<td class="num">61%</td>
-<td class="num">1/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">10</td>
-<td style="font-weight:600">Gemini 4 Neon</td>
-<td><span class="badge">T2</span></td>
-<td><span class="num" style="color:rgb(134,114,255);font-weight:700;background:rgba(42,34,74,0.1);padding:1px 6px;border-radius:4px">2.52</span></td>
-<td class="num">50%</td>
-<td class="num" style="color:var(--dim)">2.35</td><td class="num" style="color:var(--dim)">2.29</td><td class="num" style="color:var(--dim)">2.21</td>
-<td class="num">56%</td>
-<td class="num">1/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">11</td>
-<td style="font-weight:600">GPT-6.2 Sol</td>
-<td><span class="badge">T2</span></td>
-<td><span class="num" style="color:rgb(134,114,255);font-weight:700;background:rgba(42,34,74,0.1);padding:1px 6px;border-radius:4px">2.46</span></td>
-<td class="num">50%</td>
-<td class="num" style="color:var(--dim)">2.24</td><td class="num" style="color:var(--dim)">2.24</td><td class="num" style="color:var(--dim)">2.23</td>
-<td class="num">58%</td>
-<td class="num">1/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">12</td>
-<td style="font-weight:600">Claude Haiku 5.5</td>
-<td><span class="badge">T3</span></td>
-<td><span class="num" style="color:rgb(134,114,255);font-weight:700;background:rgba(42,34,74,0.1);padding:1px 6px;border-radius:4px">2.37</span></td>
-<td class="num">50%</td>
-<td class="num" style="color:var(--dim)">2.13</td><td class="num" style="color:var(--dim)">2.04</td><td class="num" style="color:var(--dim)">2.19</td>
-<td class="num">61%</td>
-<td class="num">1/2</td>
-</tr><tr>
-<td class="num" style="color:var(--dim2)">13</td>
-<td style="font-weight:600">Claude Opus 5.5</td>
-<td><span class="badge">T2</span></td>
-<td><span class="num" style="color:rgb(134,114,255);font-weight:700;background:rgba(42,34,74,0.1);padding:1px 6px;border-radius:4px">1.88</span></td>
-<td class="num">50%</td>
-<td class="num" style="color:var(--dim)">2.30</td><td class="num" style="color:var(--dim)">2.17</td><td class="num" style="color:var(--dim)">2.34</td>
-<td class="num">63%</td>
-<td class="num">0/2</td>
-</tr>
-</tbody></table></div>
-<p class="sub" style="margin-top:12px">三列分项（美观/表现力/张力）是该组 3–4 个信号的平均锚点分（1–5）。加权分才用于排序——同一个模型在 45s 广告与 150s 科普上的名次不同，这是设计意图，不是 bug。</p>
-</section>
+<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">排名</span>该场景参考排名</h2><span class="sub" style="margin:0">n=2 / 模型（每栈 1 条）</span></div>
+<table class="data"><thead><tr><th class="no">#</th><th>模型</th><th>档</th><th class="no">加权 ↑</th><th class="no">exec ↑</th><th class="no">美观</th><th class="no">表现力</th><th class="no">张力</th><th class="no">合格</th></tr></thead><tbody>
 
-<section>
-<div class="sec-head"><h2><span class="num">02</span>这个场景的失败模式</h2></div>
-<div class="panel"><div class="kv" style="grid-template-columns:1fr auto">
-<div class="k" style="font-family:var(--mono);text-transform:none;font-size:12.5px">static_run</div><div class="v">6 条</div><div class="k" style="font-family:var(--mono);text-transform:none;font-size:12.5px">render_failed</div><div class="v">5 条</div><div class="k" style="font-family:var(--mono);text-transform:none;font-size:12.5px">compliance_violation</div><div class="v">2 条</div>
-</div></div>
-<p class="sub" style="margin-top:12px">失败模式是<b>最有价值的产物</b>：它告诉你"这一类题最容易死在哪"，比名次更能指导下一步。</p>
-</section>
+</tbody></table></section>
 
-<section>
-<div class="sec-head"><h2><span class="num">03</span>抽帧对比</h2><a href="compare.html" style="margin-left:auto;font-size:13px;color:var(--cy)">打开对比板 →</a></div>
-<div class="board"><a class="tile" href="run-p1-E-S1-claude-fable-5-2-raw-1.html"><img src="assets/strips/p1-E-S1-claude-fable-5-2-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Claude Fable 5.2</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 4.03</span><span class="chip num">审美 4.52</span><span class="chip num">$2.42</span></div></div></a><a class="tile" href="run-p1-E-S2-claude-fable-5-2-raw-1.html"><img src="assets/strips/p1-E-S2-claude-fable-5-2-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Claude Fable 5.2</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 4.07</span><span class="chip num">审美 4.44</span><span class="chip num">$3.26</span></div></div></a><a class="tile" href="run-p1-E-S1-gpt-6.3-astra-raw-1.html"><img src="assets/strips/p1-E-S1-gpt-6.3-astra-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">GPT-6.3 Astra</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 4.01</span><span class="chip num">审美 3.75</span><span class="chip num">$2.16</span></div></div></a><a class="tile" href="run-p1-E-S2-gpt-6.3-astra-raw-1.html"><img src="assets/strips/p1-E-S2-gpt-6.3-astra-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">GPT-6.3 Astra</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 4.07</span><span class="chip num">审美 3.95</span><span class="chip num">$4.01</span></div></div></a><a class="tile" href="run-p1-E-S1-gemini-4-carbon-raw-1.html"><img src="assets/strips/p1-E-S1-gemini-4-carbon-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Gemini 4 Carbon</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 3.93</span><span class="chip num">审美 4.11</span><span class="chip num">$1.46</span></div></div></a><a class="tile" href="run-p1-E-S2-gemini-4-carbon-raw-1.html"><img src="assets/strips/p1-E-S2-gemini-4-carbon-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Gemini 4 Carbon</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 4.01</span><span class="chip num">审美 4.57</span><span class="chip num">$1.72</span></div></div></a><a class="tile" href="run-p1-E-S1-kimi-k3.1-pro-raw-1.html"><img src="assets/strips/p1-E-S1-kimi-k3.1-pro-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Kimi K3.1 Pro</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 3.86</span><span class="chip num">审美 3.84</span><span class="chip num">$0.532</span></div></div></a><a class="tile" href="run-p1-E-S2-kimi-k3.1-pro-raw-1.html"><img src="assets/strips/p1-E-S2-kimi-k3.1-pro-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Kimi K3.1 Pro</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 3.86</span><span class="chip num">审美 3.93</span><span class="chip num">$1.02</span></div></div></a><a class="tile" href="run-p1-E-S1-minimax-m4-raw-1.html"><img src="assets/strips/p1-E-S1-minimax-m4-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">MiniMax-M4</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 3.68</span><span class="chip num">审美 3.83</span><span class="chip num">$0.287</span></div></div></a><a class="tile" href="run-p1-E-S2-minimax-m4-raw-1.html"><img src="assets/strips/p1-E-S2-minimax-m4-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">MiniMax-M4</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 3.93</span><span class="chip num">审美 3.22</span><span class="chip num">$0.168</span></div></div></a><a class="tile" href="run-p1-E-S1-gemini-4-hydrogen-raw-1.html"><img src="assets/strips/p1-E-S1-gemini-4-hydrogen-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Gemini 4 Hydrogen</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 3.77</span><span class="chip num">审美 3.35</span><span class="chip num">$0.513</span></div></div></a><a class="tile" href="run-p1-E-S2-gemini-4-hydrogen-raw-1.html"><img src="assets/strips/p1-E-S2-gemini-4-hydrogen-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Gemini 4 Hydrogen</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 3.74</span><span class="chip num">审美 3.60</span><span class="chip num">$0.734</span></div></div></a><a class="tile" href="run-p1-E-S1-deepseek-v4.1-flash-raw-1.html"><img src="assets/strips/p1-E-S1-deepseek-v4.1-flash-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">DeepSeek V4.1 Flash</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 3.82</span><span class="chip num">审美 3.84</span><span class="chip num">$0.107</span></div></div></a><a class="tile" href="run-p1-E-S2-deepseek-v4.1-flash-raw-1.html"><img src="assets/strips/p1-E-S2-deepseek-v4.1-flash-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">DeepSeek V4.1 Flash</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 3.68</span><span class="chip num">审美 3.68</span><span class="chip num">$0.071</span></div></div></a><a class="tile" href="run-p1-E-S1-glm-5.4-raw-1.html"><img src="assets/strips/p1-E-S1-glm-5.4-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">GLM-5.4</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 2.66</span><span class="chip num">审美 4.13</span><span class="chip num">$0.265</span><span class="chip r">✗ compliance_violation</span></div></div></a><a class="tile" href="run-p1-E-S2-glm-5.4-raw-1.html"><img src="assets/strips/p1-E-S2-glm-5.4-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">GLM-5.4</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 3.90</span><span class="chip num">审美 4.11</span><span class="chip num">$0.420</span></div></div></a><a class="tile" href="run-p1-E-S1-qwen4-max-raw-1.html"><img src="assets/strips/p1-E-S1-qwen4-max-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Qwen4-Max</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 1.00</span><span class="chip num">审美 1.00</span><span class="chip num">$0.295</span><span class="chip r">✗ render_failed</span></div></div></a><a class="tile" href="run-p1-E-S2-qwen4-max-raw-1.html"><img src="assets/strips/p1-E-S2-qwen4-max-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Qwen4-Max</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 4.16</span><span class="chip num">审美 4.48</span><span class="chip num">$0.359</span></div></div></a><a class="tile" href="run-p1-E-S1-gemini-4-neon-raw-1.html"><img src="assets/strips/p1-E-S1-gemini-4-neon-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Gemini 4 Neon</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 4.03</span><span class="chip num">审美 3.62</span><span class="chip num">$0.681</span></div></div></a><a class="tile" href="run-p1-E-S2-gemini-4-neon-raw-1.html"><img src="assets/strips/p1-E-S2-gemini-4-neon-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Gemini 4 Neon</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 1.00</span><span class="chip num">审美 1.00</span><span class="chip num">$1.05</span><span class="chip r">✗ render_failed</span></div></div></a><a class="tile" href="run-p1-E-S1-gpt-6.2-sol-raw-1.html"><img src="assets/strips/p1-E-S1-gpt-6.2-sol-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">GPT-6.2 Sol</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 3.93</span><span class="chip num">审美 3.40</span><span class="chip num">$0.670</span></div></div></a><a class="tile" href="run-p1-E-S2-gpt-6.2-sol-raw-1.html"><img src="assets/strips/p1-E-S2-gpt-6.2-sol-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">GPT-6.2 Sol</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 1.00</span><span class="chip num">审美 1.00</span><span class="chip num">$0.946</span><span class="chip r">✗ render_failed</span></div></div></a><a class="tile" href="run-p1-E-S1-claude-haiku-5-5-raw-1.html"><img src="assets/strips/p1-E-S1-claude-haiku-5-5-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Claude Haiku 5.5</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 1.00</span><span class="chip num">审美 1.00</span><span class="chip num">$0.027</span><span class="chip r">✗ render_failed</span></div></div></a><a class="tile" href="run-p1-E-S2-claude-haiku-5-5-raw-1.html"><img src="assets/strips/p1-E-S2-claude-haiku-5-5-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Claude Haiku 5.5</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 3.74</span><span class="chip num">审美 3.52</span><span class="chip num">$0.036</span></div></div></a><a class="tile" href="run-p1-E-S1-claude-opus-5-5-raw-1.html"><img src="assets/strips/p1-E-S1-claude-opus-5-5-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Claude Opus 5.5</span><span class="tier">HTML</span></div><div class="chips"><span class="chip num">加权 1.00</span><span class="chip num">审美 1.00</span><span class="chip num">$1.09</span><span class="chip r">✗ render_failed</span></div></div></a><a class="tile" href="run-p1-E-S2-claude-opus-5-5-raw-1.html"><img src="assets/strips/p1-E-S2-claude-opus-5-5-raw-1.jpg" alt=""/><div class="tb"><div class="row1"><span class="name">Claude Opus 5.5</span><span class="tier">Remotion</span></div><div class="chips"><span class="chip num">加权 2.75</span><span class="chip num">审美 4.07</span><span class="chip num">$1.83</span><span class="chip r">✗ compliance_violation</span></div></div></a></div>
-</section>
-</div>
-<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测的是「代码生成的短视频」，不是视频生成模型</span></div></footer>
+<section style="padding-top:26px"><div class="sec-head"><h2><span class="num">失败模式</span>这一类题最容易死在哪</h2></div>
+<div class="panel"><p style="color:var(--gr)">本场景暂无失败记录。</p></div>
+<p class="sub" style="margin-top:10px">失败模式比名次更有用：它告诉你"这类题该避免什么"，也告诉你我们的指标是不是在真的抓问题。</p></section></div>
+<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测「代码生成的短视频」，不是视频生成模型</span></div></footer>
 </body></html>

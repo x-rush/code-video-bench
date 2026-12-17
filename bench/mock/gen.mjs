@@ -145,6 +145,6 @@ const scenarioRanks = SCEN.map((s) => {
 });
 
 writeFileSync(join(ROOT, 'site/data/summary.json'), JSON.stringify({ mock: true, generated: '2026-12-16',
-  models: byModel, matrix, scenarios: SCEN, scenarioRanks, stacks: STACKS,
+  models: byModel, matrix, scenarios: SCEN.map((x) => ({ ...x, weights: SCORING.scenario_weights[x.id] })), scenarioRanks, stacks: STACKS,
   scoring: { signals: SCORING.signals, anchors: SCORING.anchors, evaluators: SCORING.evaluators, validation: SCORING.validation, pass_bar: SCORING.pass_bar, scenario_weights: SCORING.scenario_weights } }, null, 1));
 console.log(JSON.stringify({ ok: true, runs: runs.length, models: byModel.length }));

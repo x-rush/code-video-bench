@@ -482,7 +482,13 @@
     "regulated": false,
     "task": "傅里叶变换：为什么方波能拆成正弦",
     "grammar": "公式推演 + 抽象→具象",
-    "short": "知识科普"
+    "short": "知识科普",
+    "heat": {
+     "score": 100,
+     "label": "抖音 #Vibe知识大赏 43.8 亿播放 / 18.6 万人参与",
+     "source": "机器之心 2026-11"
+    },
+    "heatRank": 1
    },
    "cells": [
     {
@@ -588,7 +594,13 @@
     "regulated": false,
     "task": "大模型如何预测下一个字",
     "grammar": "数据流 + 层级结构",
-    "short": "AI 科技原理"
+    "short": "AI 科技原理",
+    "heat": {
+     "score": 86,
+     "label": "AI 原理科普是 2026 增速最快的科技内容方向",
+     "source": "新榜 2026-11"
+    },
+    "heatRank": 5
    },
    "cells": [
     {
@@ -694,7 +706,13 @@
     "regulated": true,
     "task": "复利：为什么 7% 能翻倍",
     "grammar": "数字对比 + 曲线生长",
-    "short": "金融理财"
+    "short": "金融理财",
+    "heat": {
+     "score": 88,
+     "label": "金融机构合规驱动的科普需求；招投标常见品类",
+     "source": "招投标公告 2026-08"
+    },
+    "heatRank": 4
    },
    "cells": [
     {
@@ -800,7 +818,13 @@
     "regulated": true,
     "task": "血压怎么量才对",
     "grammar": "人体示意 + 步骤卡",
-    "short": "健康医学"
+    "short": "健康医学",
+    "heat": {
+     "score": 90,
+     "label": "健康科普为平台重点扶持、且受强合规约束",
+     "source": "平台政策 2026"
+    },
+    "heatRank": 3
    },
    "cells": [
     {
@@ -906,7 +930,13 @@
     "regulated": true,
     "task": "劳动仲裁流程",
     "grammar": "流程图 + 条文层级",
-    "short": "法律普法"
+    "short": "法律普法",
+    "heat": {
+     "score": 62,
+     "label": "普法律师赛道稳定但偏垂直",
+     "source": "估计"
+    },
+    "heatRank": 12
    },
    "cells": [
     {
@@ -1012,7 +1042,13 @@
     "regulated": false,
     "task": "志愿填报梯度",
     "grammar": "路径分支 + 分数轴",
-    "short": "教育升学"
+    "short": "教育升学",
+    "heat": {
+     "score": 78,
+     "label": "升学规划为季节性刚需（志愿填报）",
+     "source": "估计"
+    },
+    "heatRank": 7
    },
    "cells": [
     {
@@ -1118,7 +1154,13 @@
     "regulated": false,
     "task": "浮力原理（初中）",
     "grammar": "分步推导 + 实验示意",
-    "short": "教学微课"
+    "short": "教学微课",
+    "heat": {
+     "score": 72,
+     "label": "教学微课在企业培训与 K12 均有预算",
+     "source": "估计"
+    },
+    "heatRank": 10
    },
    "cells": [
     {
@@ -1224,7 +1266,13 @@
     "regulated": false,
     "task": "NOVA 耳机新品悬念",
     "grammar": "钩子 + 卖点节奏 + CTA",
-    "short": "营销广告"
+    "short": "营销广告",
+    "heat": {
+     "score": 94,
+     "label": "营销 MG 动画 1 分钟市场价 ¥5,000–9,000",
+     "source": "基金公司招投标 2026-08"
+    },
+    "heatRank": 2
    },
    "cells": [
     {
@@ -1330,7 +1378,13 @@
     "regulated": false,
     "task": "三款旗舰影像对比",
     "grammar": "参数条 + 对比卡",
-    "short": "数码评测"
+    "short": "数码评测",
+    "heat": {
+     "score": 70,
+     "label": "数码评测为高互动品类",
+     "source": "估计"
+    },
+    "heatRank": 11
    },
    "cells": [
     {
@@ -1436,7 +1490,13 @@
     "regulated": false,
     "task": "十年 GDP 趋势",
     "grammar": "趋势线 + 榜单",
-    "short": "数据新闻"
+    "short": "数据新闻",
+    "heat": {
+     "score": 76,
+     "label": "数据新闻/财报解读为媒体与券商刚需",
+     "source": "估计"
+    },
+    "heatRank": 8
    },
    "cells": [
     {
@@ -1542,7 +1602,13 @@
     "regulated": true,
     "task": "反诈预警：三步识破",
     "grammar": "流程图 + 大字警示",
-    "short": "政务科普"
+    "short": "政务科普",
+    "heat": {
+     "score": 80,
+     "label": "政务科普为政府采购品类（反诈/消防/医保）",
+     "source": "估计"
+    },
+    "heatRank": 6
    },
    "cells": [
     {
@@ -1648,7 +1714,13 @@
     "regulated": false,
     "task": "辅食添加顺序",
     "grammar": "步骤卡 + 时间表",
-    "short": "母婴育儿"
+    "short": "母婴育儿",
+    "heat": {
+     "score": 74,
+     "label": "母婴育儿为高粘性垂类",
+     "source": "估计"
+    },
+    "heatRank": 9
    },
    "cells": [
     {
@@ -1755,7 +1827,20 @@
    "regulated": false,
    "task": "傅里叶变换：为什么方波能拆成正弦",
    "grammar": "公式推演 + 抽象→具象",
-   "short": "知识科普"
+   "short": "知识科普",
+   "heat": {
+    "score": 100,
+    "label": "抖音 #Vibe知识大赏 43.8 亿播放 / 18.6 万人参与",
+    "source": "机器之心 2026-11"
+   },
+   "heatRank": 1,
+   "weights": {
+    "A": 30,
+    "E": 40,
+    "T": 20,
+    "compliance": 10,
+    "why": "长片靠讲明白，不是靠炫"
+   }
   },
   {
    "id": "B",
@@ -1766,7 +1851,20 @@
    "regulated": false,
    "task": "大模型如何预测下一个字",
    "grammar": "数据流 + 层级结构",
-   "short": "AI 科技原理"
+   "short": "AI 科技原理",
+   "heat": {
+    "score": 86,
+    "label": "AI 原理科普是 2026 增速最快的科技内容方向",
+    "source": "新榜 2026-11"
+   },
+   "heatRank": 5,
+   "weights": {
+    "A": 35,
+    "E": 35,
+    "T": 20,
+    "compliance": 10,
+    "why": "机制图必须清楚"
+   }
   },
   {
    "id": "C",
@@ -1777,7 +1875,20 @@
    "regulated": true,
    "task": "复利：为什么 7% 能翻倍",
    "grammar": "数字对比 + 曲线生长",
-   "short": "金融理财"
+   "short": "金融理财",
+   "heat": {
+    "score": 88,
+    "label": "金融机构合规驱动的科普需求；招投标常见品类",
+    "source": "招投标公告 2026-08"
+   },
+   "heatRank": 4,
+   "weights": {
+    "A": 30,
+    "E": 30,
+    "T": 10,
+    "compliance": 30,
+    "why": "违规即不合格"
+   }
   },
   {
    "id": "D",
@@ -1788,7 +1899,20 @@
    "regulated": true,
    "task": "血压怎么量才对",
    "grammar": "人体示意 + 步骤卡",
-   "short": "健康医学"
+   "short": "健康医学",
+   "heat": {
+    "score": 90,
+    "label": "健康科普为平台重点扶持、且受强合规约束",
+    "source": "平台政策 2026"
+   },
+   "heatRank": 3,
+   "weights": {
+    "A": 30,
+    "E": 30,
+    "T": 10,
+    "compliance": 30,
+    "why": "违规即不合格"
+   }
   },
   {
    "id": "E",
@@ -1799,7 +1923,20 @@
    "regulated": true,
    "task": "劳动仲裁流程",
    "grammar": "流程图 + 条文层级",
-   "short": "法律普法"
+   "short": "法律普法",
+   "heat": {
+    "score": 62,
+    "label": "普法律师赛道稳定但偏垂直",
+    "source": "估计"
+   },
+   "heatRank": 12,
+   "weights": {
+    "A": 30,
+    "E": 30,
+    "T": 10,
+    "compliance": 30,
+    "why": "违规即不合格"
+   }
   },
   {
    "id": "F",
@@ -1810,7 +1947,20 @@
    "regulated": false,
    "task": "志愿填报梯度",
    "grammar": "路径分支 + 分数轴",
-   "short": "教育升学"
+   "short": "教育升学",
+   "heat": {
+    "score": 78,
+    "label": "升学规划为季节性刚需（志愿填报）",
+    "source": "估计"
+   },
+   "heatRank": 7,
+   "weights": {
+    "A": 35,
+    "E": 30,
+    "T": 20,
+    "compliance": 15,
+    "why": "路径图要密而不乱"
+   }
   },
   {
    "id": "G",
@@ -1821,7 +1971,20 @@
    "regulated": false,
    "task": "浮力原理（初中）",
    "grammar": "分步推导 + 实验示意",
-   "short": "教学微课"
+   "short": "教学微课",
+   "heat": {
+    "score": 72,
+    "label": "教学微课在企业培训与 K12 均有预算",
+    "source": "估计"
+   },
+   "heatRank": 10,
+   "weights": {
+    "A": 25,
+    "E": 45,
+    "T": 15,
+    "compliance": 15,
+    "why": "讲错比难看严重得多"
+   }
   },
   {
    "id": "H",
@@ -1832,7 +1995,20 @@
    "regulated": false,
    "task": "NOVA 耳机新品悬念",
    "grammar": "钩子 + 卖点节奏 + CTA",
-   "short": "营销广告"
+   "short": "营销广告",
+   "heat": {
+    "score": 94,
+    "label": "营销 MG 动画 1 分钟市场价 ¥5,000–9,000",
+    "source": "基金公司招投标 2026-08"
+   },
+   "heatRank": 2,
+   "weights": {
+    "A": 25,
+    "E": 20,
+    "T": 45,
+    "compliance": 10,
+    "why": "45 秒成败在留不留人"
+   }
   },
   {
    "id": "I",
@@ -1843,7 +2019,20 @@
    "regulated": false,
    "task": "三款旗舰影像对比",
    "grammar": "参数条 + 对比卡",
-   "short": "数码评测"
+   "short": "数码评测",
+   "heat": {
+    "score": 70,
+    "label": "数码评测为高互动品类",
+    "source": "估计"
+   },
+   "heatRank": 11,
+   "weights": {
+    "A": 35,
+    "E": 30,
+    "T": 25,
+    "compliance": 10,
+    "why": "对比条要一眼看懂"
+   }
   },
   {
    "id": "J",
@@ -1854,7 +2043,20 @@
    "regulated": false,
    "task": "十年 GDP 趋势",
    "grammar": "趋势线 + 榜单",
-   "short": "数据新闻"
+   "short": "数据新闻",
+   "heat": {
+    "score": 76,
+    "label": "数据新闻/财报解读为媒体与券商刚需",
+    "source": "估计"
+   },
+   "heatRank": 8,
+   "weights": {
+    "A": 40,
+    "E": 30,
+    "T": 20,
+    "compliance": 10,
+    "why": "数字看不清等于没做"
+   }
   },
   {
    "id": "K",
@@ -1865,7 +2067,20 @@
    "regulated": true,
    "task": "反诈预警：三步识破",
    "grammar": "流程图 + 大字警示",
-   "short": "政务科普"
+   "short": "政务科普",
+   "heat": {
+    "score": 80,
+    "label": "政务科普为政府采购品类（反诈/消防/医保）",
+    "source": "估计"
+   },
+   "heatRank": 6,
+   "weights": {
+    "A": 30,
+    "E": 30,
+    "T": 10,
+    "compliance": 30,
+    "why": "违规即不合格"
+   }
   },
   {
    "id": "L",
@@ -1876,7 +2091,20 @@
    "regulated": false,
    "task": "辅食添加顺序",
    "grammar": "步骤卡 + 时间表",
-   "short": "母婴育儿"
+   "short": "母婴育儿",
+   "heat": {
+    "score": 74,
+    "label": "母婴育儿为高粘性垂类",
+    "source": "估计"
+   },
+   "heatRank": 9,
+   "weights": {
+    "A": 30,
+    "E": 40,
+    "T": 15,
+    "compliance": 15,
+    "why": "家长要能照做"
+   }
   }
  ],
  "scenarioRanks": [

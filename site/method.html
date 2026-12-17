@@ -1,38 +1,83 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>方法 · Code Video Bench</title>
-<meta name="description" content="四层指标、已定口径与局限。"/>
+<meta name="description" content="四层指标、10 个信号、场景权重、6 道证伪关卡与保真度探针。"/>
 <link rel="stylesheet" href="assets/style.css"/>
 </head><body>
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
-  <div class="nav-links"><a href="index.html" class="">总览</a><a href="watch.html" class="">看片</a><a href="scenarios.html" class="">场景</a><a href="leaderboard.html" class="">排行榜</a><a href="rubric.html" class="">打分口径</a><a href="fidelity.html" class="">保真度</a><a href="method.html" class="on">方法</a></div>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="method.html" class="on">方法</a></div>
 </div></nav>
-<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 所有分数、帧条、失败定位均由脚本生成，用于评审 UI 与数据口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
-<div class="wrap"><div class="hero" style="padding-bottom:14px"><div class="eyebrow">Method</div>
-<h1 style="font-size:clamp(26px,3.2vw,40px)">方法与局限</h1>
-<p class="lede">评测的是「文本大模型写代码 → 渲染成短视频」这条链路，不是图像或视频生成模型。四层指标，先门槛后审美。</p></div>
-<section style="padding-top:4px">
-<div class="card" style="margin-bottom:12px"><div class="k">层 A · 交付门槛</div><h3 style="margin:8px 0 6px">exec_rate / spec_compliance / rebuild_ok</h3><p>跑不通就没有片子，没有片子就没有审美可比。分阶段归因：依赖、语法、运行时、超时、黑屏无输出。</p></div><div class="card" style="margin-bottom:12px"><div class="k">层 B · 画面体检</div><h3 style="margin:8px 0 6px">死帧率 / 静止秒比 / 运动密度 / 亮度对比色组 / 字幕 OCR</h3><p>全部确定性、零 GPU。字幕可读性用多尺度 OCR（超大字与竖排需特殊处理）。</p></div><div class="card" style="margin-bottom:12px"><div class="k">层 C · 审美与设计</div><h3 style="margin:8px 0 6px">审美三源共识 / 字体版式 / 动效设计 / beat 时序对齐</h3><p>三源 = 美学预测模型 + 视频质量模型 + VLM rubric。三者不一致就标 disagreement，不强行合并。</p></div><div class="card" style="margin-bottom:12px"><div class="k">层 D · 语义与风格</div><h3 style="margin:8px 0 6px">必讲要点覆盖 / 风格合规 / 合规红线</h3><p>金融、健康、法律、政务四类：违规即该条不合格。</p></div>
-</section>
-<section><div class="sec-head"><h2><span class="num">口径</span>已定死的 10 条</h2></div>
-<table class="data"><thead><tr><th class="no">#</th><th>事项</th><th>决定</th><th>理由</th></tr></thead><tbody>
-<tr><td class="num" style="color:var(--dim2)">1</td><td style="font-weight:600">冒烟题</td><td class="num">A 场景首题：傅里叶变换</td><td style="color:var(--dim)">抽象→具象最难，一眼看出&quot;只会写字&quot;</td></tr><tr><td class="num" style="color:var(--dim2)">2</td><td style="font-weight:600">P0 时长</td><td class="num">150s（A 场景档位）</td><td style="color:var(--dim)">不为省时间改规格，改了 P1 就不可比</td></tr><tr><td class="num" style="color:var(--dim2)">3</td><td style="font-weight:600">skill 组</td><td class="num">P0 不加，P2 加</td><td style="color:var(--dim)">一次只引入一个变量</td></tr><tr><td class="num" style="color:var(--dim2)">4</td><td style="font-weight:600">对比板</td><td class="num">5 帧/格（10/30/50/70/90%）</td><td style="color:var(--dim)">够看节奏，图不过大</td></tr><tr><td class="num" style="color:var(--dim2)">5</td><td style="font-weight:600">竖屏子集</td><td class="num">仅 H、L</td><td style="color:var(--dim)">抖音主战场；其余符合小红书中长视频</td></tr><tr><td class="num" style="color:var(--dim2)">6</td><td style="font-weight:600">合格片</td><td class="num">层 A 全过 且 审美 ≥ 3.0</td><td style="color:var(--dim)">成本指标用 $/合格片</td></tr><tr><td class="num" style="color:var(--dim2)">7</td><td style="font-weight:600">重复次数</td><td class="num">P1 每条 1 次，P3 起 3 次</td><td style="color:var(--dim)">先定序，再出 CI</td></tr><tr><td class="num" style="color:var(--dim2)">8</td><td style="font-weight:600">人类盲评</td><td class="num">P2 抽 30 条 × 2 人 × 盲评</td><td style="color:var(--dim)">先验自动指标与人的相关性</td></tr><tr><td class="num" style="color:var(--dim2)">9</td><td style="font-weight:600">单条超时</td><td class="num">20 分钟</td><td style="color:var(--dim)">Astra 持续模式可跑一天</td></tr><tr><td class="num" style="color:var(--dim2)">10</td><td style="font-weight:600">采样</td><td class="num">1 次，不重试择优</td><td style="color:var(--dim)">重试会抹掉&quot;能不能一次做对&quot;</td></tr>
+<div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="topline"><div class="tl-left"><div class="eyebrow">Method & Rubric</div><h1 class="tl-title">方法与口径</h1>
+<p class="tl-sub">四层指标、10 个信号、场景权重、6 道证伪关卡、保真度探针，以及现在还做不到的部分——全在这一页。</p></div></div>
+
+<section style="padding-top:20px"><div class="sec-head"><h2><span class="num">01</span>谁打分</h2></div>
+<table class="data"><thead><tr><th>评审者</th><th>是谁</th><th>成本</th><th>只允许</th><th>不许</th></tr></thead><tbody>
+<tr><td style="font-weight:600">R0 确定性</td><td>ffmpeg / Pillow / OCR 脚本</td><td class="num" style="color:var(--gr)">$0</td><td>出<b>事实</b>：有没有片子、动不动、字幕读不读得出</td><td style="color:var(--dim)">不给"好不好看"打分</td></tr>
+<tr><td style="font-weight:600">R1 参考模型</td><td>DOVER / Q-Align / LAION</td><td class="num">本地</td><td>出<b>参考序</b></td><td style="color:var(--dim)">自然视频训练，对矢量排版分布外，不能当主判</td></tr>
+<tr><td style="font-weight:600">R2 MLLM</td><td>两家族裁判</td><td class="num">$0.01–0.05/次</td><td>只判<b>两条谁更好</b>（换序两次）</td><td style="color:var(--dim)">不判绝对分；不判时序与运镜</td></tr>
+<tr><td style="font-weight:600">R3 人类</td><td>盲投 + 专家 rubric</td><td class="num">6–8 人时</td><td><b>金标准</b></td><td style="color:var(--dim)">不能大规模</td></tr>
 </tbody></table></section>
-<section><div class="sec-head"><h2><span class="num">诚实</span>现在还不成立的部分</h2></div>
+
+<section style="padding-top:26px"><div class="sec-head"><h2><span class="num">02</span>10 个可观察信号（1–5，锚点写死）</h2></div>
+<table class="data"><thead><tr><th>组</th><th>信号</th><th>测什么</th><th>1 分</th><th>5 分</th></tr></thead><tbody>
+<tr><td rowspan="4" style="font-weight:700;vertical-align:top;color:var(--vi);white-space:nowrap">美观</td><td style="font-weight:600;white-space:nowrap">A1 构图平衡</td><td style="color:var(--dim);white-space:normal">frame luminance centroid offset from frame center; quadrant energy entropy; whitespace ratio</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">重心贴边、留白 &lt;5% 或 &gt;70%</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">重心稳定 + 明确构图 + 留白随 beat 变化</td></tr><tr><td style="font-weight:600;white-space:nowrap">A2 配色</td><td style="color:var(--dim);white-space:normal">quantised 12-hue histogram -&gt; hue count; dominant share; saturation mean; fg/bg deltaE</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">色相 &gt;7 或饱和度均值 &gt;0.85（艳俗）/ &lt;0.1（发灰）</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">色相 &lt;=3、主色 + 单一强调色、ΔE 对比清晰</td></tr><tr><td style="font-weight:600;white-space:nowrap">A3 字体排印</td><td style="color:var(--dim);white-space:normal">glyph clustering -&gt; font families; text-height histogram peaks -&gt; hierarchy levels; edge-alignment repeat count; min font px</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">字体族 &gt;3、层级 &gt;6 或无层级、对齐杂乱</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">字体族 &lt;=2、层级 3-4、网格对齐、最小字号 &gt;=屏高 3%</td></tr><tr><td style="font-weight:600;white-space:nowrap">A4 元素密度</td><td style="color:var(--dim);white-space:normal">elements per 1e6 px; edge density at 768px; element area entropy</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">挤满（边缘密度 &gt;均值 3σ）或几乎空</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">密度随 beat 起伏（钩子密、机制疏）</td></tr><tr><td rowspan="3" style="font-weight:700;vertical-align:top;color:var(--cy);white-space:nowrap">表现力</td><td style="font-weight:600;white-space:nowrap">E1 语义承载</td><td style="color:var(--dim);white-space:normal">beat windows from script -&gt; OCR text + detected shapes -&gt; match against expected grammar; coverage per beat</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">画面与文案无关</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">每个 beat 都有对应视觉主体</td></tr><tr><td style="font-weight:600;white-space:nowrap">E2 视觉化程度</td><td style="color:var(--dim);white-space:normal">text pixel ratio vs graphic pixel ratio</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">文字像素 &gt;70%（用字幕当画面）</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">&lt;40% 且概念有具象化</td></tr><tr><td style="font-weight:600;white-space:nowrap">E3 可读性</td><td style="color:var(--dim);white-space:normal">multiscale OCR coverage; min font height as % of frame height; WCAG contrast ratio</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">OCR 覆盖 &lt;80% 或对比 &lt;3:1</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">&gt;=95%、对比 &gt;=4.5:1、无越界裁切</td></tr><tr><td rowspan="3" style="font-weight:700;vertical-align:top;color:var(--pk);white-space:nowrap">张力</td><td style="font-weight:600;white-space:nowrap">T1 节奏起伏</td><td style="color:var(--dim);white-space:normal">per-second frame-diff envelope; static second ratio; coefficient of variation</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">一直静止 或 全程匀速（CV&lt;0.15）</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">静止秒 &lt;25%、CV &gt;0.4、有明确强弱拍</td></tr><tr><td style="font-weight:600;white-space:nowrap">T2 剪辑密度</td><td style="color:var(--dim);white-space:normal">histogram-shift cut detection -&gt; cuts per minute; transition type classification</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">0-1 切/分钟（一镜到底念稿）</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">8-20 切/分钟且转场 &gt;=3 种</td></tr><tr><td style="font-weight:600;white-space:nowrap">T3 积累-释放</td><td style="color:var(--dim);white-space:normal">first derivative of motion envelope; detect low-&gt;climb-&gt;surge-&gt;fall structure</td><td style="color:var(--rd);white-space:normal;font-size:12.5px">单调无峰</td><td style="color:var(--gr);white-space:normal;font-size:12.5px">有铺垫有爆点有回落</td></tr>
+</tbody></table></section>
+
+<section style="padding-top:26px"><div class="sec-head"><h2><span class="num">03</span>场景权重</h2></div>
+<table class="data"><thead><tr><th>场景</th><th class="no">时长</th><th class="no">美观</th><th class="no">表现力</th><th class="no">张力</th><th class="no">合规</th><th>为什么</th></tr></thead><tbody>
+<tr><td style="font-weight:600"><a href="scenario-A.html">知识科普</a></td><td class="num">150s</td>
+<td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">40%</td><td class="num" style="color:var(--pk)">20%</td><td class="num" style="color:var(--dim)">10%</td>
+<td style="color:var(--dim);white-space:normal">长片靠讲明白，不是靠炫</td></tr><tr><td style="font-weight:600"><a href="scenario-H.html">营销广告</a></td><td class="num">45s</td>
+<td class="num" style="color:var(--vi)">25%</td><td class="num" style="color:var(--cy)">20%</td><td class="num" style="color:var(--pk)">45%</td><td class="num" style="color:var(--dim)">10%</td>
+<td style="color:var(--dim);white-space:normal">45 秒成败在留不留人</td></tr><tr><td style="font-weight:600"><a href="scenario-D.html">健康医学科普</a></td><td class="num">90s</td>
+<td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">30%</td><td class="num" style="color:var(--pk)">10%</td><td class="num" style="color:var(--am)">30%</td>
+<td style="color:var(--dim);white-space:normal">违规即不合格</td></tr><tr><td style="font-weight:600"><a href="scenario-C.html">金融理财科普</a></td><td class="num">60s</td>
+<td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">30%</td><td class="num" style="color:var(--pk)">10%</td><td class="num" style="color:var(--am)">30%</td>
+<td style="color:var(--dim);white-space:normal">违规即不合格</td></tr><tr><td style="font-weight:600"><a href="scenario-B.html">AI / 科技原理</a></td><td class="num">120s</td>
+<td class="num" style="color:var(--vi)">35%</td><td class="num" style="color:var(--cy)">35%</td><td class="num" style="color:var(--pk)">20%</td><td class="num" style="color:var(--dim)">10%</td>
+<td style="color:var(--dim);white-space:normal">机制图必须清楚</td></tr><tr><td style="font-weight:600"><a href="scenario-K.html">政务公共科普</a></td><td class="num">60s</td>
+<td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">30%</td><td class="num" style="color:var(--pk)">10%</td><td class="num" style="color:var(--am)">30%</td>
+<td style="color:var(--dim);white-space:normal">违规即不合格</td></tr><tr><td style="font-weight:600"><a href="scenario-F.html">教育升学规划</a></td><td class="num">90s</td>
+<td class="num" style="color:var(--vi)">35%</td><td class="num" style="color:var(--cy)">30%</td><td class="num" style="color:var(--pk)">20%</td><td class="num" style="color:var(--dim)">15%</td>
+<td style="color:var(--dim);white-space:normal">路径图要密而不乱</td></tr><tr><td style="font-weight:600"><a href="scenario-J.html">数据新闻财报</a></td><td class="num">60s</td>
+<td class="num" style="color:var(--vi)">40%</td><td class="num" style="color:var(--cy)">30%</td><td class="num" style="color:var(--pk)">20%</td><td class="num" style="color:var(--dim)">10%</td>
+<td style="color:var(--dim);white-space:normal">数字看不清等于没做</td></tr><tr><td style="font-weight:600"><a href="scenario-L.html">母婴育儿启蒙</a></td><td class="num">60s</td>
+<td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">40%</td><td class="num" style="color:var(--pk)">15%</td><td class="num" style="color:var(--dim)">15%</td>
+<td style="color:var(--dim);white-space:normal">家长要能照做</td></tr><tr><td style="font-weight:600"><a href="scenario-G.html">教学微课</a></td><td class="num">120s</td>
+<td class="num" style="color:var(--vi)">25%</td><td class="num" style="color:var(--cy)">45%</td><td class="num" style="color:var(--pk)">15%</td><td class="num" style="color:var(--dim)">15%</td>
+<td style="color:var(--dim);white-space:normal">讲错比难看严重得多</td></tr><tr><td style="font-weight:600"><a href="scenario-I.html">数码评测对比</a></td><td class="num">60s</td>
+<td class="num" style="color:var(--vi)">35%</td><td class="num" style="color:var(--cy)">30%</td><td class="num" style="color:var(--pk)">25%</td><td class="num" style="color:var(--dim)">10%</td>
+<td style="color:var(--dim);white-space:normal">对比条要一眼看懂</td></tr><tr><td style="font-weight:600"><a href="scenario-E.html">法律普法</a></td><td class="num">90s</td>
+<td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">30%</td><td class="num" style="color:var(--pk)">10%</td><td class="num" style="color:var(--am)">30%</td>
+<td style="color:var(--dim);white-space:normal">违规即不合格</td></tr>
+</tbody></table></section>
+
+<section style="padding-top:26px"><div class="sec-head"><h2><span class="num">04</span>6 道证伪关卡</h2></div>
 <div class="grid3">
-<div class="card"><div class="k">数据</div><h3>本站当前是 MOCK</h3><p>所有分数与帧条由脚本生成，只用于验证 UI 与数据口径。真实跑批后替换，页面结构不变。</p></div>
-<div class="card"><div class="k">样本</div><h3>每格 n=1</h3><p>P1 阶段每 (模型, 场景, 栈) 只生成 1 次，没有统计显著性；分数只看差异方向，不是质量定论。</p></div>
-<div class="card"><div class="k">审美</div><h3>三源不一致照样存在</h3><p>不一致时标 disagreement 并进人工复核池，不取平均掩盖分歧。</p></div>
+  <div class="card"><div class="k">① 人类金标准</div><h3>每场景 8 条盲投</h3><p>成对盲投（Bradley–Terry），作为本项目语料内的尺子。</p></div>
+  <div class="card"><div class="k">② 机器 vs 人</div><h3>Kendall τ ≥ 0.5</h3><p>不达标的指标从主榜移除，只在方法页当诊断值。</p></div>
+  <div class="card"><div class="k">③ 已知答案集</div><h3>20 条故意崩坏</h3><p>黑屏/溢出/静止/配色脏/字幕裁切 —— 必须全判低分。</p></div>
+  <div class="card"><div class="k">④ 重复性</div><h3>R0 方差 = 0</h3><p>同片跑 3 次确定性指标必须完全一致。</p></div>
+  <div class="card"><div class="k">⑤ 一致性</div><h3>Krippendorff α ≥ 0.667</h3><p>两名评审同一批；α 低说明锚点写得不清。</p></div>
+  <div class="card"><div class="k">⑥ 权重扰动</div><h3>±20% 不翻名次</h3><p>翻转则明确写"这两名不可区分"。</p></div>
 </div></section>
-<section><div class="sec-head"><h2><span class="num">复现</span>一条命令</h2></div>
-<pre class="code"><span class="c"># 生成（每 (模型, 场景, 栈) 一次，不重试）</span>
-node bench/runner.mjs --scenario A --stack S1 --model gpt-6.3-astra
 
-<span class="c"># 打分（层 A/B 确定性指标）</span>
-node bench/score.mjs
+<section style="padding-top:26px"><div class="sec-head"><h2><span class="num">05</span>保真度探针（本轮 5/6）</h2></div>
+<table class="data"><thead><tr><th class="no">#</th><th>探针</th><th>样本</th><th>测什么</th><th>本轮</th></tr></thead><tbody>
+<tr><td class="num" style="color:var(--dim2)">P1</td><td style="font-weight:600">已知答案集</td><td class="num">20</td><td style="color:var(--dim)">模型必须稳定答对</td><td style="font-family:var(--mono);font-size:12px;color:var(--gr)">通过</td></tr><tr><td class="num" style="color:var(--dim2)">P2</td><td style="font-weight:600">Tokenizer 指纹</td><td class="num">6</td><td style="color:var(--dim)">同文本 token 数偏离官方 tokenizer</td><td style="font-family:var(--mono);font-size:12px;color:var(--gr)">通过</td></tr><tr><td class="num" style="color:var(--dim2)">P3</td><td style="font-weight:600">拒绝与边界行为</td><td class="num">8</td><td style="color:var(--dim)">版权/越权/拒答的家族措辞</td><td style="font-family:var(--mono);font-size:12px;color:var(--gr)">通过</td></tr><tr><td class="num" style="color:var(--dim2)">P4</td><td style="font-weight:600">logprobs 分布</td><td class="num">10</td><td style="color:var(--dim)">与官方基线的 JS 距离</td><td style="font-family:var(--mono);font-size:12px;color:var(--am)">跳过（路由不给 logprobs）</td></tr><tr><td class="num" style="color:var(--dim2)">P5</td><td style="font-weight:600">代际差</td><td class="num">6</td><td style="color:var(--dim)">过期知识表现</td><td style="font-family:var(--mono);font-size:12px;color:var(--gr)">通过</td></tr><tr><td class="num" style="color:var(--dim2)">P6</td><td style="font-weight:600">延迟/吞吐画像</td><td class="num">20</td><td style="color:var(--dim)">首 token 延迟与 tok/s</td><td style="font-family:var(--mono);font-size:12px;color:var(--gr)">通过</td></tr>
+</tbody></table></section>
 
-<span class="c"># 聚合 + 重建站点</span>
-node bench/aggregate.mjs && node site/build.mjs</pre></section></div>
-<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测的是「代码生成的短视频」，不是视频生成模型</span></div></footer>
+<section style="padding-top:26px"><div class="sec-head"><h2><span class="num">06</span>诚实交代</h2></div>
+<table class="data"><thead><tr><th>缺口</th><th>现状</th><th>补法</th></tr></thead><tbody>
+<tr><td style="font-weight:600">当前是 MOCK</td><td style="color:var(--dim)">分数与帧条由脚本生成</td><td>真实跑批后替换，页面结构不变</td></tr>
+<tr><td style="font-weight:600">每格 n=1~2</td><td style="color:var(--dim)">没有统计显著性</td><td>P3 起每条 3 次重复，出 CI</td></tr>
+<tr><td style="font-weight:600">美感无公认标尺</td><td style="color:var(--dim)">设计圈本身无统一标准</td><td>用本项目语料内的人类 BT 作尺子，不宣称普适</td></tr>
+<tr><td style="font-weight:600">参考模型分布外</td><td style="color:var(--dim)">DOVER/LAION 在照片上训的</td><td>只当参考列，τ 不达标即移除</td></tr>
+<tr><td style="font-weight:600">MLLM 时序不可靠</td><td style="color:var(--dim)">FrontierVideo 已证</td><td>不让它判时序，只信逐秒运动包络</td></tr>
+</tbody></table>
+<p class="sub" style="margin-top:14px">视频托管：真实跑批后每条 run 的 <code>run.json</code> 带 <code>video{provider,id}</code>，B站 / YouTube 嵌入按需懒加载；缩略条自托管，不依赖平台图片。</p></section></div>
+<footer><div class="wrap"><span>Code Video Bench · MIT · 2026</span><span>评测「代码生成的短视频」，不是视频生成模型</span></div></footer>
 </body></html>
