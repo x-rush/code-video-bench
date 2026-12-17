@@ -42,7 +42,7 @@ def draw_strip_frame(run, i, n, W, H):
         d.line([(int(W*.8),int(H*.35)),(int(W*.2),int(H*.65))], fill=(120,40,40), width=3)
         d.text((int(W*.06), int(H*.82)), 'RENDER FAILED' if failed else 'BLACK FRAMES',
                font=font(MONO, int(H*.07)), fill=(200,90,90))
-        d.text((int(W*.06), int(H*.12)), f"{run['model']['label']}", font=font(CJK, int(H*.06)), fill=(120,100,100))
+        d.text((int(W*.06), int(H*.12)), 'NO OUTPUT', font=font(MONO, int(H*.06)), fill=(120,100,100))
         d.text((int(W*.80), int(H*.12)), 'MOCK', font=font(MONO, int(H*.055)), fill=(70,80,95))
         return im
 
@@ -116,8 +116,7 @@ def draw_strip_frame(run, i, n, W, H):
     d.text((int(W*.08), int(H*.055)), f"REC {int(tcur)//60:02d}:{int(tcur)%60:02d} / {int(total)//60:02d}:{int(total)%60:02d}",
            font=f_mono, fill=(120,134,152))
     d.text((int(W*.86), int(H*.055)), 'MOCK', font=f_mono, fill=(90,100,116))
-    d.text((int(W*.08), int(H*.90)), f"{run['model']['label']} · {run['stack']['short']}", font=f_sm,
-           fill=mix(accent,(255,255,255),.45))
+    # 帧内不烧模型名/栈名：页面自带标签，避免重复
     d.text((int(W*.86), int(H*.90)), f"{i+1}/{n}", font=f_mono, fill=(120,134,152))
     return im
 
@@ -138,14 +137,14 @@ def main():
         for y in range(H): d.line([(0,y),(W,y)], fill=mix((16,20,30),(9,11,17),y/H))
         for x in range(0,W,48): d.line([(x,0),(x,H)], fill=(19,24,34))
         d.rectangle([0,0,4,H], fill=accent); d.rectangle([0,0,W,3], fill=accent)
-        d.text((int(W*.06),int(H*.10)), sc['id'], font=font(MONO,int(H*.13)), fill=mix(accent,(9,11,17),.25))
-        d.text((int(W*.06),int(H*.28)), sc['name'], font=font(CJKB,int(H*.16)), fill=(238,243,250))
-        d.text((int(W*.06),int(H*.53)), sc['task'], font=font(CJK,int(H*.072)), fill=(150,166,186))
-        d.text((int(W*.06),int(H*.66)), sc['grammar'], font=font(CJK,int(H*.058)), fill=(120,134,152))
+        d.text((int(W*.06),int(H*.09)), 'SCENARIO', font=font(MONO,int(H*.10)), fill=mix(accent,(9,11,17),.30))
+        d.text((int(W*.06),int(H*.26)), sc['name'], font=font(CJKB,int(H*.155)), fill=(238,243,250))
+        d.text((int(W*.06),int(H*.52)), sc['task'], font=font(CJK,int(H*.070)), fill=(150,166,186))
+        d.text((int(W*.06),int(H*.66)), sc['grammar'], font=font(CJK,int(H*.056)), fill=(120,134,152))
         d.text((int(W*.06),int(H*.83)), f"{sc['duration']}s · {sc['aspect']}" + ("  ·  合规硬约束" if sc['regulated'] else ''),
                font=font(CJK,int(H*.058)), fill=mix(accent,(255,255,255),.5))
         d.text((int(W*.80),int(H*.10)), 'MOCK', font=font(MONO,int(H*.055)), fill=(90,100,116))
-        im.save(f'site/assets/covers/{sc["id"]}.jpg', quality=82, optimize=True, progressive=True)
+        im.save(f'site/assets/covers/{sc["id"]}.jpg', quality=84, optimize=True)
 
     for sc in json.load(open('bench/config/scenarios.json'))['scenarios']: cover(sc)
     print(json.dumps({'ok': True, 'strips': len(runs), 'covers': 12}))

@@ -6,7 +6,7 @@
 </head><body>
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
-  <div class="nav-links"><a href="index.html" class="on">总览</a><a href="leaderboard.html" class="">排行榜</a><a href="compare.html" class="">对比板</a><a href="scenarios.html" class="">场景</a><a href="runs.html" class="">作品墙</a><a href="rubric.html" class="">打分口径</a><a href="fidelity.html" class="">保真度</a><a href="method.html" class="">方法</a></div>
+  <div class="nav-links"><a href="index.html" class="on">总览</a><a href="watch.html" class="">看片</a><a href="scenarios.html" class="">场景</a><a href="leaderboard.html" class="">排行榜</a><a href="rubric.html" class="">打分口径</a><a href="fidelity.html" class="">保真度</a><a href="method.html" class="">方法</a></div>
 </div></nav>
 <div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 所有分数、帧条、失败定位均由脚本生成，用于评审 UI 与数据口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
 <div class="wrap">
@@ -39,10 +39,10 @@
 </section>
 
 <section>
-  <div class="sec-head"><h2><span class="num">02</span>场景 × 模型：审美分矩阵</h2><a href="compare.html" style="margin-left:auto;font-size:13px;color:var(--cy)">看对比板 →</a></div>
+  <div class="sec-head"><h2><span class="num">02</span>场景 × 模型：审美分矩阵</h2><a href="watch.html" style="margin-left:auto;font-size:13px;color:var(--cy)">进入看片 →</a></div>
   <p class="sub">横轴 12 场景，纵轴 13 模型。格内数字是<b>该场景加权分</b>（权重按场景不同，见 <a href="rubric.html">打分口径</a>）。颜色只表示同一列内的相对高低——<b>场景之间不做绝对分比较</b>。每格 n=1。点列头进场景页看分项与失败模式。</p>
   <div class="matrix-wrap"><table class="matrix">
-    <thead><tr><th style="text-align:left">模型 / 场景（点击列头进场景页）</th><th style="text-align:center"><a href="scenario-A.html" style="color:#5DEFFF" title="知识科普 · 150s">A</a></th><th style="text-align:center"><a href="scenario-B.html" style="color:#8B7BFF" title="AI / 科技原理 · 120s">B</a></th><th style="text-align:center"><a href="scenario-C.html" style="color:#FFB020" title="金融理财科普 · 60s">C</a></th><th style="text-align:center"><a href="scenario-D.html" style="color:#4FE39A" title="健康医学科普 · 90s">D</a></th><th style="text-align:center"><a href="scenario-E.html" style="color:#FF7B72" title="法律普法 · 90s">E</a></th><th style="text-align:center"><a href="scenario-F.html" style="color:#6FA8FF" title="教育升学规划 · 90s">F</a></th><th style="text-align:center"><a href="scenario-G.html" style="color:#C9D64B" title="教学微课 · 120s">G</a></th><th style="text-align:center"><a href="scenario-H.html" style="color:#FF6FB5" title="营销广告 · 45s">H</a></th><th style="text-align:center"><a href="scenario-I.html" style="color:#7FE0D4" title="数码评测对比 · 60s">I</a></th><th style="text-align:center"><a href="scenario-J.html" style="color:#FFD166" title="数据新闻财报 · 60s">J</a></th><th style="text-align:center"><a href="scenario-K.html" style="color:#9AA7B5" title="政务公共科普 · 60s">K</a></th><th style="text-align:center"><a href="scenario-L.html" style="color:#FFA07A" title="母婴育儿启蒙 · 60s">L</a></th></tr></thead>
+    <thead><tr><th style="text-align:left">模型 / 场景（点击列头进该场景看片）</th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=A" style="color:#5DEFFF" title="知识科普 · 150s">知识科普</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=B" style="color:#8B7BFF" title="AI / 科技原理 · 120s">AI 科技原理</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=C" style="color:#FFB020" title="金融理财科普 · 60s">金融理财</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=D" style="color:#4FE39A" title="健康医学科普 · 90s">健康医学</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=E" style="color:#FF7B72" title="法律普法 · 90s">法律普法</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=F" style="color:#6FA8FF" title="教育升学规划 · 90s">教育升学</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=G" style="color:#C9D64B" title="教学微课 · 120s">教学微课</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=H" style="color:#FF6FB5" title="营销广告 · 45s">营销广告</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=I" style="color:#7FE0D4" title="数码评测对比 · 60s">数码评测</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=J" style="color:#FFD166" title="数据新闻财报 · 60s">数据新闻</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=K" style="color:#9AA7B5" title="政务公共科普 · 60s">政务科普</a></th><th style="text-align:center;white-space:nowrap"><a href="watch.html?s=L" style="color:#FFA07A" title="母婴育儿启蒙 · 60s">母婴育儿</a></th></tr></thead>
     <tbody><tr><td class="sc">GPT-6.3 Astra <span class="badge">T1</span></td>
       <td class="v" style="background:rgba(98,85,178,0.3415);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.75</td><td class="v" style="background:rgba(93,81,169,0.3205);color:rgb(229,209,255);text-align:center;font-variant-numeric:tabular-nums">3.65</td><td class="v" style="background:rgba(116,102,212,0.41920000000000013);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">4.12</td><td class="v" style="background:rgba(112,98,204,0.4024);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">4.04</td><td class="v" style="background:rgba(112,98,204,0.4024);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">4.04</td><td class="v" style="background:rgba(106,93,193,0.3772);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.92</td><td class="v" style="background:rgba(42,34,74,0.1);color:rgb(134,114,255);text-align:center;font-variant-numeric:tabular-nums">2.39</td><td class="v" style="background:rgba(104,91,190,0.3688);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.88</td><td class="v" style="background:rgba(105,91,191,0.3709);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.89</td><td class="v" style="background:rgba(42,34,74,0.1);color:rgb(134,114,255);text-align:center;font-variant-numeric:tabular-nums">2.37</td><td class="v" style="background:rgba(81,70,146,0.268);color:rgb(206,186,255);text-align:center;font-variant-numeric:tabular-nums">3.40</td><td class="v" style="background:rgba(102,89,186,0.36039999999999994);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.84</td></tr><tr><td class="sc">Claude Fable 5.2 <span class="badge">T1</span></td>
       <td class="v" style="background:rgba(94,82,171,0.3247);color:rgb(231,211,255);text-align:center;font-variant-numeric:tabular-nums">3.67</td><td class="v" style="background:rgba(102,89,186,0.36039999999999994);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.84</td><td class="v" style="background:rgba(80,69,145,0.2659);color:rgb(205,185,255);text-align:center;font-variant-numeric:tabular-nums">3.39</td><td class="v" style="background:rgba(42,34,74,0.1);color:rgb(134,114,255);text-align:center;font-variant-numeric:tabular-nums">2.51</td><td class="v" style="background:rgba(112,99,205,0.40449999999999997);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">4.05</td><td class="v" style="background:rgba(104,91,190,0.3688);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.88</td><td class="v" style="background:rgba(104,91,189,0.3667);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.87</td><td class="v" style="background:rgba(99,86,180,0.3457);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.77</td><td class="v" style="background:rgba(97,84,176,0.33730000000000004);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.73</td><td class="v" style="background:rgba(96,84,175,0.33520000000000005);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.72</td><td class="v" style="background:rgba(82,70,148,0.2722);color:rgb(208,188,255);text-align:center;font-variant-numeric:tabular-nums">3.42</td><td class="v" style="background:rgba(104,91,189,0.3667);color:#efeaff;text-align:center;font-variant-numeric:tabular-nums">3.87</td></tr><tr><td class="sc">Gemini 4 Carbon <span class="badge">T1</span></td>
@@ -61,21 +61,81 @@
 </section>
 
 <section>
-  <div class="sec-head"><h2><span class="num">03</span>对比板：一个场景，13 个模型 × 2 套栈</h2><a href="compare.html" style="margin-left:auto;font-size:13px;color:var(--cy)">打开完整对比板 →</a></div>
-  <p class="sub">每格 5 帧（10/30/50/70/90%），左 HTML、右 Remotion。读法是先看层 A（有没有片子），再看层 B（动不动），最后才看审美。</p>
-  <div class="cgrid"><div class="mcard"><div class="top"><a href="run-p1-H-S1-gpt-6.3-astra-raw-1.html" style="font-weight:700;font-size:13.5px">GPT-6.3 Astra</a><span class="badge">T1</span></div>
-    <div class="strip-pair"><img src="assets/strips/p1-H-S1-gpt-6.3-astra-raw-1.jpg" alt=""/><img src="assets/strips/p1-H-S2-gpt-6.3-astra-raw-1.jpg" alt=""/></div>
-    <div class="read">审美 <b>4.44</b> · 静止 23% · 迭代 2 · $3.96</div></div><div class="mcard"><div class="top"><a href="run-p1-H-S1-claude-fable-5-2-raw-1.html" style="font-weight:700;font-size:13.5px">Claude Fable 5.2</a><span class="badge">T1</span></div>
-    <div class="strip-pair"><img src="assets/strips/p1-H-S1-claude-fable-5-2-raw-1.jpg" alt=""/><img src="assets/strips/p1-H-S2-claude-fable-5-2-raw-1.jpg" alt=""/></div>
-    <div class="read">审美 <b>4.25</b> · 静止 21% · 迭代 4 · $1.55</div></div><div class="mcard"><div class="top"><a href="run-p1-H-S1-gemini-4-carbon-raw-1.html" style="font-weight:700;font-size:13.5px">Gemini 4 Carbon</a><span class="badge">T1</span></div>
-    <div class="strip-pair"><img src="assets/strips/p1-H-S1-gemini-4-carbon-raw-1.jpg" alt=""/><img src="assets/strips/p1-H-S2-gemini-4-carbon-raw-1.jpg" alt=""/></div>
-    <div class="read">审美 <b>4.40</b> · 静止 23% · 迭代 4 · $1.22</div></div><div class="mcard"><div class="top"><a href="run-p1-H-S1-qwen4-max-raw-1.html" style="font-weight:700;font-size:13.5px">Qwen4-Max</a><span class="badge">T1</span></div>
-    <div class="strip-pair"><img src="assets/strips/p1-H-S1-qwen4-max-raw-1.jpg" alt=""/><img src="assets/strips/p1-H-S2-qwen4-max-raw-1.jpg" alt=""/></div>
-    <div class="read">审美 <b>3.99</b> · 静止 15% · 迭代 3 · $0.496</div></div><div class="mcard"><div class="top"><a href="run-p1-H-S1-claude-opus-5-5-raw-1.html" style="font-weight:700;font-size:13.5px">Claude Opus 5.5</a><span class="badge">T2</span></div>
-    <div class="strip-pair"><img src="assets/strips/p1-H-S1-claude-opus-5-5-raw-1.jpg" alt=""/><img src="assets/strips/p1-H-S2-claude-opus-5-5-raw-1.jpg" alt=""/></div>
-    <div class="read">审美 <b>1.00</b> · 静止 100% · 迭代 5 · $1.90 · <span style="color:var(--rd)">✗ render_failed</span></div></div><div class="mcard"><div class="top"><a href="run-p1-H-S1-gpt-6.2-sol-raw-1.html" style="font-weight:700;font-size:13.5px">GPT-6.2 Sol</a><span class="badge">T2</span></div>
-    <div class="strip-pair"><img src="assets/strips/p1-H-S1-gpt-6.2-sol-raw-1.jpg" alt=""/><img src="assets/strips/p1-H-S2-gpt-6.2-sol-raw-1.jpg" alt=""/></div>
-    <div class="read">审美 <b>3.87</b> · 静止 24% · 迭代 1 · $0.710</div></div></div>
+  <div class="sec-head"><h2><span class="num">03</span>按场景看片：每个场景，全部模型的片子摆在一起</h2><a href="watch.html" style="margin-left:auto;font-size:13px;color:var(--cy)">进入看片 →</a></div>
+  <p class="sub"><b>先自己看，再看分数。</b>点任意一个场景，进去会看到 13 个模型 × 2 套栈共 26 条片子铺在一起，你可以只靠眼睛判断谁好谁坏；我们的指标只作为旁边的一行参考。</p>
+  <div class="scgrid"><a class="sccard" href="watch.html?s=A"><img src="assets/covers/A.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">知识科普</span><span class="d num">150s</span></div>
+    <div class="task">傅里叶变换：为什么方波能拆成正弦</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-A-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-A-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=B"><img src="assets/covers/B.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">AI 科技原理</span><span class="d num">120s</span></div>
+    <div class="task">大模型如何预测下一个字</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-B-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-B-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=C"><img src="assets/covers/C.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">金融理财</span><span class="d num">60s</span></div>
+    <div class="task">复利：为什么 7% 能翻倍</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-C-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-C-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=D"><img src="assets/covers/D.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">健康医学</span><span class="d num">90s</span></div>
+    <div class="task">血压怎么量才对</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-D-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-D-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=E"><img src="assets/covers/E.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">法律普法</span><span class="d num">90s</span></div>
+    <div class="task">劳动仲裁流程</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-E-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-E-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=F"><img src="assets/covers/F.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">教育升学</span><span class="d num">90s</span></div>
+    <div class="task">志愿填报梯度</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-F-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-F-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=G"><img src="assets/covers/G.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">教学微课</span><span class="d num">120s</span></div>
+    <div class="task">浮力原理（初中）</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-G-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-G-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=H"><img src="assets/covers/H.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">营销广告</span><span class="d num">45s</span></div>
+    <div class="task">NOVA 耳机新品悬念</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-H-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-H-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=I"><img src="assets/covers/I.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">数码评测</span><span class="d num">60s</span></div>
+    <div class="task">三款旗舰影像对比</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-I-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-I-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=J"><img src="assets/covers/J.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">数据新闻</span><span class="d num">60s</span></div>
+    <div class="task">十年 GDP 趋势</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-J-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-J-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=K"><img src="assets/covers/K.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">政务科普</span><span class="d num">60s</span></div>
+    <div class="task">反诈预警：三步识破</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-K-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-K-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a><a class="sccard" href="watch.html?s=L"><img src="assets/covers/L.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">母婴育儿</span><span class="d num">60s</span></div>
+    <div class="task">辅食添加顺序</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <img src="assets/strips/p1-L-S1-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/><img src="assets/strips/p1-L-S2-gpt-6.3-astra-raw-1.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a></div>
 </section>
 
 <section>

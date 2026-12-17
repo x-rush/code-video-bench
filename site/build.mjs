@@ -59,7 +59,7 @@ const groupsFor = {
 const groupCount = (key) => Math.max(...[...(groupsFor[key] || groupsFor.pass_rate).values()]);
 const groupLetter = (id, key) => { const g = groupsFor[key] || groupsFor.pass_rate; if (groupCount(key) <= 1) return '—'; return String.fromCharCode(64 + Math.min(26, g.get(id) || 1)); };
 
-const NAV = [['index.html', '总览'], ['leaderboard.html', '排行榜'], ['compare.html', '对比板'], ['scenarios.html', '场景'], ['runs.html', '作品墙'], ['rubric.html', '打分口径'], ['fidelity.html', '保真度'], ['method.html', '方法']];
+const NAV = [['index.html', '总览'], ['watch.html', '看片'], ['scenarios.html', '场景'], ['leaderboard.html', '排行榜'], ['rubric.html', '打分口径'], ['fidelity.html', '保真度'], ['method.html', '方法']];
 
 function page({ title, path, body, desc }) {
   return `<!doctype html><html lang="zh-CN"><head>
@@ -121,10 +121,10 @@ const indexBody = `<div class="wrap">
 </section>
 
 <section>
-  <div class="sec-head"><h2><span class="num">02</span>场景 × 模型：审美分矩阵</h2><a href="compare.html" style="margin-left:auto;font-size:13px;color:var(--cy)">看对比板 →</a></div>
+  <div class="sec-head"><h2><span class="num">02</span>场景 × 模型：审美分矩阵</h2><a href="watch.html" style="margin-left:auto;font-size:13px;color:var(--cy)">进入看片 →</a></div>
   <p class="sub">横轴 12 场景，纵轴 13 模型。格内数字是<b>该场景加权分</b>（权重按场景不同，见 <a href="rubric.html">打分口径</a>）。颜色只表示同一列内的相对高低——<b>场景之间不做绝对分比较</b>。每格 n=1。点列头进场景页看分项与失败模式。</p>
   <div class="matrix-wrap"><table class="matrix">
-    <thead><tr><th style="text-align:left">模型 / 场景（点击列头进场景页）</th>${SCEN.map((s) => `<th style="text-align:center"><a href="scenario-${s.id}.html" style="color:${s.accent}" title="${esc(s.name)} · ${s.duration}s">${s.id}</a></th>`).join('')}</tr></thead>
+    <thead><tr><th style="text-align:left">模型 / 场景（点击列头进该场景看片）</th>${SCEN.map((s) => `<th style="text-align:center;white-space:nowrap"><a href="watch.html?s=${s.id}" style="color:${s.accent}" title="${esc(s.name)} · ${s.duration}s">${esc(s.short)}</a></th>`).join('')}</tr></thead>
     <tbody>${SUM.matrix[0].cells.map((_, mi) => {
       const m = M.get(SUM.matrix[0].cells[mi].model);
       return `<tr><td class="sc">${esc(m.label)} <span class="badge">${m.tier}</span></td>
@@ -135,13 +135,17 @@ const indexBody = `<div class="wrap">
 </section>
 
 <section>
-  <div class="sec-head"><h2><span class="num">03</span>对比板：一个场景，13 个模型 × 2 套栈</h2><a href="compare.html" style="margin-left:auto;font-size:13px;color:var(--cy)">打开完整对比板 →</a></div>
-  <p class="sub">每格 5 帧（10/30/50/70/90%），左 HTML、右 Remotion。读法是先看层 A（有没有片子），再看层 B（动不动），最后才看审美。</p>
-  <div class="cgrid">${RUNS.filter((r) => r.scenario.id === 'H' && r.stack.id === 'S1').slice(0, 6).map((r) => {
-    const s2 = RUNS.find((x) => x.scenario.id === 'H' && x.model.id === r.model.id && x.stack.id === 'S2');
-    return `<div class="mcard"><div class="top"><a href="run-${r.run_id}.html" style="font-weight:700;font-size:13.5px">${esc(r.model.label)}</a><span class="badge">${r.model.tier}</span></div>
-    <div class="strip-pair"><img src="assets/strips/${r.run_id}.jpg" alt=""/><img src="assets/strips/${s2.run_id}.jpg" alt=""/></div>
-    <div class="read">审美 <b>${f2(r.metrics.aesthetic)}</b> · 静止 ${pct(r.metrics.static_second_ratio)} · 迭代 ${r.metrics.iterations_to_first_render} · ${usd(r.cost_usd)}${r.failure ? ` · <span style="color:var(--rd)">✗ ${r.failure}</span>` : ''}</div></div>`;
+  <div class="sec-head"><h2><span class="num">03</span>按场景看片：每个场景，全部模型的片子摆在一起</h2><a href="watch.html" style="margin-left:auto;font-size:13px;color:var(--cy)">进入看片 →</a></div>
+  <p class="sub"><b>先自己看，再看分数。</b>点任意一个场景，进去会看到 13 个模型 × 2 套栈共 26 条片子铺在一起，你可以只靠眼睛判断谁好谁坏；我们的指标只作为旁边的一行参考。</p>
+  <div class="scgrid">${SCEN.map((s) => {
+    const reps = ['S1', 'S2'].map((st) => RUNS.find((r) => r.scenario.id === s.id && r.stack.id === st && r.model.tier === 'T1'));
+    return `<a class="sccard" href="watch.html?s=${s.id}"><img src="assets/covers/${s.id}.jpg" alt="" decoding="sync" width="960" height="540"/>
+    <div class="b"><div class="t"><span class="n">${esc(s.short)}</span><span class="d num">${s.duration}s</span></div>
+    <div class="task">${esc(s.task)}</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      ${reps.map((r) => `<img src="assets/strips/${r.run_id}.jpg" style="width:calc(50% - 3px);border-radius:5px;border:1px solid var(--line)" alt=""/>`).join('')}
+    </div>
+    <div class="read" style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim)">13 模型 × 2 栈 = 26 条 · 点进去看全部</div></div></a>`;
   }).join('')}</div>
 </section>
 
@@ -226,35 +230,76 @@ ${COLS.map((c) => `<td>${cellHTML(m, c.k)}</td>`).join('')}
 </section></div>` });
 }
 
-/* ============ 对比板 ============ */
-const cmpBody = `<div class="wrap">
-<div class="hero" style="padding-bottom:10px"><div class="eyebrow">Side-by-side</div><h1 style="font-size:clamp(26px,3.2vw,40px)">对比板</h1>
-<p class="lede">同一个题、同一套提示词、同一条渲染管线——只换模型。每格 5 帧横排成条：<b>上 HTML / GSAP，下 Remotion</b>。帧下读数一行：审美 · 静止秒 · 迭代次数 · 成本。</p></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="scen"></div>
-<div class="cgrid" id="board"></div>
-<section><div class="sec-head"><h2><span class="num">读法</span></h2></div>
+/* ============ 看片（主入口） ============ */
+const watchBody = `<div class="wrap">
+<div class="hero" style="padding-bottom:8px"><div class="eyebrow">Watch first</div>
+<h1 style="font-size:clamp(26px,3.4vw,44px)">先自己看，<em>再看分数</em></h1>
+<p class="lede">选一个场景，把 13 个模型 × 2 套渲染栈的片子摆在一起。<b>你完全可以不看我们的分数</b>——觉得哪条好就点进去看它的源工程与失败定位。下面那行指标只是参考，不是判决。</p></div>
+
+<div class="watchbar">
+  <div class="wb-row" id="scen"></div>
+  <div class="wb-row" style="margin-top:10px">
+    <span class="wb-label">渲染栈</span>
+    <div id="stk" style="display:flex;gap:6px"></div>
+    <span class="wb-label" style="margin-left:18px">排序</span>
+    <div id="sort" style="display:flex;gap:6px"></div>
+    <span class="wb-label" style="margin-left:auto" id="count"></span>
+  </div>
+</div>
+
+<div class="watchnote" id="note"></div>
+<div class="watchgrid" id="grid"></div>
+
+<section style="padding-top:34px"><div class="sec-head"><h2><span class="num">参考</span>这些数字是怎么来的</h2><a href="rubric.html" style="margin-left:auto;font-size:13px;color:var(--cy)">完整打分口径 →</a></div>
 <div class="grid3">
-  <div class="card"><div class="k">先看层 A</div><h3>有没有片子</h3><p>渲染失败、超时、黑屏的格子直接标红，不参与审美比较。没有片子就谈不上好看。</p></div>
-  <div class="card"><div class="k">再看层 B</div><h3>画面动不动</h3><p>静止秒比 &gt; 25% 的片子，观众会滑走。运动密度是"每秒有多少视觉变化"，不是"特效多不多"。</p></div>
-  <div class="card"><div class="k">最后看层 C/D</div><h3>好不好看 / 说没说对</h3><p>审美三源共识 + 语义覆盖 + 合规。四类受管场景里，合规违规一票否决。</p></div>
+  <div class="card"><div class="k">先看层 A</div><h3>有没有片子</h3><p>渲染失败、超时、黑屏的格子标红，不参与比较。没有片子就谈不上好看。</p></div>
+  <div class="card"><div class="k">再看层 B</div><h3>画面动不动</h3><p>静止秒比 &gt; 25% 的片子观众会滑走。运动密度是"每秒有多少视觉变化"，不是"特效多不多"。</p></div>
+  <div class="card"><div class="k">最后看层 C/D</div><h3>好不好看 / 说没说对</h3><p>10 个可观察信号按场景权重合成；四类受管场景里合规违规一票否决。</p></div>
 </div></section></div>
 <script>
-const RUNS=${JSON.stringify(RUNS.map((r) => ({ id: r.run_id, m: r.model.label, mid: r.model.id, tier: r.model.tier, st: r.stack.id, sc: r.scenario.id, pass: r.pass, fail: r.failure, cost: r.cost_usd, a: r.metrics.aesthetic, stat: r.metrics.static_second_ratio, it: r.metrics.iterations_to_first_render })))};
-const SCEN=${JSON.stringify(SCEN.map((s) => ({ id: s.id, name: s.name, accent: s.accent })))};
-let sc='H';
-function paint(){
-  document.querySelectorAll('#scen button').forEach(b=>b.classList.toggle('on',b.dataset.id===sc));
-  const models=RUNS.filter(r=>r.sc===sc&&r.st==='S1');
-  document.querySelector('#board').innerHTML=models.map(r=>{
-    const s2=RUNS.find(x=>x.sc===sc&&x.mid===r.mid&&x.st==='S2');
-    return '<div class="mcard"><div class="top"><a href="run-'+r.id+'.html" style="font-weight:700;font-size:13.5px">'+r.m+'</a><span class="badge">'+r.tier+'</span></div>'+
-    '<div class="strip-pair"><img src="assets/strips/'+r.id+'.jpg" alt=""/><img src="'+(s2?'assets/strips/'+s2.id+'.jpg':'')+'" alt=""/></div>'+
-    '<div class="read">HTML 审美 <b>'+(r.fail?'—':r.a.toFixed(2))+'</b> · 静止 '+(r.stat*100).toFixed(0)+'% · 迭代 '+r.it+' · $'+r.cost.toFixed(3)+(r.fail?' · <span style="color:var(--rd)">✗ '+r.fail+'</span>':'')+'<br>Remotion '+(s2?('审美 <b>'+(s2.fail?'—':s2.a.toFixed(2))+'</b> · 静止 '+(s2.stat*100).toFixed(0)+'%'+(s2.fail?' · <span style="color:var(--rd)">✗ '+s2.fail+'</span>':'')):'—')+'</div></div>';
+const RUNS=${JSON.stringify(RUNS.map((r) => ({ id: r.run_id, model: r.model.label, mid: r.model.id, tier: r.model.tier, vendor: r.model.vendor, st: r.stack.id, stn: r.stack.short, sc: r.scenario.id, scs: r.scenario.short, scn: r.scenario.name, accent: r.scenario.accent, task: r.task, dur: r.scenario.duration, pass: r.pass, fail: r.failure, cost: r.cost_usd, w: r.metrics.weighted_score, a: r.metrics.aesthetic, stat: r.metrics.static_second_ratio, it: r.metrics.iterations_to_first_render, ocr: r.metrics.ocr_coverage })))};
+const SCEN=${JSON.stringify(SCEN.map((s) => ({ id: s.id, short: s.short, name: s.name, accent: s.accent, task: s.task, duration: s.duration, weighted: s.regulated ? '受管' : null })))};
+const q = new URLSearchParams(location.search);
+let sc = q.get('s') && SCEN.some(x => x.id === q.get('s')) ? q.get('s') : 'H';
+let stk = 'all', sort = 'default';
+
+function render() {
+  document.querySelectorAll('#scen button').forEach(b => b.classList.toggle('on', b.dataset.id === sc));
+  document.querySelectorAll('[data-stk]').forEach(b => b.classList.toggle('on', b.dataset.stk === stk));
+  document.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === sort));
+
+  let rows = RUNS.filter(r => r.sc === sc && (stk === 'all' || r.st === stk));
+  if (sort === 'score') rows = rows.slice().sort((a, b) => b.w - a.w);
+  if (sort === 'cost') rows = rows.slice().sort((a, b) => a.cost - b.cost);
+  const meta = SCEN.find(s => s.id === sc);
+  document.querySelector('#count').textContent = rows.length + ' 条片子';
+  document.querySelector('#note').innerHTML =
+    '<b style="color:' + meta.accent + '">' + meta.short + '</b> · ' + meta.duration + 's · ' + meta.task +
+    '<span style="color:var(--dim2)"> — 先自己比，觉得好的点进去看证据；下面的分数仅供参考</span>';
+
+  document.querySelector('#grid').innerHTML = rows.map((r, i) => {
+    const shown = sort !== 'default';
+    return '<a class="wvideo ' + (r.fail ? 'bad' : '') + '" href="run-' + r.id + '.html">' +
+      '<div class="frame"><img src="assets/strips/' + r.id + '.jpg" alt=""/>' +
+        '<div class="fbar"><span class="fleft">' + (shown ? '#' + (i + 1) + ' · ' : '') + r.model + '</span>' +
+        '<span class="fright">' + r.stn + ' · ' + r.dur + 's</span></div>' +
+        '<div class="play">▶</div>' +
+      '</div>' +
+      '<div class="ref"><span class="ref-tag">参考</span>' +
+        '<span class="num">加权 ' + r.w.toFixed(2) + '</span>' +
+        '<span class="num dim">审美 ' + (r.fail ? '—' : r.a.toFixed(2)) + '</span>' +
+        '<span class="num dim">静止 ' + (r.stat * 100).toFixed(0) + '%</span>' +
+        '<span class="num dim">' + (r.fail ? '✗ ' + r.fail : '合格') + '</span>' +
+      '</div></a>';
   }).join('');
 }
-document.querySelector('#scen').innerHTML=SCEN.map(s=>'<button class="tab" data-id="'+s.id+'">'+s.id+' · '+s.name+'</button>').join('');
-document.querySelectorAll('#scen button').forEach(b=>b.onclick=()=>{sc=b.dataset.id;paint();});
-paint();
+document.querySelector('#scen').innerHTML = SCEN.map(s => '<button class="tab" data-id="' + s.id + '">' + s.short + ' <span style="opacity:.6">' + s.duration + 's</span></button>').join('');
+document.querySelector('#stk').innerHTML = [['all', '全部'], ['S1', 'HTML/GSAP'], ['S2', 'Remotion']].map(([k, t]) => '<button class="tab" data-stk="' + k + '">' + t + '</button>').join('');
+document.querySelector('#sort').innerHTML = [['default', '模型顺序'], ['score', '按参考分'], ['cost', '按成本']].map(([k, t]) => '<button class="tab" data-sort="' + k + '">' + t + '</button>').join('');
+document.querySelectorAll('#scen button').forEach(b => b.onclick = () => { sc = b.dataset.id; render(); });
+document.querySelectorAll('[data-stk]').forEach(b => b.onclick = () => { stk = b.dataset.stk; render(); });
+document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { sort = b.dataset.sort; render(); });
+render();
 </script>`;
 
 /* ============ 场景 ============ */
@@ -268,8 +313,8 @@ ${SCEN.map((s) => {
     const ok = rs.filter((r) => r.metrics.exec_ok);
     return { m, v: ok.length ? ok.reduce((a, r) => a + r.metrics.aesthetic, 0) / ok.length : 0 };
   }).sort((a, b) => b.v - a.v).slice(0, 3);
-  return `<div class="sccard" id="${s.id}"><img src="assets/covers/${s.id}.jpg" alt=""/>
-  <div class="b"><div class="t"><span class="d num" style="color:var(--dim)">${s.duration}s · ${s.aspect}${s.regulated ? ' · 合规硬约束' : ''}</span><a href="compare.html" class="d" style="color:var(--cy)">看对比 →</a></div>
+  return `<div class="sccard" id="${s.id}"><img src="assets/covers/${s.id}.jpg" alt="" decoding="sync" width="960" height="540"/>
+  <div class="b"><div class="t"><span class="d" style="color:var(--dim2)">13 模型 × 2 栈 = 26 条</span><a href="watch.html?s=${s.id}" class="d" style="color:var(--cy)">看这个场景 →</a></div>
   <div class="top" style="margin-top:8px">${ranks.map((t, i) => `<span class="chip" style="border-color:${s.accent}55;color:${s.accent}">#${i + 1} ${esc(t.m.label)} <span class="num">${f2(t.v)}</span></span>`).join('')}</div>
   </div></div>`;
 }).join('')}
@@ -280,14 +325,14 @@ const runsBody = `<div class="wrap"><div class="hero" style="padding-bottom:10px
 <h1 style="font-size:clamp(26px,3.2vw,40px)">作品墙</h1>
 <p class="lede">${RUNS.length} 条 run 的抽帧条。点任意一条进证据页：源工程、成片、12 帧 contact sheet、失败定位、成本明细。</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px" id="f">
-<button class="tab on" data-id="all">全部</button>${SCEN.map((s) => `<button class="tab" data-id="${s.id}">${s.id} · ${esc(s.name)}</button>`).join('')}</div>
+<button class="tab on" data-id="all">全部</button>${SCEN.map((s) => `<button class="tab" data-id="${s.id}">${esc(s.name)} <span style="opacity:.6">${s.duration}s</span></button>`).join('')}</div>
 <div class="board" id="w"></div></div>
 <script>
-const R=${JSON.stringify(RUNS.map((r) => ({ id: r.run_id, m: r.model.label, t: r.model.tier, sc: r.scenario.id, pass: r.pass, a: r.metrics.aesthetic, cost: r.cost_usd, fail: r.failure, ac: r.scenario.accent, st: r.stack.short })))};
+const R=${JSON.stringify(RUNS.map((r) => ({ id: r.run_id, m: r.model.label, t: r.model.tier, sc: r.scenario.id, pass: r.pass, a: r.metrics.aesthetic, cost: r.cost_usd, fail: r.failure, ac: r.scenario.accent, st: r.stack.short, scs: r.scenario.short })))};
 let f='all';
 function paint(){document.querySelectorAll('#f button').forEach(b=>b.classList.toggle('on',b.dataset.id===f));
  const rows=R.filter(r=>f==='all'||r.sc===f);
- document.querySelector('#w').innerHTML=rows.map(r=>'<a class="tile" href="run-'+r.id+'.html"><img src="assets/strips/'+r.id+'.jpg" alt=""><div class="tb"><div class="row1"><span class="name">'+r.m+'</span><span class="tier">'+r.t+'</span></div><div class="chips"><span class="chip '+(r.pass?'g':'r')+'">'+(r.pass?'合格':'不合格')+'</span><span class="chip">'+r.sc+' · '+r.st+'</span><span class="chip num" style="color:'+r.ac+'">审美 '+r.a.toFixed(2)+'</span><span class="chip num">$'+r.cost.toFixed(3)+'</span></div>'+(r.fail?'<div class="fire">✗ '+r.fail+'</div>':'')+'</div></a>').join('');}
+ document.querySelector('#w').innerHTML=rows.map(r=>'<a class="tile" href="run-'+r.id+'.html"><img src="assets/strips/'+r.id+'.jpg" alt=""><div class="tb"><div class="row1"><span class="name">'+r.m+'</span><span class="tier">'+r.t+'</span></div><div class="chips"><span class="chip '+(r.pass?'g':'r')+'">'+(r.pass?'合格':'不合格')+'</span><span class="chip">'+r.scs+' · '+r.st+'</span><span class="chip num" style="color:'+r.ac+'">审美 '+r.a.toFixed(2)+'</span><span class="chip num">$'+r.cost.toFixed(3)+'</span></div>'+(r.fail?'<div class="fire">✗ '+r.fail+'</div>':'')+'</div></a>').join('');}
 document.querySelectorAll('#f button').forEach(b=>b.onclick=()=>{f=b.dataset.id;paint();});
 paint();
 </script>`;
@@ -421,7 +466,7 @@ function scenarioPage(s) {
     title: `${s.name} · ${s.duration}s`, path: 'scenarios.html',
     desc: `${s.name}：${s.duration} 秒，13 模型 × 2 栈，按该场景权重打分。`,
     body: `<div class="wrap">
-<div class="hero" style="padding-bottom:8px"><div class="eyebrow">Scenario ${s.id}</div>
+<div class="hero" style="padding-bottom:8px"><div class="eyebrow">Scenario</div>
 <h1 style="font-size:clamp(24px,3vw,38px)">${esc(s.name)}<span style="font-size:.5em;color:var(--dim);font-weight:400"> · ${s.duration}s · ${s.aspect}</span></h1>
 <p class="lede">任务：${esc(s.task)}　视觉语法：${esc(s.grammar)}${s.regulated ? '　<span class="badge warn">合规硬约束</span>' : ''}</p></div>
 
@@ -514,7 +559,7 @@ ${SIGNAL_GROUPS.map(([gk, gname, keys]) => keys.map((k, idx) => {
 <p class="sub">同一个模型在 45 秒广告上强、在 150 秒科普上弱是常态。所以权重按场景重算，每个场景独立成榜。<b>权重是先验设定，不是拟合值</b>，所以必须做 ±20% 扰动检验。</p>
 <div style="overflow-x:auto"><table class="data"><thead><tr><th>场景</th><th>时长</th><th class="no">美观</th><th class="no">表现力</th><th class="no">张力</th><th class="no">合规</th><th>为什么这么配</th></tr></thead><tbody>
 ${SCEN.map((sc) => { const w = SC.scenario_weights[sc.id]; return `<tr>
-<td style="font-weight:600"><a href="scenario-${sc.id}.html">${sc.id} · ${esc(sc.name)}</a></td>
+<td style="font-weight:600"><a href="watch.html?s=${sc.id}">${esc(sc.name)}</a> <span class="num" style="color:var(--dim2);font-size:11px">${sc.duration}s</span></td>
 <td class="num">${sc.duration}s</td>
 <td class="num" style="color:var(--vi)">${w.A}%</td><td class="num" style="color:var(--cy)">${w.E}%</td>
 <td class="num" style="color:var(--pk)">${w.T}%</td><td class="num" style="color:${sc.regulated ? 'var(--am)' : 'var(--dim)'}">${w.compliance}%</td>
@@ -551,7 +596,7 @@ writeFileSync(join(HERE, 'index.html'), page({ title: '总览', path: 'index.htm
 writeFileSync(join(HERE, 'leaderboard.html'), lbPage('pass_rate', '排行榜 · 按合格率', '默认排序键是<b>合格率</b>（层 A 全过且审美 ≥ 3.0），不是加权总分。同档模型 CI 重叠，档内不宣称高下。', 'leaderboard.html'));
 writeFileSync(join(HERE, 'leaderboard-aesthetic.html'), lbPage('aesthetic', '排行榜 · 按审美', '按审美分排序。<b>审美只在执行成功的片子上算</b>——否则会把"崩掉的片子"当成"丑的片子"。', 'leaderboard-aesthetic.html'));
 writeFileSync(join(HERE, 'leaderboard-cost.html'), lbPage('cost_per_pass', '排行榜 · 按 $/合格片', '最实际的成本列：分母只算合格片。跑不通、违规、审美不达标的都进不了分母。', 'leaderboard-cost.html'));
-writeFileSync(join(HERE, 'compare.html'), page({ title: '对比板', path: 'compare.html', body: cmpBody, desc: '同一场景下 13 个模型 × 2 套栈的抽帧条并排对比。' }));
+writeFileSync(join(HERE, 'watch.html'), page({ title: '看片', path: 'watch.html', body: watchBody, desc: '每个场景下 13 个模型 × 2 套栈的全部片子；分数仅供参考。' }));
 writeFileSync(join(HERE, 'scenarios.html'), page({ title: '场景', path: 'scenarios.html', body: scenBody, desc: '12 个大众关注场景，含时长、任务与前三名模型。' }));
 for (const s of SCEN) writeFileSync(join(HERE, `scenario-${s.id}.html`), scenarioPage(s));
 writeFileSync(join(HERE, 'rubric.html'), page({ title: '打分口径', path: 'rubric.html', body: rubricBody, desc: '四个评审者、10 个可观察信号、场景权重、6 道证伪关卡。' }));

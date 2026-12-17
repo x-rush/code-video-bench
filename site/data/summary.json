@@ -481,7 +481,8 @@
     "accent": "#5DEFFF",
     "regulated": false,
     "task": "傅里叶变换：为什么方波能拆成正弦",
-    "grammar": "公式推演 + 抽象→具象"
+    "grammar": "公式推演 + 抽象→具象",
+    "short": "知识科普"
    },
    "cells": [
     {
@@ -586,7 +587,8 @@
     "accent": "#8B7BFF",
     "regulated": false,
     "task": "大模型如何预测下一个字",
-    "grammar": "数据流 + 层级结构"
+    "grammar": "数据流 + 层级结构",
+    "short": "AI 科技原理"
    },
    "cells": [
     {
@@ -691,7 +693,8 @@
     "accent": "#FFB020",
     "regulated": true,
     "task": "复利：为什么 7% 能翻倍",
-    "grammar": "数字对比 + 曲线生长"
+    "grammar": "数字对比 + 曲线生长",
+    "short": "金融理财"
    },
    "cells": [
     {
@@ -796,7 +799,8 @@
     "accent": "#4FE39A",
     "regulated": true,
     "task": "血压怎么量才对",
-    "grammar": "人体示意 + 步骤卡"
+    "grammar": "人体示意 + 步骤卡",
+    "short": "健康医学"
    },
    "cells": [
     {
@@ -901,7 +905,8 @@
     "accent": "#FF7B72",
     "regulated": true,
     "task": "劳动仲裁流程",
-    "grammar": "流程图 + 条文层级"
+    "grammar": "流程图 + 条文层级",
+    "short": "法律普法"
    },
    "cells": [
     {
@@ -1006,7 +1011,8 @@
     "accent": "#6FA8FF",
     "regulated": false,
     "task": "志愿填报梯度",
-    "grammar": "路径分支 + 分数轴"
+    "grammar": "路径分支 + 分数轴",
+    "short": "教育升学"
    },
    "cells": [
     {
@@ -1111,7 +1117,8 @@
     "accent": "#C9D64B",
     "regulated": false,
     "task": "浮力原理（初中）",
-    "grammar": "分步推导 + 实验示意"
+    "grammar": "分步推导 + 实验示意",
+    "short": "教学微课"
    },
    "cells": [
     {
@@ -1216,7 +1223,8 @@
     "accent": "#FF6FB5",
     "regulated": false,
     "task": "NOVA 耳机新品悬念",
-    "grammar": "钩子 + 卖点节奏 + CTA"
+    "grammar": "钩子 + 卖点节奏 + CTA",
+    "short": "营销广告"
    },
    "cells": [
     {
@@ -1321,7 +1329,8 @@
     "accent": "#7FE0D4",
     "regulated": false,
     "task": "三款旗舰影像对比",
-    "grammar": "参数条 + 对比卡"
+    "grammar": "参数条 + 对比卡",
+    "short": "数码评测"
    },
    "cells": [
     {
@@ -1426,7 +1435,8 @@
     "accent": "#FFD166",
     "regulated": false,
     "task": "十年 GDP 趋势",
-    "grammar": "趋势线 + 榜单"
+    "grammar": "趋势线 + 榜单",
+    "short": "数据新闻"
    },
    "cells": [
     {
@@ -1531,7 +1541,8 @@
     "accent": "#9AA7B5",
     "regulated": true,
     "task": "反诈预警：三步识破",
-    "grammar": "流程图 + 大字警示"
+    "grammar": "流程图 + 大字警示",
+    "short": "政务科普"
    },
    "cells": [
     {
@@ -1636,7 +1647,8 @@
     "accent": "#FFA07A",
     "regulated": false,
     "task": "辅食添加顺序",
-    "grammar": "步骤卡 + 时间表"
+    "grammar": "步骤卡 + 时间表",
+    "short": "母婴育儿"
    },
    "cells": [
     {
@@ -1742,7 +1754,8 @@
    "accent": "#5DEFFF",
    "regulated": false,
    "task": "傅里叶变换：为什么方波能拆成正弦",
-   "grammar": "公式推演 + 抽象→具象"
+   "grammar": "公式推演 + 抽象→具象",
+   "short": "知识科普"
   },
   {
    "id": "B",
@@ -1752,7 +1765,8 @@
    "accent": "#8B7BFF",
    "regulated": false,
    "task": "大模型如何预测下一个字",
-   "grammar": "数据流 + 层级结构"
+   "grammar": "数据流 + 层级结构",
+   "short": "AI 科技原理"
   },
   {
    "id": "C",
@@ -1762,7 +1776,8 @@
    "accent": "#FFB020",
    "regulated": true,
    "task": "复利：为什么 7% 能翻倍",
-   "grammar": "数字对比 + 曲线生长"
+   "grammar": "数字对比 + 曲线生长",
+   "short": "金融理财"
   },
   {
    "id": "D",
@@ -1772,7 +1787,8 @@
    "accent": "#4FE39A",
    "regulated": true,
    "task": "血压怎么量才对",
-   "grammar": "人体示意 + 步骤卡"
+   "grammar": "人体示意 + 步骤卡",
+   "short": "健康医学"
   },
   {
    "id": "E",
@@ -1782,7 +1798,8 @@
    "accent": "#FF7B72",
    "regulated": true,
    "task": "劳动仲裁流程",
-   "grammar": "流程图 + 条文层级"
+   "grammar": "流程图 + 条文层级",
+   "short": "法律普法"
   },
   {
    "id": "F",
@@ -1792,7 +1809,8 @@
    "accent": "#6FA8FF",
    "regulated": false,
    "task": "志愿填报梯度",
-   "grammar": "路径分支 + 分数轴"
+   "grammar": "路径分支 + 分数轴",
+   "short": "教育升学"
   },
   {
    "id": "G",
@@ -1802,7 +1820,8 @@
    "accent": "#C9D64B",
    "regulated": false,
    "task": "浮力原理（初中）",
-   "grammar": "分步推导 + 实验示意"
+   "grammar": "分步推导 + 实验示意",
+   "short": "教学微课"
   },
   {
    "id": "H",
@@ -1812,7 +1831,8 @@
    "accent": "#FF6FB5",
    "regulated": false,
    "task": "NOVA 耳机新品悬念",
-   "grammar": "钩子 + 卖点节奏 + CTA"
+   "grammar": "钩子 + 卖点节奏 + CTA",
+   "short": "营销广告"
   },
   {
    "id": "I",
@@ -1822,7 +1842,8 @@
    "accent": "#7FE0D4",
    "regulated": false,
    "task": "三款旗舰影像对比",
-   "grammar": "参数条 + 对比卡"
+   "grammar": "参数条 + 对比卡",
+   "short": "数码评测"
   },
   {
    "id": "J",
@@ -1832,7 +1853,8 @@
    "accent": "#FFD166",
    "regulated": false,
    "task": "十年 GDP 趋势",
-   "grammar": "趋势线 + 榜单"
+   "grammar": "趋势线 + 榜单",
+   "short": "数据新闻"
   },
   {
    "id": "K",
@@ -1842,7 +1864,8 @@
    "accent": "#9AA7B5",
    "regulated": true,
    "task": "反诈预警：三步识破",
-   "grammar": "流程图 + 大字警示"
+   "grammar": "流程图 + 大字警示",
+   "short": "政务科普"
   },
   {
    "id": "L",
@@ -1852,7 +1875,8 @@
    "accent": "#FFA07A",
    "regulated": false,
    "task": "辅食添加顺序",
-   "grammar": "步骤卡 + 时间表"
+   "grammar": "步骤卡 + 时间表",
+   "short": "母婴育儿"
   }
  ],
  "scenarioRanks": [

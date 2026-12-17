@@ -91,7 +91,7 @@ table.matrix tbody tr:hover{background:#0f141d}
 .scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .sccard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.16s}
 .sccard:hover{border-color:var(--line2);transform:translateY(-2px)}
-.sccard img{width:100%;display:block;border-bottom:1px solid var(--line)}
+.sccard img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
 .sccard .b{padding:14px 16px}
 .sccard .b .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .sccard .b .n{font-weight:700;font-size:15px}
@@ -172,3 +172,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   background:linear-gradient(90deg,rgba(139,123,255,.14),rgba(139,123,255,.03));border:1px solid rgba(139,123,255,.3)}
 .verdict .v{font-size:16px;font-weight:650;letter-spacing:-.01em}
 @media (max-width:900px){.cgrid{grid-template-columns:1fr}}
+
+/* ===== 看片页：视频优先的版式 ===== */
+.watchbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:18px}
+.wb-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wb-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);margin-right:2px}
+.wb-label#count{font-size:12px;color:var(--dim);text-transform:none;letter-spacing:0}
+.watchnote{margin:16px 0 18px;font-size:13.5px;color:var(--dim)}
+.watchnote b{color:var(--ink)}
+
+.watchgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1180px){.watchgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.watchgrid{grid-template-columns:1fr}}
+
+.wvideo{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#05060b;transition:.16s}
+.wvideo:hover{border-color:rgba(93,239,255,.45);transform:translateY(-2px)}
+.wvideo.bad{border-color:rgba(255,123,114,.45)}
+.wvideo .frame{position:relative}
+.wvideo .frame img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.wvideo .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:26px;color:#fff;opacity:0;transition:.15s;background:radial-gradient(circle at center,rgba(0,0,0,.35),rgba(0,0,0,.05) 60%)}
+.wvideo:hover .play{opacity:.9}
+.wvideo .fbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:8px;
+  padding:26px 10px 8px;font-size:12.5px;font-weight:650;color:#fff;letter-spacing:-.01em;
+  background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.55) 60%,transparent)}
+.wvideo .fbar .fright{font-family:var(--mono);font-size:11px;font-weight:500;color:#b9c6d8;white-space:nowrap}
+.wvideo .ref{display:flex;gap:8px;align-items:center;padding:8px 10px;font-family:var(--mono);font-size:11.5px;
+  color:var(--dim);background:#0a0c14;border-top:1px solid var(--line);flex-wrap:wrap}
+.wvideo .ref .num{color:var(--vi);font-weight:700}
+.wvideo .ref .dim{color:var(--dim2);font-weight:400}
+.wvideo .ref .ref-tag{font-size:9.5px;letter-spacing:.06em;color:var(--dim2);border:1px solid var(--line2);border-radius:3px;padding:0 4px}

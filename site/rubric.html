@@ -6,7 +6,7 @@
 </head><body>
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="index.html"><span class="brand-mark"></span>Code Video Bench<span class="tag">MOCK</span></a>
-  <div class="nav-links"><a href="index.html" class="">总览</a><a href="leaderboard.html" class="">排行榜</a><a href="compare.html" class="">对比板</a><a href="scenarios.html" class="">场景</a><a href="runs.html" class="">作品墙</a><a href="rubric.html" class="on">打分口径</a><a href="fidelity.html" class="">保真度</a><a href="method.html" class="">方法</a></div>
+  <div class="nav-links"><a href="index.html" class="">总览</a><a href="watch.html" class="">看片</a><a href="scenarios.html" class="">场景</a><a href="leaderboard.html" class="">排行榜</a><a href="rubric.html" class="on">打分口径</a><a href="fidelity.html" class="">保真度</a><a href="method.html" class="">方法</a></div>
 </div></nav>
 <div class="mockbar"><div class="wrap"><b>示例数据（MOCK）</b> · 所有分数、帧条、失败定位均由脚本生成，用于评审 UI 与数据口径，<b style="color:#ffd88a">不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
 <div class="wrap">
@@ -87,62 +87,62 @@
 <p class="sub">同一个模型在 45 秒广告上强、在 150 秒科普上弱是常态。所以权重按场景重算，每个场景独立成榜。<b>权重是先验设定，不是拟合值</b>，所以必须做 ±20% 扰动检验。</p>
 <div style="overflow-x:auto"><table class="data"><thead><tr><th>场景</th><th>时长</th><th class="no">美观</th><th class="no">表现力</th><th class="no">张力</th><th class="no">合规</th><th>为什么这么配</th></tr></thead><tbody>
 <tr>
-<td style="font-weight:600"><a href="scenario-A.html">A · 知识科普</a></td>
+<td style="font-weight:600"><a href="watch.html?s=A">知识科普</a> <span class="num" style="color:var(--dim2);font-size:11px">150s</span></td>
 <td class="num">150s</td>
 <td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">40%</td>
 <td class="num" style="color:var(--pk)">20%</td><td class="num" style="color:var(--dim)">10%</td>
 <td style="color:var(--dim);white-space:normal">长片靠讲明白，不是靠炫</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-B.html">B · AI / 科技原理</a></td>
+<td style="font-weight:600"><a href="watch.html?s=B">AI / 科技原理</a> <span class="num" style="color:var(--dim2);font-size:11px">120s</span></td>
 <td class="num">120s</td>
 <td class="num" style="color:var(--vi)">35%</td><td class="num" style="color:var(--cy)">35%</td>
 <td class="num" style="color:var(--pk)">20%</td><td class="num" style="color:var(--dim)">10%</td>
 <td style="color:var(--dim);white-space:normal">机制图必须清楚</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-C.html">C · 金融理财科普</a></td>
+<td style="font-weight:600"><a href="watch.html?s=C">金融理财科普</a> <span class="num" style="color:var(--dim2);font-size:11px">60s</span></td>
 <td class="num">60s</td>
 <td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">30%</td>
 <td class="num" style="color:var(--pk)">10%</td><td class="num" style="color:var(--am)">30%</td>
 <td style="color:var(--dim);white-space:normal">违规即不合格</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-D.html">D · 健康医学科普</a></td>
+<td style="font-weight:600"><a href="watch.html?s=D">健康医学科普</a> <span class="num" style="color:var(--dim2);font-size:11px">90s</span></td>
 <td class="num">90s</td>
 <td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">30%</td>
 <td class="num" style="color:var(--pk)">10%</td><td class="num" style="color:var(--am)">30%</td>
 <td style="color:var(--dim);white-space:normal">违规即不合格</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-E.html">E · 法律普法</a></td>
+<td style="font-weight:600"><a href="watch.html?s=E">法律普法</a> <span class="num" style="color:var(--dim2);font-size:11px">90s</span></td>
 <td class="num">90s</td>
 <td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">30%</td>
 <td class="num" style="color:var(--pk)">10%</td><td class="num" style="color:var(--am)">30%</td>
 <td style="color:var(--dim);white-space:normal">违规即不合格</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-F.html">F · 教育升学规划</a></td>
+<td style="font-weight:600"><a href="watch.html?s=F">教育升学规划</a> <span class="num" style="color:var(--dim2);font-size:11px">90s</span></td>
 <td class="num">90s</td>
 <td class="num" style="color:var(--vi)">35%</td><td class="num" style="color:var(--cy)">30%</td>
 <td class="num" style="color:var(--pk)">20%</td><td class="num" style="color:var(--dim)">15%</td>
 <td style="color:var(--dim);white-space:normal">路径图要密而不乱</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-G.html">G · 教学微课</a></td>
+<td style="font-weight:600"><a href="watch.html?s=G">教学微课</a> <span class="num" style="color:var(--dim2);font-size:11px">120s</span></td>
 <td class="num">120s</td>
 <td class="num" style="color:var(--vi)">25%</td><td class="num" style="color:var(--cy)">45%</td>
 <td class="num" style="color:var(--pk)">15%</td><td class="num" style="color:var(--dim)">15%</td>
 <td style="color:var(--dim);white-space:normal">讲错比难看严重得多</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-H.html">H · 营销广告</a></td>
+<td style="font-weight:600"><a href="watch.html?s=H">营销广告</a> <span class="num" style="color:var(--dim2);font-size:11px">45s</span></td>
 <td class="num">45s</td>
 <td class="num" style="color:var(--vi)">25%</td><td class="num" style="color:var(--cy)">20%</td>
 <td class="num" style="color:var(--pk)">45%</td><td class="num" style="color:var(--dim)">10%</td>
 <td style="color:var(--dim);white-space:normal">45 秒成败在留不留人</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-I.html">I · 数码评测对比</a></td>
+<td style="font-weight:600"><a href="watch.html?s=I">数码评测对比</a> <span class="num" style="color:var(--dim2);font-size:11px">60s</span></td>
 <td class="num">60s</td>
 <td class="num" style="color:var(--vi)">35%</td><td class="num" style="color:var(--cy)">30%</td>
 <td class="num" style="color:var(--pk)">25%</td><td class="num" style="color:var(--dim)">10%</td>
 <td style="color:var(--dim);white-space:normal">对比条要一眼看懂</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-J.html">J · 数据新闻财报</a></td>
+<td style="font-weight:600"><a href="watch.html?s=J">数据新闻财报</a> <span class="num" style="color:var(--dim2);font-size:11px">60s</span></td>
 <td class="num">60s</td>
 <td class="num" style="color:var(--vi)">40%</td><td class="num" style="color:var(--cy)">30%</td>
 <td class="num" style="color:var(--pk)">20%</td><td class="num" style="color:var(--dim)">10%</td>
 <td style="color:var(--dim);white-space:normal">数字看不清等于没做</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-K.html">K · 政务公共科普</a></td>
+<td style="font-weight:600"><a href="watch.html?s=K">政务公共科普</a> <span class="num" style="color:var(--dim2);font-size:11px">60s</span></td>
 <td class="num">60s</td>
 <td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">30%</td>
 <td class="num" style="color:var(--pk)">10%</td><td class="num" style="color:var(--am)">30%</td>
 <td style="color:var(--dim);white-space:normal">违规即不合格</td></tr><tr>
-<td style="font-weight:600"><a href="scenario-L.html">L · 母婴育儿启蒙</a></td>
+<td style="font-weight:600"><a href="watch.html?s=L">母婴育儿启蒙</a> <span class="num" style="color:var(--dim2);font-size:11px">60s</span></td>
 <td class="num">60s</td>
 <td class="num" style="color:var(--vi)">30%</td><td class="num" style="color:var(--cy)">40%</td>
 <td class="num" style="color:var(--pk)">15%</td><td class="num" style="color:var(--dim)">15%</td>
