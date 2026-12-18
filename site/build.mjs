@@ -1540,7 +1540,7 @@ const LOG = [
   ['2026-12-17', '编辑式改版 Signal & Ink', '研究「如何让 AI 做的网站不像模板」后整体重做：暖墨底 + 琥珀强调色、衬线大标题、单色强调、编辑式首屏、实时「本场景领先」卡、设计过的交互状态。新增教程与工具页。', ['index.html', 'guide.html', 'tools.html']],
   ['2026-12-17', 'AA 式排行榜 + 方法与口径', '12 场景 × 5 题、13 模型、10 信号与 1/3/5 锚点、场景权重、6 道证伪关卡、保真度探针 5/6；312 条 run 与全部证据页。', ['method.html', 'scenarios.html', 'index.html']],
   ['2026-12-16', 'MOCK 数据与站点骨架', '确定性生成 312 条 run；13 个模型 / 8 家、两套渲染栈；B站 / YouTube 托管契约写入文档。', ['data.html', 'method.html']],
-  ['2026-12-14', '需求、模型矩阵、场景调研、打分体系', '四份文档定稿：需求、13 模型价目、12 场景热度、10 信号与评分口径。', ['docs/01-需求.md', 'docs/04-场景调研.md', 'docs/05-打分体系.md']],
+  ['2026-12-14', '需求、模型矩阵、场景调研、打分体系', '四份文档定稿：需求、13 模型价目、12 场景热度、10 信号与评分口径。', ['https://github.com/x-rush/code-video-bench/blob/main/docs/01-需求.md', 'https://github.com/x-rush/code-video-bench/blob/main/docs/04-场景调研.md', 'https://github.com/x-rush/code-video-bench/blob/main/docs/05-打分体系.md']],
 ];
 const chgBody = `<div class="wrap">
 ${crumb([['方法', 'method.html'], ['更新日志', null]])}
