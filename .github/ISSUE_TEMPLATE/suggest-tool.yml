@@ -1,0 +1,38 @@
+name: 推荐模型 / 工具 / 资源
+description: 想让我们收录一个模型、开源工具、教程或参考片
+title: "[推荐] "
+labels: ["suggestion"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 模型 / 供应商
+        - 渲染栈 / 工具
+        - Agent Skill
+        - 教程 / 文章
+        - 优秀作品
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 名称
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 链接
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么值得收录？
+      placeholder: 它解决什么问题、和现有条目有什么区别、有没有坑
+    validations:
+      required: true

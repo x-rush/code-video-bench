@@ -12,7 +12,7 @@
 </head><body>
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
-  <div class="nav-links"><a href="index.html" class="on">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="method.html" class="">方法</a></div>
+  <div class="nav-links"><a href="index.html" class="on">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="submit.html" class="">自测</a><a href="method.html" class="">方法</a><details class="nav-more"><summary>更多</summary><div class="nav-menu"><a href="starter.html" class="">5 分钟 Starter</a><a href="prompts.html" class="">60 题 Prompt 套件</a><a href="storyboard.html" class="">150s 分镜示例</a><a href="glossary.html" class="">术语表</a><a href="estimate.html" class="">成本 / 时间估算</a><a href="faq.html" class="">FAQ · 报错速查</a><a href="inspiration.html" class="">灵感墙</a><a href="data.html" class="">数据下载与引用</a><a href="changelog.html" class="">更新日志</a></div></details></div>
 </div></nav>
 <div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
 <div class="wrap">
@@ -54,6 +54,33 @@
 </section>
 
 <section>
+  <div class="sec-head"><h2>复跑这条</h2><span class="note">同题、同栈、同 prompt；真实跑批后这里会是实际命令</span></div>
+  <div class="code"><div class="code-h"><span>复跑命令</span><button class="copy" type="button">复制</button></div><pre># 1. 取题目 prompt（D1）
+#    prompts.html#psc-D
+# 2. 用 React / Remotion 栈，把 prompt 喂给模型
+# 3. 渲染后自测
+node bench/selfcheck.mjs out/p1-D-S2-glm-5.4-raw-1.mp4 --scenario D</pre></div>
+  <div class="code"><div class="code-h"><span>run.json（MOCK 示例）</span><button class="copy" type="button">复制</button></div><pre>{
+  &quot;run_id&quot;: &quot;p1-D-S2-glm-5.4-raw-1&quot;,
+  &quot;model&quot;: &quot;glm-5.4&quot;,
+  &quot;stack&quot;: &quot;S2&quot;,
+  &quot;scenario&quot;: &quot;D&quot;,
+  &quot;task&quot;: &quot;血压怎么量才对&quot;,
+  &quot;prompt_id&quot;: &quot;D1&quot;,
+  &quot;video&quot;: {
+    &quot;provider&quot;: &quot;bilibili&quot;,
+    &quot;id&quot;: &quot;BV_MOCK&quot;
+  },
+  &quot;cost_usd&quot;: 0.3048,
+  &quot;token&quot;: {
+    &quot;in_k&quot;: 136,
+    &quot;out_k&quot;: 26
+  }
+}</pre></div>
+  <p class="small" style="margin-top:8px">真实跑批后，run.json → video{provider,id} 会接 B站 / YouTube 播放器；这里同时会给出可复制的 prompt 与命令。</p>
+</section>
+
+<section>
   <div class="sec-head"><h2>证据文件</h2><span class="note">真实跑批后每一项都是可下载的实体文件</span></div>
   <details class="drawer" open><summary>展开全部证据（5 项）</summary>
   <div class="evbody"><div class="evidence"><div class="fn">video.mp4</div><div class="ds">B站 / YouTube 嵌入或本地文件；run.json → video{provider,id}</div></div><div class="evidence"><div class="fn">source/</div><div class="ds">模型写出的工程与一条命令重建说明</div></div><div class="evidence"><div class="fn">render.log</div><div class="ds">渲染器 stdout / stderr 全文</div></div><div class="evidence"><div class="fn">score.json</div><div class="ds">层 A/B/C/D 原始指标与 10 信号</div></div><div class="evidence"><div class="fn">run.json</div><div class="ds">prompt / 参数 / token / provider / 成本</div></div></div></details>
@@ -61,7 +88,7 @@
 </div>
 <footer><div class="wrap">
   <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
-  <div class="fl"><a href="guide.html">做一条 Code2Video</a><a href="tools.html">工具与方法论</a><a href="method.html">方法与口径</a><span>MOCK · 2026-12</span></div>
+  <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
 </div></footer>
 <button class="totop" id="totop" aria-label="回到顶部">↑</button>
 <script>

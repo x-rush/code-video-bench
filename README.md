@@ -21,11 +21,14 @@
 node bench/mock/gen.mjs          # 生成确定性 MOCK 数据
 python3 bench/mock/strips.py     # 312 张单帧 + 312 条 5 帧条 + 12 张场景封面
 python3 bench/mock/contact.py    # 26 张 12 帧 contact sheet
-node site/build.mjs              # 清旧页并生成 342 个页面
+node site/build.mjs              # 清旧页并生成 352 个页面
 cd site && python3 -m http.server 8820   # http://127.0.0.1:8820
+
+# 自测任意一条视频（R0：规格 / 静止秒 / 帧差 / 死帧）
+node bench/selfcheck.mjs my-video.mp4 --scenario H
 ```
 
-**5 个入口**：
+**主入口**：
 
 - `index.html` —— **排行榜**：暖墨 + 琥珀的编辑式页面；左上衬线大标题、右上「本场景领先」实时卡、三步读法；按外部热度切换 12 个场景；13 个模型可排序列（加权分 ±CI、审美、exec、合格率、$/合格片、$/条、迭代、耗时）；点行展开看两栈成片与 10 信号分项；右栏价格×交付象限与场景热度。深链 `?s=H&m=gpt-6.3-astra`。
 - `scenarios.html` → `scenario-A..L.html` —— **场景页**：热度依据、四格权重条、26 条片子并排、参考排名、失败模式。
@@ -34,6 +37,17 @@ cd site && python3 -m http.server 8820   # http://127.0.0.1:8820
 - `guide.html` —— **教程**：从 0 到 1 做一条 Code2Video（选题 / 六段 beat / 视觉语法 / 提示词 / 自检 10 条 / 常见翻车）。
 - `tools.html` —— **开源工具与方法论**：渲染栈 · Agent 技能 · 学术基准（12 个条目，star 与许可实时读取）＋许可与坑。
 - `method.html` —— 口径、锚点、权重、证伪关卡、保真度、局限。
+- `starter.html` + `starter/` —— **5 分钟 Starter**：真实可跑的 45 秒工程（`index.html` + GSAP，渲染约 26 秒），含下载 zip、4 条命令、六段拆解、三条上手路径与报错速查。
+- `prompts.html` + `bench/config/prompts.json` —— **60 题 Prompt 套件**：12 场景 × 5 题（钩子 / 必须讲清 / 观感参考 / 时长），每题可一键复制完整 prompt。
+- `submit.html` + `bench/selfcheck.mjs` —— **自测与提交**：本地 R0 体检（规格 / 静止秒 / 死帧 / 黑屏）＋ GitHub issue 模板提交作品。
+- `glossary.html` —— **术语表**：30 秒读懂一行榜单 + 30 个词条。
+- `storyboard.html` —— **150s 分镜示例**：《傅里叶变换》17 镜逐镜分镜（时间 / 画面 / 中英字幕 / 运动 / 声音）。
+- `faq.html` —— FAQ 与报错速查（字体、FFmpeg、black screen、tween 重叠、许可等）。
+- `inspiration.html` —— **灵感墙**：拆片方法 + 7 条真实外部参考 + 站内示例。
+- `data.html` —— 数据下载（runs.json / runs.csv / prompts.json…）＋字段速查＋BibTeX 引用。
+- `changelog.html` —— 更新日志、路线图、已知问题。
+- `estimate.html` —— **成本 / 时间估算器**：选模型 + token 量 → 单条/总成本、预计挂钟时间。
+- `scenario-*` 页加了本场景 5 道题；`run-*` 页加了可复制的复跑命令与 run.json 示例；首页加了「我要做一条 / 缺个题 / 做完了 / 只想看片」四条分流。
 
 `docs/screenshots/` 有当前页面截图。**MOCK 横幅**在每页顶部，真实跑批后替换 `site/data/*.json` 与 `assets/` 即可，页面代码不变。
 
@@ -46,13 +60,19 @@ cd site && python3 -m http.server 8820   # http://127.0.0.1:8820
 | `bench/config/scoring.json` | 10 信号、1/3/5 锚点、场景权重、合格线、校验阈值（唯一真源） |
 | `bench/config/tools.json` | 工具页数据：三组 12 个开源项目、star、许可、安装命令、注意事项 |
 | `bench/providers.yml` | DSH ACP 补丁：内置 Agent Plan（DeepSeek/Kimi）+ OpenRouter（其余 11） |
+| `bench/config/prompts.json` | 60 道题 + 系统提示 + 任务模板（Prompt 套件的唯一真源） |
+| `bench/selfcheck.mjs` | R0 自测脚本：ffprobe 规格 + 2fps 帧差（静止秒 / 死帧 / 黑屏） |
 | `bench/fidelity.mjs` | 保真度探针；`--free` 校验在架与报价（已通过 11/11） |
+| `starter/` | 可运行的 45 秒 HyperFrames 工程（`index.html` / `package.json` / `README.md`） |
+| `.github/ISSUE_TEMPLATE/` | 作品提交 / 推荐工具的表单模板 |
 
 ## 现状
 
-- **P0 尚未开跑**：站点全部为 MOCK 数据，用于评审 UI 与口径。
+- **P0 尚未开跑**：榜单与场景分数仍为 MOCK 数据，用于评审 UI 与口径。
 - 已花钱：0（只用免费接口校验了 OpenRouter 在架与价格）。
+- 已新增并实测：Starter 45 秒成片（HyperFrames 0.10.43，渲染 25.9s，check 0 error，自测层 A/B 通过）、60 题、R0 自测脚本、提交入口与全部 P1/P2 页面。
 - 下一步：P0 冒烟 8 条（4 模型 × 2 栈 × A 首题，约 $5.6），需 OpenRouter key + 少量充值。
+- 部署：GitHub Pages（`https://x-rush.github.io/code-video-bench/`），自定义子域名 `code2video.x-rush.ai`；见 [docs/07-部署.md](docs/07-部署.md)。
 - 视频托管：B站 / YouTube，`run.json` 带 `video{provider,id}`，iframe 懒加载（见 06）。
 
 MIT

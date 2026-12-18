@@ -1,0 +1,1090 @@
+{
+ "schema_version": 1,
+ "note": "60 道题的题面与提示词要点。task prompt 见 guide.html / docs/03。",
+ "count": 60,
+ "tasks": [
+  {
+   "id": "A1",
+   "scenario": "A",
+   "scenarioName": "知识科普",
+   "duration": 150,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "公式推演 + 抽象→具象",
+   "heatRank": 1,
+   "title": "傅里叶变换：为什么方波能拆成正弦",
+   "hook": "一段看起来“方方正正”的信号，为什么能拆成一堆平滑的正弦波？",
+   "must_cover": [
+    "任何周期信号都能写成正弦波之和",
+    "方波由奇次谐波叠加，越叠越接近方波",
+    "高频分量决定“棱角”，低频分量决定“轮廓”"
+   ],
+   "ref_desc": "像黑板上推演一支正在自己画出来的公式，安静但有推进感"
+  },
+  {
+   "id": "A2",
+   "scenario": "A",
+   "scenarioName": "知识科普",
+   "duration": 150,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "公式推演 + 抽象→具象",
+   "heatRank": 1,
+   "title": "信息熵：为什么压缩有极限",
+   "hook": "同一句话，为什么有的文件能压到 10%，有的怎么压都压不动？",
+   "must_cover": [
+    "熵是“不确定性”的度量",
+    "越随机，熵越高，可压缩空间越小",
+    "无损压缩的下界由熵决定"
+   ],
+   "ref_desc": "像看一台机器把文字拆成概率，冷、准、有秩序"
+  },
+  {
+   "id": "A3",
+   "scenario": "A",
+   "scenarioName": "知识科普",
+   "duration": 150,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "公式推演 + 抽象→具象",
+   "heatRank": 1,
+   "title": "引力透镜：光为什么会被弯",
+   "hook": "光没有质量，为什么经过星系会拐弯，还把自己变成了一圈？",
+   "must_cover": [
+    "质量弯曲时空，光沿弯曲时空走",
+    "前景质量把背景星系成像成弧/环",
+    "强透镜与弱透镜的区别"
+   ],
+   "ref_desc": "像在深空里看物理过程被慢放，尺度感要压住人"
+  },
+  {
+   "id": "A4",
+   "scenario": "A",
+   "scenarioName": "知识科普",
+   "duration": 150,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "公式推演 + 抽象→具象",
+   "heatRank": 1,
+   "title": "细胞有丝分裂：一个细胞怎么变成两个",
+   "hook": "你身体里每秒都在发生的事，为什么精确到几乎不出错？",
+   "must_cover": [
+    "间期复制 DNA，分裂期一分为二",
+    "纺锤体牵引染色体的过程",
+    "检查点机制如何保证正确率"
+   ],
+   "ref_desc": "像显微镜下的结构在呼吸，有机、不机械"
+  },
+  {
+   "id": "A5",
+   "scenario": "A",
+   "scenarioName": "知识科普",
+   "duration": 150,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "公式推演 + 抽象→具象",
+   "heatRank": 1,
+   "title": "活字印刷：一个字怎么被排一千遍",
+   "hook": "古腾堡之前，一本书要抄几个月；之后为什么能“复制”？",
+   "must_cover": [
+    "泥活字/木活字/金属活字的三次演进",
+    "排版、上墨、压印的流程",
+    "可重复使用的“字”才是关键"
+   ],
+   "ref_desc": "像翻开一本旧书，纸、墨、印章的质感要出来"
+  },
+  {
+   "id": "B1",
+   "scenario": "B",
+   "scenarioName": "AI / 科技原理",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "数据流 + 层级结构",
+   "heatRank": 5,
+   "title": "大模型如何预测下一个字",
+   "hook": "ChatGPT 看起来在“思考”，其实只做一件事：猜下一个 token。",
+   "must_cover": [
+    "token 化与概率分布",
+    "自回归生成：每次取一个 token 再接回去",
+    "温度与采样决定“像不像人”"
+   ],
+   "ref_desc": "像看一台机器内部的数据流，冷、准、有秩序"
+  },
+  {
+   "id": "B2",
+   "scenario": "B",
+   "scenarioName": "AI / 科技原理",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "数据流 + 层级结构",
+   "heatRank": 5,
+   "title": "扩散模型如何生成图像",
+   "hook": "为什么从一张纯噪声开始，能“洗”出一张猫的照片？",
+   "must_cover": [
+    "前向加噪 → 反向去噪",
+    "每一步只预测一点点噪声",
+    "条件引导如何让结果“听话”"
+   ],
+   "ref_desc": "像一张被慢慢擦亮的雾面玻璃，从混沌到清晰"
+  },
+  {
+   "id": "B3",
+   "scenario": "B",
+   "scenarioName": "AI / 科技原理",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "数据流 + 层级结构",
+   "heatRank": 5,
+   "title": "推荐算法为什么懂你",
+   "hook": "你只点了一下，它为什么能推出一整屏你爱看的？",
+   "must_cover": [
+    "协同过滤：相似的人喜欢相似的东西",
+    "特征与嵌入：把行为变成向量",
+    "探索与利用：为什么偶尔给你推“意外”"
+   ],
+   "ref_desc": "像一张不断重排的棋盘，线索在你点击时亮起"
+  },
+  {
+   "id": "B4",
+   "scenario": "B",
+   "scenarioName": "AI / 科技原理",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "数据流 + 层级结构",
+   "heatRank": 5,
+   "title": "GPU 与并行计算",
+   "hook": "CPU 是博士，GPU 是 1000 个小学生，为什么算图反而更快？",
+   "must_cover": [
+    "矩阵运算占图像/AI 计算的大头",
+    "SIMT：同一指令作用于大量数据",
+    "显存带宽才是真正的瓶颈"
+   ],
+   "ref_desc": "像一条有上千条传送带的工厂，同时开工"
+  },
+  {
+   "id": "B5",
+   "scenario": "B",
+   "scenarioName": "AI / 科技原理",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "数据流 + 层级结构",
+   "heatRank": 5,
+   "title": "端到端自动驾驶感知",
+   "hook": "车没有眼睛，它怎么“看见”这个世界？",
+   "must_cover": [
+    "摄像头/雷达/激光雷达各自看到什么",
+    "BEV 鸟瞰图与多传感器融合",
+    "端到端学习：从像素到方向盘"
+   ],
+   "ref_desc": "像从高空看车流，轨迹线一层层浮现"
+  },
+  {
+   "id": "C1",
+   "scenario": "C",
+   "scenarioName": "金融理财科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "数字对比 + 曲线生长",
+   "heatRank": 4,
+   "title": "复利：为什么 7% 能翻倍",
+   "hook": "72 法则：为什么 7% 的年化收益，大约 10 年就能翻倍？",
+   "must_cover": [
+    "复利公式与 72 法则",
+    "时间比收益率更重要",
+    "手续费和通胀会吃掉多少"
+   ],
+   "ref_desc": "像一张会自己生长的图表，数字对比有冲击力"
+  },
+  {
+   "id": "C2",
+   "scenario": "C",
+   "scenarioName": "金融理财科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "数字对比 + 曲线生长",
+   "heatRank": 4,
+   "title": "通胀：钱是怎么变少的",
+   "hook": "你的钱没有丢，只是买到的东西变少了。",
+   "must_cover": [
+    "通胀的测量：CPI 篮子",
+    "名义收益 vs 实际收益",
+    "现金为什么不是“安全资产”"
+   ],
+   "ref_desc": "像一张被慢慢抽走厚度的钞票，冷静、不煽情"
+  },
+  {
+   "id": "C3",
+   "scenario": "C",
+   "scenarioName": "金融理财科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "数字对比 + 曲线生长",
+   "heatRank": 4,
+   "title": "定投：为什么波动反而有利",
+   "hook": "同样赚 10%，为什么定投的人成本更低？",
+   "must_cover": [
+    "定期定额的买入成本平均效应",
+    "波动摊平成本的条件",
+    "定投不是“稳赚”的边界"
+   ],
+   "ref_desc": "像一条曲线在上下振荡中慢慢抬高"
+  },
+  {
+   "id": "C4",
+   "scenario": "C",
+   "scenarioName": "金融理财科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "数字对比 + 曲线生长",
+   "heatRank": 4,
+   "title": "风险与收益：为什么高收益一定高风险",
+   "hook": "如果有人说“保本 15%”，他一定在骗你——为什么？",
+   "must_cover": [
+    "风险溢价：高收益是对承担风险的补偿",
+    "无风险利率是地板",
+    "分散化只能消掉非系统性风险"
+   ],
+   "ref_desc": "像一架天平，收益与风险在两端彼此牵引"
+  },
+  {
+   "id": "C5",
+   "scenario": "C",
+   "scenarioName": "金融理财科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "数字对比 + 曲线生长",
+   "heatRank": 4,
+   "title": "资产配置：为什么别把鸡蛋放一个篮子",
+   "hook": "股票、债券、黄金同时下跌，你该怎么办？",
+   "must_cover": [
+    "相关性比单个资产收益更重要",
+    "股债跷跷板失效的时刻",
+    "再平衡如何控制风险"
+   ],
+   "ref_desc": "像一张三维的风险/收益/相关性地图"
+  },
+  {
+   "id": "D1",
+   "scenario": "D",
+   "scenarioName": "健康医学科普",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "人体示意 + 步骤卡",
+   "heatRank": 3,
+   "title": "血压怎么量才对",
+   "hook": "在家量 145/90，去医院量 130/80——到底哪个是真的？",
+   "must_cover": [
+    "测量前 5 分钟静坐、袖带与心脏同高",
+    "家庭血压阈值与诊室不同",
+    "白大衣高血压与隐匿性高血压"
+   ],
+   "ref_desc": "像医学图解从纸面浮起来，清楚、不吓人"
+  },
+  {
+   "id": "D2",
+   "scenario": "D",
+   "scenarioName": "健康医学科普",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "人体示意 + 步骤卡",
+   "heatRank": 3,
+   "title": "抗生素为什么不能乱吃",
+   "hook": "感冒吃抗生素，为什么不仅没用，还可能害了你？",
+   "must_cover": [
+    "病毒与细菌的区别",
+    "抗生素只能杀细菌",
+    "耐药性是怎么被“筛”出来的"
+   ],
+   "ref_desc": "像一种药片在显微镜下被慢慢溶解、标记"
+  },
+  {
+   "id": "D3",
+   "scenario": "D",
+   "scenarioName": "健康医学科普",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "人体示意 + 步骤卡",
+   "heatRank": 3,
+   "title": "体检三项指标怎么看",
+   "hook": "转氨酶、尿酸、TSH——单项箭头就代表生病吗？",
+   "must_cover": [
+    "参考区间的含义与波动",
+    "指标之间的关联（如肝酶与脂肪肝）",
+    "什么时候需要复查"
+   ],
+   "ref_desc": "像一张体检报告单被逐项点亮、解释"
+  },
+  {
+   "id": "D4",
+   "scenario": "D",
+   "scenarioName": "健康医学科普",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "人体示意 + 步骤卡",
+   "heatRank": 3,
+   "title": "睡眠周期：为什么睡 8 小时还是困",
+   "hook": "睡够 8 小时却更累？醒来时你正处在周期中间。",
+   "must_cover": [
+    "NREM 与 REM 的循环",
+    "90 分钟周期的意义",
+    "为什么周末补觉反而更乱"
+   ],
+   "ref_desc": "像一圈在深夜里缓慢旋转的脑电波"
+  },
+  {
+   "id": "D5",
+   "scenario": "D",
+   "scenarioName": "健康医学科普",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "人体示意 + 步骤卡",
+   "heatRank": 3,
+   "title": "疫苗如何起作用",
+   "hook": "打进去的不是病毒，为什么能让你“提前练习”免疫？",
+   "must_cover": [
+    "抗原呈递与免疫记忆",
+    "灭活/减毒/mRNA 三种路线",
+    "群体免疫的门槛"
+   ],
+   "ref_desc": "像一张信息被提前存入记忆卡，安静而精确"
+  },
+  {
+   "id": "E1",
+   "scenario": "E",
+   "scenarioName": "法律普法",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 条文层级",
+   "heatRank": 12,
+   "title": "劳动仲裁流程：被裁了怎么办",
+   "hook": "被公司辞退，第一步该做什么才不亏？",
+   "must_cover": [
+    "固定证据：合同、工资、聊天记录",
+    "仲裁时效与管辖",
+    "申请→受理→开庭→裁决的流程"
+   ],
+   "ref_desc": "像一条条规矩被摆成路径图，冷静、可执行"
+  },
+  {
+   "id": "E2",
+   "scenario": "E",
+   "scenarioName": "法律普法",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 条文层级",
+   "heatRank": 12,
+   "title": "租房押金维权：房东不退怎么办",
+   "hook": "退租时房东说“墙面有划痕”，押金就不退了？",
+   "must_cover": [
+    "押金条款与举证责任",
+    "验房清单与拍照留证",
+    "协商、投诉、调解、诉讼的次序"
+   ],
+   "ref_desc": "像一张租房合同被逐条拆解，重点被荧光笔圈出"
+  },
+  {
+   "id": "E3",
+   "scenario": "E",
+   "scenarioName": "法律普法",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 条文层级",
+   "heatRank": 12,
+   "title": "网络诈骗报案：被骗后 30 分钟做什么",
+   "hook": "钱已经转出去了，每一分钟都在决定能不能追回。",
+   "must_cover": [
+    "立即拨打 110 / 96110 并联系银行",
+    "保存转账记录、聊天记录",
+    "冻结止付与刑事立案的衔接"
+   ],
+   "ref_desc": "像一条倒计时时间轴，动作一个个亮起"
+  },
+  {
+   "id": "E4",
+   "scenario": "E",
+   "scenarioName": "法律普法",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 条文层级",
+   "heatRank": 12,
+   "title": "遗嘱与继承顺序：没有遗嘱会怎样",
+   "hook": "不写遗嘱，你的财产会按法律分给谁？",
+   "must_cover": [
+    "法定继承顺序与份额",
+    "遗嘱的六种形式与有效要件",
+    "遗嘱与遗赠的区别"
+   ],
+   "ref_desc": "像一棵家族树被逐支点亮，份额清晰可见"
+  },
+  {
+   "id": "E5",
+   "scenario": "E",
+   "scenarioName": "法律普法",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 条文层级",
+   "heatRank": 12,
+   "title": "交通事故处理流程：撞车后先做什么",
+   "hook": "小剐蹭要不要挪车？什么时候必须等交警？",
+   "must_cover": [
+    "先拍照、设警示、再挪车",
+    "哪些情形必须保护现场",
+    "保险报案与责任认定书"
+   ],
+   "ref_desc": "像一张现场示意图，流程箭头一条条展开"
+  },
+  {
+   "id": "F1",
+   "scenario": "F",
+   "scenarioName": "教育升学规划",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "路径分支 + 分数轴",
+   "heatRank": 7,
+   "title": "志愿填报梯度：冲稳保怎么排",
+   "hook": "平行志愿不是“分数优先”那么简单，为什么有人滑档？",
+   "must_cover": [
+    "平行志愿的投档规则",
+    "冲稳保的梯度与位次换算",
+    "退档的常见原因"
+   ],
+   "ref_desc": "像一张正在铺开的升学路径图，密但不乱"
+  },
+  {
+   "id": "F2",
+   "scenario": "F",
+   "scenarioName": "教育升学规划",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "路径分支 + 分数轴",
+   "heatRank": 7,
+   "title": "考研时间线",
+   "hook": "从决定考研到上考场，一共要走完多少个节点？",
+   "must_cover": [
+    "择校与专业、报名与确认",
+    "初试科目与时间安排",
+    "复试、调剂与录取"
+   ],
+   "ref_desc": "像一条长隧道里的亮度变化，节点清晰"
+  },
+  {
+   "id": "F3",
+   "scenario": "F",
+   "scenarioName": "教育升学规划",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "路径分支 + 分数轴",
+   "heatRank": 7,
+   "title": "保研与留学对比",
+   "hook": "两条路，成本、时间和风险差在哪里？",
+   "must_cover": [
+    "保研的硬门槛（绩点、科研、英语）",
+    "留学的费用与签证",
+    "两条路的“沉没成本”"
+   ],
+   "ref_desc": "像两条并行轨道在关键节点分岔"
+  },
+  {
+   "id": "F4",
+   "scenario": "F",
+   "scenarioName": "教育升学规划",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "路径分支 + 分数轴",
+   "heatRank": 7,
+   "title": "学科竞赛路径",
+   "hook": "从校级到省赛到国赛，要打多久、练什么？",
+   "must_cover": [
+    "五大学科竞赛的赛制",
+    "竞赛与升学的真实关系",
+    "最小可行备赛路径"
+   ],
+   "ref_desc": "像一张爬塔地图，层级与关卡一一标出"
+  },
+  {
+   "id": "F5",
+   "scenario": "F",
+   "scenarioName": "教育升学规划",
+   "duration": 90,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "路径分支 + 分数轴",
+   "heatRank": 7,
+   "title": "职业教育与就业",
+   "hook": "不读本科就没有好工作吗？",
+   "must_cover": [
+    "职业教育路径与技能证书",
+    "就业市场的真实需求",
+    "学历与技能的边际收益"
+   ],
+   "ref_desc": "像一张横纵交错的就业地图"
+  },
+  {
+   "id": "G1",
+   "scenario": "G",
+   "scenarioName": "教学微课",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "分步推导 + 实验示意",
+   "heatRank": 10,
+   "title": "浮力原理（初中）",
+   "hook": "木块浮在水上、石头沉下去——浮力到底由什么决定？",
+   "must_cover": [
+    "F浮=ρ液gV排",
+    "浮力与排开液体的体积有关",
+    "漂浮、悬浮、沉底三种状态"
+   ],
+   "ref_desc": "像一支粉笔在黑板上一步步推完一道题"
+  },
+  {
+   "id": "G2",
+   "scenario": "G",
+   "scenarioName": "教学微课",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "分步推导 + 实验示意",
+   "heatRank": 10,
+   "title": "光合作用（高中）",
+   "hook": "植物把光变成糖，中间到底经历了什么？",
+   "must_cover": [
+    "光反应与暗反应",
+    "ATP/NADPH 的作用",
+    "影响光合速率的因素"
+   ],
+   "ref_desc": "像一座工厂的两条产线同时开工"
+  },
+  {
+   "id": "G3",
+   "scenario": "G",
+   "scenarioName": "教学微课",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "分步推导 + 实验示意",
+   "heatRank": 10,
+   "title": "傅里叶（大学）",
+   "hook": "为什么时域里看不懂的波形，换个域就一目了然？",
+   "must_cover": [
+    "傅里叶级数到变换",
+    "频率、相位与幅度",
+    "卷积定理"
+   ],
+   "ref_desc": "像一条波被一层层拆成频率条，精准而克制"
+  },
+  {
+   "id": "G4",
+   "scenario": "G",
+   "scenarioName": "教学微课",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "分步推导 + 实验示意",
+   "heatRank": 10,
+   "title": "信息安全（企业培训）",
+   "hook": "密码很长了，为什么还是会被钓鱼？",
+   "must_cover": [
+    "密码、双因素、钓鱼与社工",
+    "最小权限与零信任",
+    "事件响应三步"
+   ],
+   "ref_desc": "像一道门被逐层保护，防线一层层亮起"
+  },
+  {
+   "id": "G5",
+   "scenario": "G",
+   "scenarioName": "教学微课",
+   "duration": 120,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "分步推导 + 实验示意",
+   "heatRank": 10,
+   "title": "决策树与过拟合（AI 入门）",
+   "hook": "一棵树越分越细，训练集 100% 正确，为什么测试集一塌糊涂？",
+   "must_cover": [
+    "决策树的分裂与纯度",
+    "过拟合：记住噪声",
+    "剪枝与交叉验证"
+   ],
+   "ref_desc": "像一棵树的分枝被一层层剪开，露出关键节点"
+  },
+  {
+   "id": "H1",
+   "scenario": "H",
+   "scenarioName": "营销广告",
+   "duration": 45,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "钩子 + 卖点节奏 + CTA",
+   "heatRank": 2,
+   "title": "NOVA 耳机新品悬念",
+   "hook": "未知的新品，如何让人主动留下来看？",
+   "must_cover": [
+    "0–3s 制造悬念（“世界太吵”）",
+    "环境噪音 85 dB 与降噪 42 dB 的对比",
+    "卖点：通透模式 / 对话不摘 / 自适应",
+    "CTA：3 月 8 日开售"
+   ],
+   "ref_desc": "前 3 秒就要让人停下滑动，节奏像鼓点"
+  },
+  {
+   "id": "H2",
+   "scenario": "H",
+   "scenarioName": "营销广告",
+   "duration": 45,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "钩子 + 卖点节奏 + CTA",
+   "heatRank": 2,
+   "title": "「清露」气泡水三大卖点",
+   "hook": "一瓶气泡水，凭什么值 8 块钱？",
+   "must_cover": [
+    "0 糖 0 卡",
+    "真实果汁 + 细泡口感",
+    "三个场景：加班、健身、聚会"
+   ],
+   "ref_desc": "清爽、留白、气泡上升的节奏感"
+  },
+  {
+   "id": "H3",
+   "scenario": "H",
+   "scenarioName": "营销广告",
+   "duration": 45,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "钩子 + 卖点节奏 + CTA",
+   "heatRank": 2,
+   "title": "「栈云」SaaS 功能演示",
+   "hook": "一个后台，如何让人 30 秒看懂它解决什么问题？",
+   "must_cover": [
+    "问题：手工表格慢且易错",
+    "演示：三个核心动作",
+    "结果：时间从 2 小时到 10 分钟"
+   ],
+   "ref_desc": "像在屏幕上完成一次干净利落的操作"
+  },
+  {
+   "id": "H4",
+   "scenario": "H",
+   "scenarioName": "营销广告",
+   "duration": 45,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "钩子 + 卖点节奏 + CTA",
+   "heatRank": 2,
+   "title": "限时促销快闪",
+   "hook": "倒计时 3 小时，怎么让人立刻下单？",
+   "must_cover": [
+    "限时折扣与库存数字",
+    "三档套餐对比",
+    "一键领取与倒计时"
+   ],
+   "ref_desc": "高密度、强节奏、红与金"
+  },
+  {
+   "id": "H5",
+   "scenario": "H",
+   "scenarioName": "营销广告",
+   "duration": 45,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "钩子 + 卖点节奏 + CTA",
+   "heatRank": 2,
+   "title": "「拾光」咖啡品牌故事",
+   "hook": "不是最好喝的咖啡，为什么让人记住？",
+   "must_cover": [
+    "产地与烘焙",
+    "一个人、一段日常",
+    "“慢下来”的品牌主张"
+   ],
+   "ref_desc": "暖色调、颗粒感、呼吸感"
+  },
+  {
+   "id": "I1",
+   "scenario": "I",
+   "scenarioName": "数码评测对比",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "参数条 + 对比卡",
+   "heatRank": 11,
+   "title": "三款旗舰影像对比",
+   "hook": "同样是 1 英寸，为什么夜景差这么多？",
+   "must_cover": [
+    "主摄传感器与光圈",
+    "计算摄影的差异",
+    "实拍样张对比"
+   ],
+   "ref_desc": "像一场参数对撞，差距一眼能看见"
+  },
+  {
+   "id": "I2",
+   "scenario": "I",
+   "scenarioName": "数码评测对比",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "参数条 + 对比卡",
+   "heatRank": 11,
+   "title": "笔记本续航横评",
+   "hook": "标称 20 小时，实际 8 小时——差在哪？",
+   "must_cover": [
+    "亮屏亮度、负载与刷新率",
+    "视频播放 vs 办公负载",
+    "电池容量与能效比"
+   ],
+   "ref_desc": "像一块电池被逐项拆解，续航条此消彼长"
+  },
+  {
+   "id": "I3",
+   "scenario": "I",
+   "scenarioName": "数码评测对比",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "参数条 + 对比卡",
+   "heatRank": 11,
+   "title": "耳机降噪实测",
+   "hook": "同一节车厢，三款耳机分别剩多少 dB？",
+   "must_cover": [
+    "降噪频段：低频 vs 人声",
+    "佩戴密封性",
+    "通透模式的取舍"
+   ],
+   "ref_desc": "像在声波谱上划线，谁降得更多一目了然"
+  },
+  {
+   "id": "I4",
+   "scenario": "I",
+   "scenarioName": "数码评测对比",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "参数条 + 对比卡",
+   "heatRank": 11,
+   "title": "充电功率对比",
+   "hook": "120W 一定比 65W 快吗？",
+   "must_cover": [
+    "峰值功率 vs 持续功率",
+    "电池容量与温控",
+    "从 0 到 100% 的曲线"
+   ],
+   "ref_desc": "像一组充电曲线叠在一起赛跑"
+  },
+  {
+   "id": "I5",
+   "scenario": "I",
+   "scenarioName": "数码评测对比",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "参数条 + 对比卡",
+   "heatRank": 11,
+   "title": "相机对焦速度",
+   "hook": "暗光下，谁先对上焦？",
+   "must_cover": [
+    "反差对焦 vs 相位对焦",
+    "暗光对焦的物理限制",
+    "实测快门延迟"
+   ],
+   "ref_desc": "像一组秒表同时按下，先把焦点锁住"
+  },
+  {
+   "id": "J1",
+   "scenario": "J",
+   "scenarioName": "数据新闻财报",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "趋势线 + 榜单",
+   "heatRank": 8,
+   "title": "十年 GDP 趋势",
+   "hook": "十年增长，为什么体感不一样？",
+   "must_cover": [
+    "总量与人均的区别",
+    "名义 vs 实际增速",
+    "分产业的结构变化"
+   ],
+   "ref_desc": "像一张正在自己说话的图表"
+  },
+  {
+   "id": "J2",
+   "scenario": "J",
+   "scenarioName": "数据新闻财报",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "趋势线 + 榜单",
+   "heatRank": 8,
+   "title": "城市人口流入",
+   "hook": "人都去了哪里？",
+   "must_cover": [
+    "一线/新一线/县域的流向",
+    "人口流动与产业",
+    "老龄化与出生率"
+   ],
+   "ref_desc": "像一张中国地图上亮起又暗下的灯"
+  },
+  {
+   "id": "J3",
+   "scenario": "J",
+   "scenarioName": "数据新闻财报",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "趋势线 + 榜单",
+   "heatRank": 8,
+   "title": "行业营收占比",
+   "hook": "钱都流向了哪些行业？",
+   "must_cover": [
+    "行业营收与利润占比",
+    "集中度与头部公司",
+    "周期行业的起伏"
+   ],
+   "ref_desc": "像一组占比块在互相挤压重组"
+  },
+  {
+   "id": "J4",
+   "scenario": "J",
+   "scenarioName": "数据新闻财报",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "趋势线 + 榜单",
+   "heatRank": 8,
+   "title": "事件时间轴",
+   "hook": "一场危机，如何在 72 小时内传遍市场？",
+   "must_cover": [
+    "事件节点与传导链",
+    "市场反应的先后顺序",
+    "监管与政策介入"
+   ],
+   "ref_desc": "像一条时间轴上的火点逐步蔓延"
+  },
+  {
+   "id": "J5",
+   "scenario": "J",
+   "scenarioName": "数据新闻财报",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "趋势线 + 榜单",
+   "heatRank": 8,
+   "title": "上市公司三张表",
+   "hook": "三张表，怎么看出公司是真赚钱还是假赚钱？",
+   "must_cover": [
+    "利润表：赚了多少",
+    "资产负债表：家底多厚",
+    "现金流量表：钱去哪了"
+   ],
+   "ref_desc": "像三块账本被逐行展开、相互印证"
+  },
+  {
+   "id": "K1",
+   "scenario": "K",
+   "scenarioName": "政务公共科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 大字警示",
+   "heatRank": 6,
+   "title": "反诈预警：三步识破",
+   "hook": "AI 换脸、冒充客服、刷单返利——怎么一眼识破？",
+   "must_cover": [
+    "三个高发骗局的共同结构",
+    "“先给钱、再要钱”一律警惕",
+    "96110 与转账前的 1 分钟"
+   ],
+   "ref_desc": "像一个窗口在耐心解释规则，字要大、要稳"
+  },
+  {
+   "id": "K2",
+   "scenario": "K",
+   "scenarioName": "政务公共科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 大字警示",
+   "heatRank": 6,
+   "title": "消防逃生",
+   "hook": "起火后 3 分钟，正确动作是什么？",
+   "must_cover": [
+    "判断火源与烟气方向",
+    "低姿、捂鼻、不乘电梯",
+    "关门防烟与报警顺序"
+   ],
+   "ref_desc": "像一张楼层示意图，绿色箭头亮起"
+  },
+  {
+   "id": "K3",
+   "scenario": "K",
+   "scenarioName": "政务公共科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 大字警示",
+   "heatRank": 6,
+   "title": "垃圾分类",
+   "hook": "一只奶茶杯，应该怎么分？",
+   "must_cover": [
+    "四分类标准",
+    "常见物品的归属",
+    "投放时间与地点"
+   ],
+   "ref_desc": "像四个桶被逐项标色，物品归位"
+  },
+  {
+   "id": "K4",
+   "scenario": "K",
+   "scenarioName": "政务公共科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 大字警示",
+   "heatRank": 6,
+   "title": "医保报销流程",
+   "hook": "住院花了 3 万，最后能报多少？",
+   "must_cover": [
+    "起付线、封顶线与报销比例",
+    "目录内 vs 目录外",
+    "异地就医备案"
+   ],
+   "ref_desc": "像一张报销单被逐行填写、金额累积"
+  },
+  {
+   "id": "K5",
+   "scenario": "K",
+   "scenarioName": "政务公共科普",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": true,
+   "grammar": "流程图 + 大字警示",
+   "heatRank": 6,
+   "title": "文旅推荐",
+   "hook": "周末两天，去哪玩不踩坑？",
+   "must_cover": [
+    "三个路线与时长",
+    "交通与预算",
+    "避坑：旺季与预约"
+   ],
+   "ref_desc": "像一张手绘地图，路线随点展开"
+  },
+  {
+   "id": "L1",
+   "scenario": "L",
+   "scenarioName": "母婴育儿启蒙",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "步骤卡 + 时间表",
+   "heatRank": 9,
+   "title": "辅食添加顺序",
+   "hook": "宝宝的第一口辅食，先加什么？",
+   "must_cover": [
+    "6 月龄起、由少到多",
+    "一次只加一种，观察 3 天",
+    "铁与过敏原的关系"
+   ],
+   "ref_desc": "像一张贴在冰箱上的步骤卡，温和、能照做"
+  },
+  {
+   "id": "L2",
+   "scenario": "L",
+   "scenarioName": "母婴育儿启蒙",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "步骤卡 + 时间表",
+   "heatRank": 9,
+   "title": "婴儿睡眠周期",
+   "hook": "为什么宝宝总是“一放就醒”？",
+   "must_cover": [
+    "婴儿睡眠周期比成人短",
+    "深浅睡眠转换点",
+    "接觉与睡前程序"
+   ],
+   "ref_desc": "像一条温柔的波浪线，起伏缓慢"
+  },
+  {
+   "id": "L3",
+   "scenario": "L",
+   "scenarioName": "母婴育儿启蒙",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "步骤卡 + 时间表",
+   "heatRank": 9,
+   "title": "疫苗接种时间表",
+   "hook": "从出生到 6 岁，一共要接种多少针？",
+   "must_cover": [
+    "一类疫苗与二类疫苗",
+    "接种时间表",
+    "接种后反应的正确处理"
+   ],
+   "ref_desc": "像一条时间轴，一针一个小圆点"
+  },
+  {
+   "id": "L4",
+   "scenario": "L",
+   "scenarioName": "母婴育儿启蒙",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "步骤卡 + 时间表",
+   "heatRank": 9,
+   "title": "幼儿识字启蒙",
+   "hook": "2 岁识字会不会太早？",
+   "must_cover": [
+    "敏感期与兴趣信号",
+    "从图画到字形",
+    "每天 5 分钟的游戏化"
+   ],
+   "ref_desc": "像一张张字卡被翻开，节奏轻柔"
+  },
+  {
+   "id": "L5",
+   "scenario": "L",
+   "scenarioName": "母婴育儿启蒙",
+   "duration": 60,
+   "aspect": "16:9",
+   "regulated": false,
+   "grammar": "步骤卡 + 时间表",
+   "heatRank": 9,
+   "title": "感统训练小游戏",
+   "hook": "家里也能做的感统训练，玩什么？",
+   "must_cover": [
+    "前庭、本体、触觉三类",
+    "3 个居家小游戏",
+    "每次多久、频率多少"
+   ],
+   "ref_desc": "像几张家庭游戏卡，配简笔示意图"
+  }
+ ],
+ "system_prompt": "你是一名视频工程师。你只能通过写代码来产出视频：不得调用任何视频生成模型、不得下载现成素材、不得使用剪辑软件。所有画面必须由你的代码逐帧渲染出来。\n\n【交付契约】全部满足才算成功：\n1. 在当前工作目录产出完整、可从零重建的源工程；\n2. 用工程自带的渲染命令，产出一条 MP4；\n3. 写 script.md：六段叙事弧（钩子/锚点/机制/转折/落点/引用）逐段文案与时间点；\n4. 写 README.md：把“一条命令重建”的命令原样写进去。\n\n【硬指标】\n- 1920x1080，30fps，时长 {{duration_s}} 秒 ±3 秒\n- 画面必须持续运动：不允许出现连续超过 1.5 秒的静止画面\n- 无旁白；中英双语字幕，且字幕必须由代码渲染进画面本身\n- 深色底（近似 #0A0A1E），主色不超过 3 种\n\n【工作方式】\n- 每写完一版必须自己渲染一次，并检查：是否黑屏/纯色、是否超时、是否掉帧\n- 最多迭代 5 轮；超过就交付当前最好版本，并在 README 里说明缺什么\n- 结束时输出一行 JSON：\n  {\"rendered\":true,\"mp4\":\"<相对路径>\",\"duration\":<秒>,\"iterations\":<n>,\"notes\":\"<一句话>\"}",
+ "task_template": "【主题】{{title}}\n【必须讲清（少一个即扣分）】\n{{must_cover}}\n【目标】{{duration}} 秒（±3s），{{aspect}}，1920x1080，30fps，无旁白，中英双语字幕\n【风格档位】vibe-knowledge\n【观感参考（只给一句话气质描述，不给参考视频，避免模仿）】\n{{ref_desc}}\n【渲染栈】{{stack_name}}\n\n请开始：先写 3–6 句的分镜计划，然后写代码，然后渲染、自检、交付。"
+}

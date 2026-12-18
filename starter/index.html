@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0a0a1e;
+        --ink: #f2efe8;
+        --dim: #9aa0b8;
+        --amber: #ffb454;
+        --mint: #8ee0a6;
+        --font-display: "Noto Sans SC", "Source Han Sans SC", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--ground); font-family: var(--font-display); color: var(--ink);
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: radial-gradient(1100px 640px at 22% 16%, #14163a 0%, transparent 62%),
+                    radial-gradient(900px 520px at 84% 84%, #1c1430 0%, transparent 58%),
+                    var(--ground);
+      }
+      #grid {
+        position: absolute; inset: 0;
+        background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        background-size: 96px 96px;
+      }
+      #fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      #fx i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: rgba(255,180,84,0.55); }
+      #fx b { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(142,224,166,0.5); }
+      #ring { position: absolute; left: 50%; top: 50%; width: 1180px; height: 1180px; margin: -590px 0 0 -590px; border-radius: 50%; border: 1px solid rgba(255,180,84,0.10); }
+      #ring2 { position: absolute; left: 50%; top: 50%; width: 860px; height: 860px; margin: -430px 0 0 -430px; border-radius: 50%; border: 1px dashed rgba(255,180,84,0.14); }
+      #blob1, #blob2, #blob3 { position: absolute; border-radius: 50%; filter: blur(40px); pointer-events: none; }
+      #blob1 { width: 820px; height: 820px; left: -200px; top: -260px; background: radial-gradient(circle, rgba(255,180,84,0.20), rgba(255,180,84,0.06) 55%, transparent 72%); }
+      #blob2 { width: 760px; height: 760px; right: -240px; bottom: -300px; background: radial-gradient(circle, rgba(142,224,166,0.14), rgba(142,224,166,0.04) 55%, transparent 72%); }
+      #blob3 { width: 680px; height: 680px; left: 42%; top: 48%; background: radial-gradient(circle, rgba(255,120,90,0.12), rgba(255,120,90,0.03) 55%, transparent 72%); }
+      #glow {
+        position: absolute; width: 900px; height: 900px; left: -260px; top: -300px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,180,84,0.16) 0%, rgba(255,180,84,0.04) 45%, transparent 70%);
+        filter: blur(8px);
+      }
+      #scan {
+        position: absolute; left: 0; right: 0; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255,180,84,0.22), transparent);
+      }
+      .hud {
+        position: absolute; left: 96px; right: 96px; top: 56px; z-index: 5;
+        display: flex; justify-content: space-between; align-items: center;
+        font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.12em;
+        color: var(--dim); text-transform: uppercase;
+      }
+      .hud .brand { color: var(--amber); font-weight: 700; }
+      #progress { position: absolute; left: 96px; right: 96px; bottom: 56px; height: 2px; background: rgba(255,255,255,0.1); }
+      #progress i { display: block; height: 100%; width: 0%; background: var(--amber); }
+
+      .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .kicker { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.2em; color: var(--amber); text-transform: uppercase; }
+      .zh { font-size: 108px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; text-align: center; }
+      .en { font-size: 32px; color: var(--dim); letter-spacing: 0.01em; margin-top: 22px; text-align: center; }
+      .cap-zh { font-size: 46px; font-weight: 700; letter-spacing: -0.01em; text-align: center; }
+      .cap-en { font-size: 30px; color: var(--dim); margin-top: 10px; text-align: center; }
+      .caption { position: absolute; left: 0; right: 0; bottom: 104px; display: flex; flex-direction: column; align-items: center; gap: 0; z-index: 4; }
+
+      /* ---------- S1 hook ---------- */
+      #s1 .zh { font-size: 140px; }
+      #s1 .en { font-size: 38px; margin-top: 30px; letter-spacing: 0.02em; }
+      #s1 .wave { position: absolute; left: 0; right: 0; bottom: 150px; height: 260px; display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding: 0 160px; }
+      #s1 .wave i, .wave i { display: block; width: 14px; border-radius: 7px; background: linear-gradient(180deg, var(--amber), rgba(255,180,84,0.25)); transform-origin: bottom center; }
+
+      /* ---------- S2 anchor ---------- */
+      #s2 .kicker { margin-bottom: 24px; }
+      #s2 .bigrow { display: flex; align-items: baseline; gap: 22px; }
+      #s2 .bignum { font-family: var(--font-mono); font-size: 300px; font-weight: 700; line-height: 0.9; letter-spacing: -0.04em; color: var(--amber); }
+      #s2 .bigunit { font-family: var(--font-mono); font-size: 96px; color: var(--ink); }
+      #s2 .note { font-size: 34px; color: var(--dim); margin-top: 18px; letter-spacing: 0.02em; }
+      #s2 .meter { position: relative; width: 1120px; height: 22px; border-radius: 11px; background: rgba(255,255,255,0.08); margin-top: 54px; overflow: hidden; }
+      #s2 .meter i { display: block; height: 100%; width: 0%; border-radius: 11px; background: linear-gradient(90deg, #ffd49a, var(--amber)); }
+      #s2 .meterlabels { width: 1120px; display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--font-mono); font-size: 28px; color: var(--dim2); }
+      #s2 .pulse {
+        position: absolute; width: 560px; height: 560px; border-radius: 50%;
+        border: 1px solid rgba(255,180,84,0.35); pointer-events: none;
+      }
+
+      /* ---------- S3 mechanism ---------- */
+      #s3 { justify-content: flex-start; padding-top: 180px; }
+      #s3 .kicker { margin-bottom: 16px; }
+      #s3 .zh { font-size: 84px; }
+      #s3 .stage { position: relative; width: 1560px; height: 340px; margin-top: 44px; }
+      #s3 .wave-l, #s3 .wave-r { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 10px; }
+      #s3 .wave-l { left: 0; justify-content: flex-end; width: 640px; }
+      #s3 .wave-r { right: 0; justify-content: flex-start; width: 640px; }
+      #s3 .wave-l i, #s3 .wave-r i {
+        display: block; width: 12px; border-radius: 6px;
+        background: linear-gradient(180deg, rgba(255,180,84,0.95), rgba(255,180,84,0.3));
+        transform-origin: center center;
+      }
+      #s3 .core {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 150px; height: 150px; border-radius: 50%;
+        border: 2px solid rgba(255,180,84,0.8);
+        background: radial-gradient(circle at 35% 30%, #3a2a12, #120d07 70%);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        box-shadow: 0 0 60px rgba(255,180,84,0.25);
+      }
+      #s3 .core b { font-family: var(--font-mono); font-size: 40px; color: var(--amber); letter-spacing: 0.04em; }
+      #s3 .core span { font-size: 28px; color: var(--dim); letter-spacing: 0.08em; margin-top: 2px; }
+      #s3 .flatline { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 3px; width: 0; background: var(--amber); }
+      #s3 .numwrap { position: absolute; right: 96px; top: 176px; text-align: right; }
+      #s3 .numwrap .k { font-family: var(--font-mono); font-size: 28px; color: var(--dim); letter-spacing: 0.08em; }
+      #s3 .numwrap .v { font-family: var(--font-mono); font-size: 128px; font-weight: 700; color: var(--amber); line-height: 1; letter-spacing: -0.03em; }
+      #s3 .numwrap .u { font-family: var(--font-mono); font-size: 40px; color: var(--ink); }
+
+      /* S3b 85 -> 43 */
+      #s3b { background: linear-gradient(180deg, rgba(10,10,30,0.82), rgba(10,10,30,0.94)); }
+      #s3b .pair { display: flex; align-items: center; gap: 70px; }
+      #s3b .side { text-align: center; }
+      #s3b .side .n { font-family: var(--font-mono); font-size: 190px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+      #s3b .side .n.small { color: var(--mint); }
+      #s3b .side .l { font-size: 34px; color: var(--dim); margin-top: 8px; }
+      #s3b .side .l b { color: var(--ink); font-weight: 700; }
+      #s3b .arrow { font-family: var(--font-mono); font-size: 110px; color: var(--amber); }
+
+      /* ---------- S4 contrast ---------- */
+      #s4 { align-items: flex-start; padding-left: 150px; }
+      #s4 .zh { font-size: 86px; text-align: left; }
+      #s4 .en { text-align: left; font-size: 30px; margin-top: 16px; }
+      #s4 .rows { margin-top: 64px; display: flex; flex-direction: column; gap: 26px; }
+      #s4 .row { display: flex; align-items: center; gap: 30px; width: 1200px; padding: 26px 34px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.035); }
+      #s4 .row .idx { font-family: var(--font-mono); font-size: 28px; color: var(--amber); letter-spacing: 0.04em; }
+      #s4 .row .t { font-size: 40px; font-weight: 700; }
+      #s4 .row .d { margin-left: auto; font-size: 30px; color: var(--dim); }
+      #s4 .row .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 18px rgba(142,224,166,0.7); }
+
+      /* ---------- S5 product ---------- */
+      #s5 .kicker { margin-bottom: 20px; }
+      #s5 .name { font-size: 170px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+      #s5 .name span { color: var(--amber); }
+      #s5 .date { font-family: var(--font-mono); font-size: 34px; color: var(--dim); margin-top: 18px; letter-spacing: 0.06em; }
+      #s5 .specs { display: flex; gap: 24px; margin-top: 56px; }
+      #s5 .spec { width: 360px; padding: 28px 32px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.04); text-align: center; }
+      #s5 .spec .v { font-family: var(--font-mono); font-size: 56px; font-weight: 700; color: var(--amber); letter-spacing: -0.02em; }
+      #s5 .spec .k { font-size: 28px; color: var(--dim); margin-top: 8px; }
+
+      /* ---------- S6 outro ---------- */
+      #s6 .zh { font-size: 128px; }
+      #s6 .en { font-size: 40px; margin-top: 26px; }
+      #s6 .fine { position: absolute; bottom: 120px; font-family: var(--font-mono); font-size: 28px; color: var(--dim2); letter-spacing: 0.04em; text-align: center; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45" data-width="1920" data-height="1080">
+      <div id="grid"></div>
+      <div id="ring"></div>
+      <div id="ring2"></div>
+      <div id="blob1"></div>
+      <div id="blob2"></div>
+      <div id="blob3"></div>
+      <div id="fx"></div>
+      <div id="glow"></div>
+      <div id="scan"></div>
+
+      <div class="hud">
+        <span class="brand">NOVA</span>
+        <span>新品预告 · 2026</span>
+      </div>
+      <div id="progress"><i id="progbar"></i></div>
+
+      <!-- 0–3s 钩子 -->
+      <section class="scene" id="s1">
+        <div class="zh">世界，太吵了。</div>
+        <div class="en">The world is too loud.</div>
+        <div class="wave" id="s1wave"></div>
+      </section>
+
+      <!-- 3–10s 锚点 -->
+      <section class="scene" id="s2">
+        <div class="kicker">通勤 · COMMUTE</div>
+        <div class="bigrow">
+          <div class="bignum" id="db">0</div>
+          <div class="bigunit">dB</div>
+        </div>
+        <div class="note">地铁车厢里的平均噪音 · the noise of a subway car</div>
+        <div class="meter"><i id="meterfill"></i></div>
+        <div class="meterlabels"><span>安静 0</span><span>地铁 85</span><span>110 危险</span></div>
+        <div class="pulse" id="pulse"></div>
+      </section>
+
+      <!-- 10–19.5s 机制 -->
+      <section class="scene" id="s3">
+        <div class="kicker">机制 · HOW IT WORKS</div>
+        <div class="zh">把噪音，收成一条线。</div>
+        <div class="stage">
+          <div class="wave-l" id="waveL"></div>
+          <div class="wave-r" id="waveR"></div>
+          <div class="flatline" id="flatline"></div>
+          <div class="core"><b>NOVA</b><span>ANC</span></div>
+        </div>
+        <div class="numwrap">
+          <div class="k">主动降噪 · ACTIVE NOISE CANCELLING</div>
+          <div class="v"><span id="n42">0</span><span class="u"> dB</span></div>
+        </div>
+        <div class="caption">
+          <div class="cap-zh">双层声学腔体，把噪音压成一条直线。</div>
+          <div class="cap-en">Dual acoustic chambers flatten the noise into a single line.</div>
+        </div>
+      </section>
+
+      <!-- 19.5–25s 对比 -->
+      <section class="scene" id="s3b">
+        <div class="kicker">结果 · RESULT</div>
+        <div class="pair">
+          <div class="side"><div class="n" style="color:var(--amber)">85<span style="font-size:0.35em"> dB</span></div><div class="l">进站前 · <b>地铁</b></div></div>
+          <div class="arrow">→</div>
+          <div class="side"><div class="n small">43<span style="font-size:0.35em"> dB</span></div><div class="l">戴上后 · <b>图书馆</b></div></div>
+        </div>
+        <div class="caption"><div class="cap-zh">环境 85 dB，耳边只剩 43 dB。</div><div class="cap-en">85 dB around you. 43 dB at your ear.</div></div>
+      </section>
+
+      <!-- 25–32s 转折 / 卖点 -->
+      <section class="scene" id="s4">
+        <div class="kicker">不只是安静 · BEYOND QUIET</div>
+        <div class="zh">安静，但不隔绝。</div>
+        <div class="en">Quiet, but never cut off.</div>
+        <div class="rows">
+          <div class="row" id="r1"><span class="idx">01</span><span class="t">通透模式</span><span class="d">地铁报站，听得见</span><span class="dot"></span></div>
+          <div class="row" id="r2"><span class="idx">02</span><span class="t">对话不摘</span><span class="d">点一下，自然切换</span><span class="dot"></span></div>
+          <div class="row" id="r3"><span class="idx">03</span><span class="t">自适应降噪</span><span class="d">随风声自动调整</span><span class="dot"></span></div>
+        </div>
+        <div class="caption"><div class="cap-zh">降噪不是把世界关掉，是把该听的留下。</div><div class="cap-en">Not switching the world off — keeping what matters on.</div></div>
+      </section>
+
+      <!-- 32–40s 落点 / 产品 -->
+      <section class="scene" id="s5">
+        <div class="kicker">新品 · LAUNCH</div>
+        <div class="name">NOVA<span> 耳机</span></div>
+        <div class="date">3 月 8 日，开售 · ON SALE MARCH 8</div>
+        <div class="specs">
+          <div class="spec" id="sp1"><div class="v">−42 dB</div><div class="k">主动降噪</div></div>
+          <div class="spec" id="sp2"><div class="v">48 h</div><div class="k">综合续航</div></div>
+          <div class="spec" id="sp3"><div class="v">38 g</div><div class="k">单只重量</div></div>
+        </div>
+        <div class="caption"><div class="cap-zh">让世界小声一点。</div><div class="cap-en">Let the world whisper.</div></div>
+      </section>
+
+      <!-- 40–45s 收尾 -->
+      <section class="scene" id="s6">
+        <div class="zh">让世界，小声一点。</div>
+        <div class="en">Let the world whisper.</div>
+        <div class="fine">虚构品牌示例 · 非真实产品<br/>Code2Video Starter · 45s · 双语字幕</div>
+      </section>
+
+      <script>
+        // ---------- 确定性：所有"随机"高度都用固定公式，不用 Math.random ----------
+        const bars = (sel, n, base) => {
+          const el = document.querySelector(sel);
+          for (let i = 0; i < n; i++) {
+            const b = document.createElement("i");
+            b.style.height = (base * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.37 + 0.7)))) + "px";
+            el.appendChild(b);
+          }
+        };
+        bars("#s1wave", 44, 220);
+        bars("#waveL", 24, 180);
+        bars("#waveR", 24, 180);
+
+        // 粒子场：全部由确定性公式生成，不用 Math.random
+        (function () {
+          const fx = document.getElementById("fx");
+          for (let i = 0; i < 26; i++) {
+            const p = document.createElement("i");
+            const a = i * 2.39996; // 黄金角
+            p.style.left = (960 + Math.cos(a) * (180 + (i % 5) * 90)) + "px";
+            p.style.top = (540 + Math.sin(a) * (120 + (i % 4) * 70)) + "px";
+            p.style.opacity = 0.25 + (i % 4) * 0.15;
+            fx.appendChild(p);
+          }
+          for (let i = 0; i < 14; i++) {
+            const p = document.createElement("b");
+            const a = i * 1.7 + 0.5;
+            p.style.left = (960 + Math.cos(a) * (420 + (i % 3) * 110)) + "px";
+            p.style.top = (540 + Math.sin(a) * (260 + (i % 5) * 40)) + "px";
+            p.style.opacity = 0.3 + (i % 3) * 0.12;
+            fx.appendChild(p);
+          }
+        })();
+
+        const tl = gsap.timeline({ paused: true });
+
+        // 粒子持续漂移（每 6 秒错峰循环一次，保证没有"死"的时刻）
+        document.querySelectorAll("#fx i").forEach(function (p, i) {
+          tl.fromTo(p, { x: -40 - (i % 5) * 14, y: 30 }, { x: 60 + (i % 7) * 16, y: -80 - (i % 4) * 26, duration: 7 + (i % 5), repeat: 5, ease: "sine.inOut" }, (i % 7) * 0.6);
+        });
+        document.querySelectorAll("#fx b").forEach(function (p, i) {
+          tl.fromTo(p, { x: 30 + (i % 4) * 10, y: 20 }, { x: -50 - (i % 5) * 12, y: -60 - (i % 3) * 20, duration: 9 + (i % 4), repeat: 4, ease: "sine.inOut" }, (i % 5) * 0.9);
+        });
+        tl.fromTo("#blob1", { x: 0, y: 0, scale: 1 }, { x: 520, y: 380, scale: 1.25, duration: 8, repeat: 4, yoyo: true, ease: "sine.inOut" }, 0);
+        tl.fromTo("#blob2", { x: 0, y: 0, scale: 1 }, { x: -560, y: -360, scale: 1.25, duration: 9, repeat: 4, yoyo: true, ease: "sine.inOut" }, 0);
+        tl.fromTo("#blob3", { x: -480, y: -300, scale: 0.8 }, { x: 420, y: 320, scale: 1.3, duration: 7.5, repeat: 5, yoyo: true, ease: "sine.inOut" }, 0);
+        tl.fromTo("#ring", { rotation: 0, scale: 0.92 }, { rotation: 25, scale: 1.06, duration: 45, ease: "none", transformOrigin: "50% 50%" }, 0);
+        tl.fromTo("#ring2", { rotation: 0, scale: 1 }, { rotation: -40, scale: 0.9, duration: 45, ease: "none", transformOrigin: "50% 50%" }, 0);
+        tl.fromTo("#grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: "96px 96px", duration: 45, ease: "none" }, 0);
+
+        // 背景：呼吸的暖光 + 扫描线，保证任何时刻都有细微运动
+        tl.fromTo("#glow", { x: 0, y: 0, scale: 1 }, { x: 260, y: 120, scale: 1.15, duration: 45, ease: "sine.inOut" }, 0);
+        tl.fromTo("#scan", { y: -20 }, { y: 1100, duration: 7.5, repeat: 5, ease: "none" }, 0);
+        tl.fromTo("#progbar", { width: "0%" }, { width: "100%", duration: 45, ease: "none" }, 0);
+
+        // ---------- S1 0–3 ----------
+        tl.fromTo("#s1 .zh", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+        tl.fromTo("#s1 .en", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+        tl.fromTo("#s1wave i", { scaleY: 0.35 }, { scaleY: 1, duration: 0.28, stagger: { amount: 0.5, from: "center" }, ease: "sine.inOut" }, 0.2);
+        tl.to("#s1wave i", { scaleY: 0.45, duration: 0.32, stagger: { amount: 0.5, from: "edges" }, ease: "sine.inOut" }, 1.0);
+        tl.to("#s1wave i", { scaleY: 1, duration: 0.3, stagger: { amount: 0.4, from: "center" }, ease: "sine.inOut" }, 1.9);
+        tl.to("#s1 .zh", { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 2.55);
+        tl.to("#s1 .en", { opacity: 0, duration: 0.3 }, 2.58);
+        tl.to("#s1wave", { opacity: 0, duration: 0.3 }, 2.55);
+
+        // ---------- S2 3–10 ----------
+        tl.fromTo("#s2 .kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 3.0);
+        tl.fromTo("#s2 .bigrow", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.15);
+        tl.fromTo("#s2 .note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.5);
+        tl.fromTo("#s2 .meter", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.6);
+        tl.fromTo("#s2 .meterlabels", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.7);
+        const dbObj = { v: 0 };
+        tl.to(dbObj, { v: 85, duration: 1.1, ease: "power2.out", onUpdate: () => { document.getElementById("db").textContent = Math.round(dbObj.v); } }, 3.7);
+        tl.fromTo("#meterfill", { width: "0%" }, { width: "77%", duration: 1.2, ease: "power2.out" }, 3.7);
+        tl.fromTo("#pulse", { opacity: 0, scale: 0.75 }, { opacity: 0.9, scale: 1, duration: 0.5 }, 5.0);
+        tl.to("#pulse", { scale: 1.14, opacity: 0.22, duration: 1.3, repeat: 2, yoyo: true, ease: "sine.inOut", overwrite: "auto" }, 5.2);
+        tl.to("#s2 .bigrow", { opacity: 0, duration: 0.35 }, 9.55);
+        tl.to("#s2 .kicker, #s2 .note, #s2 .meter, #s2 .meterlabels, #pulse", { opacity: 0, duration: 0.35 }, 9.55);
+
+        // ---------- S3 10–19.5 ----------
+        tl.fromTo("#s3 .kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 10.0);
+        tl.fromTo("#s3 .zh", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 10.15);
+        tl.fromTo("#s3 .stage", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 10.5);
+        tl.fromTo("#s3 .core", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 10.9);
+        tl.fromTo("#s3 .numwrap", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5 }, 11.0);
+        tl.fromTo("#s3 .caption", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 11.2);
+        // 收拢
+        tl.to("#waveL i, #waveR i", { scaleY: 0.06, duration: 1.1, stagger: { amount: 0.7, from: "center" }, ease: "power3.inOut" }, 11.8);
+        tl.fromTo("#flatline", { width: 0, opacity: 0 }, { width: 640, opacity: 1, duration: 0.7, ease: "power2.out" }, 12.7);
+        const n42 = { v: 0 };
+        tl.to(n42, { v: 42, duration: 1.4, ease: "power2.out", onUpdate: () => { document.getElementById("n42").textContent = Math.round(n42.v); } }, 12.7);
+        // 持续脉动
+        tl.to("#flatline", { scaleX: 0.82, duration: 0.8, repeat: 6, yoyo: true, ease: "sine.inOut" }, 13.6);
+        tl.to("#s3 .core", { boxShadow: "0 0 110px rgba(255,180,84,0.55)", duration: 0.9, repeat: 6, yoyo: true, ease: "sine.inOut" }, 13.6);
+        // 退场
+        tl.to("#s3, #s3 .kicker, #s3 .zh, #s3 .stage, #s3 .numwrap, #s3 .caption", { opacity: 0, duration: 0.45 }, 19.0);
+
+        // ---------- S3b 19.5–25 ----------
+        tl.fromTo("#s3b", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 19.4);
+        tl.fromTo("#s3b .kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 19.6);
+        tl.fromTo("#s3b .side", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.28, ease: "power3.out" }, 19.85);
+        tl.fromTo("#s3b .arrow", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45 }, 20.5);
+        tl.fromTo("#s3b .caption", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 20.7);
+        tl.to("#s3b .side .n", { scale: 1.04, duration: 1.1, repeat: 4, yoyo: true, ease: "sine.inOut" }, 21.0);
+        tl.to("#s3b", { opacity: 0, duration: 0.45 }, 24.5);
+
+        // ---------- S4 25–32 ----------
+        tl.fromTo("#s4 .kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 25.0);
+        tl.fromTo("#s4 .zh", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 25.1);
+        tl.fromTo("#s4 .en", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 25.4);
+        ["#r1", "#r2", "#r3"].forEach((sel, i) => {
+          tl.fromTo(sel, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 25.8 + i * 0.65);
+          tl.to(sel + " .dot", { opacity: 0.35, duration: 0.5, repeat: 3, yoyo: true, ease: "sine.inOut" }, 26.4 + i * 0.65);
+        });
+        tl.fromTo("#s4 .caption", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 26.6);
+        tl.to("#s4 .rows .row", { scale: 1.015, duration: 0.8, repeat: 3, yoyo: true, ease: "sine.inOut" }, 28.2);
+        tl.to("#s4", { opacity: 0, duration: 0.45 }, 31.55);
+
+        // ---------- S5 32–40 ----------
+        tl.fromTo("#s5 .kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 32.0);
+        tl.fromTo("#s5 .name", { opacity: 0, y: 44, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 32.15);
+        tl.fromTo("#s5 .date", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, 32.7);
+        ["#sp1", "#sp2", "#sp3"].forEach((sel, i) => {
+          tl.fromTo(sel, { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 33.2 + i * 0.55);
+          tl.to(sel, { borderColor: "rgba(255,180,84,0.55)", duration: 0.7, repeat: 3, yoyo: true, ease: "sine.inOut" }, 34.6 + i * 0.4);
+        });
+        tl.fromTo("#s5 .caption", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 34.0);
+        tl.to("#s5", { opacity: 0, duration: 0.5 }, 39.5);
+
+        // ---------- S6 40–45 ----------
+        tl.fromTo("#s6 .zh", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 40.1);
+        tl.fromTo("#s6 .en", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, 40.5);
+        tl.fromTo("#s6 .fine", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 40.8);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      </script>
+    </div>
+  </body>
+</html>

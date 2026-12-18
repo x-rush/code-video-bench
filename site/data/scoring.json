@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "note": "打分口径的唯一真源。改这里就改全站。权重是先验设定，不是拟合值；必须做 ±20% 敏感性检验。",
+  "pass_bar": { "layer_a_all_pass": true, "aesthetic_min": 3.0 },
+  "evaluators": {
+    "R0": { "kind": "deterministic", "cost": 0, "outputs": "facts", "may_produce_scores": false },
+    "R1": { "kind": "reference_model", "cost": 0, "outputs": "relative reference", "must_pass_tau": 0.5 },
+    "R2": { "kind": "mllm_pairwise", "cost": "0.01-0.05/req", "outputs": "pairwise preference", "position_swap": true, "cross_family": 2 },
+    "R3": { "kind": "human", "cost": "6-8 person-hours", "outputs": "gold standard", "blind": true, "samples_per_scenario": 8, "raters": 2 }
+  },
+  "signals": {
+    "A1": { "name": "构图平衡", "algo": "frame luminance centroid offset from frame center; quadrant energy entropy; whitespace ratio", "unit": "ratio" },
+    "A2": { "name": "配色", "algo": "quantised 12-hue histogram -> hue count; dominant share; saturation mean; fg/bg deltaE", "unit": "count" },
+    "A3": { "name": "字体排印", "algo": "glyph clustering -> font families; text-height histogram peaks -> hierarchy levels; edge-alignment repeat count; min font px", "unit": "count" },
+    "A4": { "name": "元素密度", "algo": "elements per 1e6 px; edge density at 768px; element area entropy", "unit": "density" },
+    "E1": { "name": "语义承载", "algo": "beat windows from script -> OCR text + detected shapes -> match against expected grammar; coverage per beat", "unit": "beat hit ratio" },
+    "E2": { "name": "视觉化程度", "algo": "text pixel ratio vs graphic pixel ratio", "unit": "ratio" },
+    "E3": { "name": "可读性", "algo": "multiscale OCR coverage; min font height as % of frame height; WCAG contrast ratio", "unit": "ratio" },
+    "T1": { "name": "节奏起伏", "algo": "per-second frame-diff envelope; static second ratio; coefficient of variation", "unit": "ratio" },
+    "T2": { "name": "剪辑密度", "algo": "histogram-shift cut detection -> cuts per minute; transition type classification", "unit": "cuts/min" },
+    "T3": { "name": "积累-释放", "algo": "first derivative of motion envelope; detect low->climb->surge->fall structure", "unit": "structured?" }
+  },
+  "anchors": {
+    "A1": { "1": "重心贴边、留白 <5% 或 >70%", "3": "重心在中心区、留白 20-40%", "5": "重心稳定 + 明确构图 + 留白随 beat 变化" },
+    "A2": { "1": "色相 >7 或饱和度均值 >0.85（艳俗）/ <0.1（发灰）", "3": "色相 3-5、主色 40-70%", "5": "色相 <=3、主色 + 单一强调色、ΔE 对比清晰" },
+    "A3": { "1": "字体族 >3、层级 >6 或无层级、对齐杂乱", "3": "字体族 2、层级 3-4、主要元素对齐", "5": "字体族 <=2、层级 3-4、网格对齐、最小字号 >=屏高 3%" },
+    "A4": { "1": "挤满（边缘密度 >均值 3σ）或几乎空", "3": "在区间内", "5": "密度随 beat 起伏（钩子密、机制疏）" },
+    "E1": { "1": "画面与文案无关", "3": "部分匹配", "5": "每个 beat 都有对应视觉主体" },
+    "E2": { "1": "文字像素 >70%（用字幕当画面）", "3": "40-70%", "5": "<40% 且概念有具象化" },
+    "E3": { "1": "OCR 覆盖 <80% 或对比 <3:1", "3": "80-95%、对比 3-4.5:1", "5": ">=95%、对比 >=4.5:1、无越界裁切" },
+    "T1": { "1": "一直静止 或 全程匀速（CV<0.15）", "3": "静止秒 25-40%、CV 0.2-0.4", "5": "静止秒 <25%、CV >0.4、有明确强弱拍" },
+    "T2": { "1": "0-1 切/分钟（一镜到底念稿）", "3": "3-8 切/分钟", "5": "8-20 切/分钟且转场 >=3 种" },
+    "T3": { "1": "单调无峰", "3": "有峰但无铺垫", "5": "有铺垫有爆点有回落" }
+  },
+  "scenario_weights": {
+    "A": { "A": 30, "E": 40, "T": 20, "compliance": 10, "why": "长片靠讲明白，不是靠炫" },
+    "B": { "A": 35, "E": 35, "T": 20, "compliance": 10, "why": "机制图必须清楚" },
+    "C": { "A": 30, "E": 30, "T": 10, "compliance": 30, "why": "违规即不合格" },
+    "D": { "A": 30, "E": 30, "T": 10, "compliance": 30, "why": "违规即不合格" },
+    "E": { "A": 30, "E": 30, "T": 10, "compliance": 30, "why": "违规即不合格" },
+    "F": { "A": 35, "E": 30, "T": 20, "compliance": 15, "why": "路径图要密而不乱" },
+    "G": { "A": 25, "E": 45, "T": 15, "compliance": 15, "why": "讲错比难看严重得多" },
+    "H": { "A": 25, "E": 20, "T": 45, "compliance": 10, "why": "45 秒成败在留不留人" },
+    "I": { "A": 35, "E": 30, "T": 25, "compliance": 10, "why": "对比条要一眼看懂" },
+    "J": { "A": 40, "E": 30, "T": 20, "compliance": 10, "why": "数字看不清等于没做" },
+    "K": { "A": 30, "E": 30, "T": 10, "compliance": 30, "why": "违规即不合格" },
+    "L": { "A": 30, "E": 40, "T": 15, "compliance": 15, "why": "家长要能照做" }
+  },
+  "validation": {
+    "human_gold": "per scenario: 8 videos, pairwise blind, Bradley-Terry",
+    "agreement": { "metric": "Kendall tau", "pass": 0.5, "on_fail": "remove from leaderboard, keep as diagnostic" },
+    "known_answers": { "n_negative": 20, "kinds": ["black", "text_overflow", "static", "dirty_palette", "clipped_subtitles"], "pass": "all judged low" },
+    "repeatability": { "r0": "variance must be 0", "r1": "variance <5%" },
+    "inter_rater": { "metric": "Krippendorff alpha", "pass": 0.667 },
+    "judge_robustness": { "metric": "Spearman across two MLLM families", "pass": 0.6 },
+    "weight_sensitivity": { "perturb": 0.2, "on_rank_flip": "declare those rows inseparable" }
+  }
+}

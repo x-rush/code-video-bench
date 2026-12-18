@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "note": "2026-12-16 在架。prices 为每百万 token 美元；route 为调用通道（builtin=本 DSH 内置火山 Agent Plan，openrouter=OpenRouter）。",
+  "models": [
+    {"id":"gpt-6.3-astra","label":"GPT-6.3 Astra","vendor":"OpenAI","tier":"T1","price_in":8.00,"price_out":40.00,"route":"openrouter","released":"2026-12-11"},
+    {"id":"claude-fable-5-2","label":"Claude Fable 5.2","vendor":"Anthropic","tier":"T1","price_in":8.00,"price_out":40.00,"route":"openrouter","released":"2026-11-09"},
+    {"id":"gemini-4-carbon","label":"Gemini 4 Carbon","vendor":"Google","tier":"T1","price_in":4.00,"price_out":20.00,"route":"openrouter","released":"2026-09-30"},
+    {"id":"qwen4-max","label":"Qwen4-Max","vendor":"阿里","tier":"T1","price_in":1.413,"price_out":4.24,"route":"openrouter","released":"2026-11-16"},
+    {"id":"claude-opus-5-5","label":"Claude Opus 5.5","vendor":"Anthropic","tier":"T2","price_in":4.00,"price_out":20.00,"route":"openrouter","released":"2026-09-22"},
+    {"id":"gpt-6.2-sol","label":"GPT-6.2 Sol","vendor":"OpenAI","tier":"T2","price_in":2.00,"price_out":10.00,"route":"openrouter","released":"2026-11-17"},
+    {"id":"gemini-4-neon","label":"Gemini 4 Neon","vendor":"Google","tier":"T2","price_in":3.00,"price_out":15.00,"route":"openrouter","released":"2026-11-18"},
+    {"id":"kimi-k3.1-pro","label":"Kimi K3.1 Pro","vendor":"Moonshot","tier":"T2","price_in":2.00,"price_out":10.00,"route":"builtin","released":"2026-10-23"},
+    {"id":"glm-5.4","label":"GLM-5.4","vendor":"智谱","tier":"T2","price_in":1.40,"price_out":4.40,"route":"openrouter","released":"2026-11-23"},
+    {"id":"gemini-4-hydrogen","label":"Gemini 4 Hydrogen","vendor":"Google","tier":"T3","price_in":1.50,"price_out":7.50,"route":"openrouter","released":"2026-11-12"},
+    {"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","vendor":"DeepSeek","tier":"T3","price_in":0.283,"price_out":1.131,"route":"builtin","released":"2026-12-14"},
+    {"id":"minimax-m4","label":"MiniMax-M4","vendor":"MiniMax","tier":"T3","price_in":0.80,"price_out":3.10,"route":"openrouter","released":"2026-12-03"},
+    {"id":"claude-haiku-5-5","label":"Claude Haiku 5.5","vendor":"Anthropic","tier":"T3","price_in":0.10,"price_out":0.50,"route":"openrouter","released":"2026-10-07"}
+  ]
+}

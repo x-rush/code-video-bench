@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>更新日志与路线图 · Code Video Bench</title>
+<meta name="description" content="网站怎么做成现在这样：更新日志、路线图与已知问题。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="更新日志与路线图 · Code Video Bench"/>
+<meta property="og:description" content="网站怎么做成现在这样：更新日志、路线图与已知问题。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="submit.html" class="">自测</a><a href="method.html" class="">方法</a><details class="nav-more"><summary>更多</summary><div class="nav-menu"><a href="starter.html" class="">5 分钟 Starter</a><a href="prompts.html" class="">60 题 Prompt 套件</a><a href="storyboard.html" class="">150s 分镜示例</a><a href="glossary.html" class="">术语表</a><a href="estimate.html" class="">成本 / 时间估算</a><a href="faq.html" class="">FAQ · 报错速查</a><a href="inspiration.html" class="">灵感墙</a><a href="data.html" class="">数据下载与引用</a><a href="changelog.html" class="on">更新日志</a></div></details></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="crumb"><a href="method.html">方法</a><i>/</i><span>更新日志</span></div>
+<div class="page-head">
+  <div class="eyebrow">P1 · CHANGELOG & ROADMAP</div>
+  <h1>更新日志<br/>与<em style="font-style:normal;color:var(--amber)">路线图</em></h1>
+  <p class="lede">这个站怎么一步步长成现在这样；以及下一步要做什么、现在哪里还不行。</p>
+  <div class="meta"><span class="stat">最后更新 2026-12-18</span><span class="stat">MOCK 阶段</span></div>
+</div>
+
+<section class="gsec" id="log">
+  <div class="gh"><span class="n">00</span><h2>更新日志</h2></div>
+  <div class="timeline">
+    <div class="tl"><div class="tld">2026-12-18</div><div class="tlb"><h3>P0/P1/P2：把站变成「能动手」的站</h3><p>新增 Starter（真实渲染 45s 成片 + 可下载工程）、60 题 Prompt 套件、R0 自测脚本、提交入口、术语表、150s 分镜示例、FAQ、灵感墙、数据下载/引用、更新日志、成本估算器；首页加三条分流；run 页加复跑命令。</p><div class="tll"><a href="starter.html">starter</a><a href="prompts.html">prompts</a><a href="submit.html">submit</a><a href="storyboard.html">storyboard</a><a href="glossary.html">glossary</a><a href="faq.html">faq</a><a href="inspiration.html">inspiration</a><a href="data.html">data</a><a href="changelog.html">changelog</a><a href="estimate.html">estimate</a></div></div></div><div class="tl"><div class="tld">2026-12-17</div><div class="tlb"><h3>编辑式改版 Signal &amp; Ink</h3><p>研究「如何让 AI 做的网站不像模板」后整体重做：暖墨底 + 琥珀强调色、衬线大标题、单色强调、编辑式首屏、实时「本场景领先」卡、设计过的交互状态。新增教程与工具页。</p><div class="tll"><a href="index.html">index</a><a href="guide.html">guide</a><a href="tools.html">tools</a></div></div></div><div class="tl"><div class="tld">2026-12-17</div><div class="tlb"><h3>AA 式排行榜 + 方法与口径</h3><p>12 场景 × 5 题、13 模型、10 信号与 1/3/5 锚点、场景权重、6 道证伪关卡、保真度探针 5/6；312 条 run 与全部证据页。</p><div class="tll"><a href="method.html">method</a><a href="scenarios.html">scenarios</a><a href="index.html">index</a></div></div></div><div class="tl"><div class="tld">2026-12-16</div><div class="tlb"><h3>MOCK 数据与站点骨架</h3><p>确定性生成 312 条 run；13 个模型 / 8 家、两套渲染栈；B站 / YouTube 托管契约写入文档。</p><div class="tll"><a href="data.html">data</a><a href="method.html">method</a></div></div></div><div class="tl"><div class="tld">2026-12-14</div><div class="tlb"><h3>需求、模型矩阵、场景调研、打分体系</h3><p>四份文档定稿：需求、13 模型价目、12 场景热度、10 信号与评分口径。</p><div class="tll"><a href="docs/01-需求.md">docs/01-需求.md</a><a href="docs/04-场景调研.md">docs/04-场景调研.md</a><a href="docs/05-打分体系.md">docs/05-打分体系.md</a></div></div></div>
+  </div>
+</section>
+
+<section class="gsec" id="road">
+  <div class="gh"><span class="n">01</span><h2>路线图</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>阶段</th><th>要做什么</th><th>状态</th></tr></thead><tbody>
+    <tr><td style="font-weight:600;white-space:nowrap">现在</td><td class="w">MOCK 全站、教程/工具/Starter/60 题/自测/提交入口；部署到 <b>code2video.x-rush.ai</b></td><td><span class="chip g">已上线</span></td></tr>
+    <tr><td style="font-weight:600;white-space:nowrap">下一批 · 真实数据</td><td class="w">先跑 8 条 + 场景 H 的 26 条真实成片（约 $8–60），接入 B站 / YouTube，验证「26 条并排可播放」</td><td><span class="chip a">待跑</span></td></tr>
+    <tr><td style="font-weight:600;white-space:nowrap">之后</td><td class="w">全 12 场景真实跑批（312 条）；人类盲投 8 条 / 场景；R2 双家族裁判；每格 n=3 重复</td><td><span class="chip">计划</span></td></tr>
+    <tr><td style="font-weight:600;white-space:nowrap">更远</td><td class="w">每周滚动更新、公开提交与复跑、成本/时间估算接入实时价目、历史趋势</td><td><span class="chip">想法</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="gsec" id="known">
+  <div class="gh"><span class="n">02</span><h2>已知问题（诚实交代）</h2></div>
+  <div class="pitfalls">
+    <div class="pf"><span class="x">!</span><div><div class="t">全部分数仍是 MOCK</div><div class="d">页面上的加权分、帧条、失败是脚本生成的，不可引用为真实结论。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">n=1~2，没有统计显著性</div><div class="d">±CI 只作方向参考；同档判定因此很粗。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">自测脚本不含 OCR / 审美</div><div class="d">只查规格、静止秒、死帧；完整信号以 R0 + 裁判为准。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">外部链接会失效</div><div class="d">灵感墙指向第三方内容；若打不开请到 GitHub 提 issue。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">成本估算基于 MOCK 平均 token</div><div class="d">真实用量随模型、迭代次数变化，估算器仅给量级。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">只评测「代码生成」视频</div><div class="d">纯 AI 视频生成、人工剪辑不在范围内。</div></div></div>
+  </div>
+</section>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
+</body></html>

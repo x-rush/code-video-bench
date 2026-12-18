@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>5 分钟跑出第一条 MP4 · Code Video Bench</title>
+<meta name="description" content="Code2Video Starter：下载即跑，45 秒成片，25 秒渲染，含依赖、命令、6 段拆解与报错速查。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="5 分钟跑出第一条 MP4 · Code Video Bench"/>
+<meta property="og:description" content="Code2Video Starter：下载即跑，45 秒成片，25 秒渲染，含依赖、命令、6 段拆解与报错速查。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="submit.html" class="">自测</a><a href="method.html" class="">方法</a><details class="nav-more"><summary>更多</summary><div class="nav-menu"><a href="starter.html" class="on">5 分钟 Starter</a><a href="prompts.html" class="">60 题 Prompt 套件</a><a href="storyboard.html" class="">150s 分镜示例</a><a href="glossary.html" class="">术语表</a><a href="estimate.html" class="">成本 / 时间估算</a><a href="faq.html" class="">FAQ · 报错速查</a><a href="inspiration.html" class="">灵感墙</a><a href="data.html" class="">数据下载与引用</a><a href="changelog.html" class="">更新日志</a></div></details></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="crumb"><a href="guide.html">教程</a><i>/</i><span>Starter</span></div>
+<div class="page-head">
+  <div class="eyebrow">P0 · STARTER · 5 分钟</div>
+  <h1>5 分钟，<br/>跑出第一条 <em style="font-style:normal;color:var(--amber)">MP4</em></h1>
+  <p class="lede">一条真实的 45 秒 Code2Video：NOVA 耳机新品预告，1920×1080 / 30fps / 双语字幕 / 无旁白。全部画面由一个 HTML + GSAP 时间线写出来，渲染只要 25 秒——不需要装剪辑软件。</p>
+  <div class="meta"><span class="stat">HyperFrames 0.10.43</span><span class="stat"><b>45s</b> 成片</span><span class="stat"><b>25.9s</b> 渲染</span><span class="stat"><b>0 error</b> check</span><span class="stat"><b>层 A/B</b> 自测通过</span></div>
+</div>
+
+<div class="starter-grid">
+  <div class="starter-main">
+    <video class="starter-video" controls playsinline preload="metadata" poster="assets/starter/poster.jpg"><source src="assets/starter/nova-45s.mp4" type="video/mp4"/></video>
+    <p class="small" style="margin-top:8px">上面这条是真的由 starter 工程渲染出来的（7.5 MB → 压到 4.3 MB 便于网页播放）。NOVA 是虚构品牌，不是真实产品；榜单上的分数是 MOCK，这条片子的帧和渲染时间是真实的。</p>
+  </div>
+  <aside class="sidecard starter-files">
+    <div class="sidecard-h"><b>下载就能跑</b><span class="sidehint">4 个文件</span></div>
+    <ul class="filelist">
+      <li><span>index.html</span><em>26 KB · 全片</em></li>
+      <li><span>package.json</span><em>3 条命令</em></li>
+      <li><span>hyperframes.json</span><em>工程配置</em></li>
+      <li><span>README.md</span><em>怎么做</em></li>
+    </ul>
+    <a class="btn amber" href="assets/starter/nova-starter.zip">↓ 下载 nova-starter.zip</a>
+    <a class="btn" href="https://github.com/x-rush/code-video-bench/tree/main/starter" target="_blank" rel="noopener">在 GitHub 看源码 ↗</a>
+    <p class="small" style="margin-top:10px">版本钉死 <code style="font-family:var(--font-mono);color:#e6c98f">hyperframes@0.10.43</code>，保证你跑出一样的结果。</p>
+  </aside>
+</div>
+
+<section class="gsec" id="run">
+  <div class="gh"><span class="n">00</span><h2>准备：Node 与 FFmpeg</h2></div>
+  <p>HyperFrames 需要 <b>Node.js ≥ 22.19</b> 与 <b>FFmpeg</b>。先检查：</p>
+  <div class="code"><div class="code-h"><span>检查依赖</span><button class="copy" type="button">复制</button></div><pre>node -v          # 需要 &gt;= 22.19
+ffmpeg -version
+ffprobe -version</pre></div>
+  <div class="callout">没装？macOS：<code>brew install ffmpeg</code>；Node 用 nvm 或官网安装包。不想装环境的话，跳到最后「<a href="#paths">三条上手路径</a>」。</div>
+
+  <div class="gh" style="margin-top:28px"><span class="n">01</span><h2>跑起来：4 条命令</h2></div>
+  <div class="code"><div class="code-h"><span>终端</span><button class="copy" type="button">复制</button></div><pre>unzip nova-starter.zip &amp;&amp; cd nova-starter
+
+npm run check      # 可选：静态检查（字体、时间线、重叠 tween）
+npm run dev        # 在浏览器里预览
+npm run render     # 渲染成 MP4 → renders/starter_*.mp4
+node ../bench/selfcheck.mjs renders/starter_*.mp4 --scenario H</pre></div>
+  <p>最后一行会用本站的 <a href="submit.html">自测脚本</a> 体检：规格、静止秒、死帧。你应该看到 <b>层 A/B 通过</b>。渲染约 25 秒，成片在 <code>renders/</code> 目录。</p>
+  <div class="callout ok"><b>实测记录（本页视频就是这样生成的）：</b> check 0 error（仅 1 条 <code>film_silent</code> 提醒，因为这条片子刻意没有音轨）；render 25.9s；45.0s · 1920×1080 · 30fps · h264；自测静止秒 20%（&lt;25%）、无死帧、无黑屏。</div>
+
+  <div class="gh" style="margin-top:28px"><span class="n">02</span><h2>改一个数，重渲染</h2></div>
+  <p>打开 <code>index.html</code>，最上面的 <code>--amber</code> 换个颜色，或把 <code>#s5 .name</code> 的 NOVA 换成你的品牌名，然后 <code>npm run render</code>。这就是从「看教程」到「做自己的」之间最短的一步。</p>
+  <div class="code"><div class="code-h"><span>index.html · 开头</span><button class="copy" type="button">复制</button></div><pre>:root {
+  --ground: #0a0a1e;
+  --ink: #f2efe8;
+  --amber: #ffb454;   /* 换成你的强调色 */
+}</pre></div>
+</section>
+
+<section class="gsec" id="how">
+  <div class="gh"><span class="n">03</span><h2>这 45 秒里发生了什么</h2></div>
+  <p>它严格按六段 beat 搭：钩子 6% / 锚点 16% / 机制 33% / 转折 17% / 落点 16% / 引用 12%。</p>
+  <div class="tblwrap"><table class="data"><thead><tr><th>段落</th><th>时间</th><th>画面</th><th>任务</th></tr></thead><tbody>
+    <tr><td style="font-weight:600">钩子</td><td class="m">0:00–0:03</td><td class="w">大字「世界，太吵了。」+ 声波条</td><td>3 秒内让人停下</td></tr>
+    <tr><td style="font-weight:600">锚点</td><td class="m">0:03–0:10</td><td class="w">地铁 85 dB 数字 + 噪声计</td><td>建立日常可信的场景</td></tr>
+    <tr><td style="font-weight:600">机制</td><td class="m">0:10–0:19.5</td><td class="w">声波收成一条线，−42 dB 计数</td><td>讲清「怎么做到」</td></tr>
+    <tr><td style="font-weight:600">转折</td><td class="m">0:19.5–0:25</td><td class="w">85 dB → 43 dB 对照</td><td>把结果可视化</td></tr>
+    <tr><td style="font-weight:600">转折 / 落点</td><td class="m">0:25–0:32</td><td class="w">「安静，但不隔绝」三个卖点</td><td>制造「原来如此」</td></tr>
+    <tr><td style="font-weight:600">落点</td><td class="m">0:32–0:40</td><td class="w">NOVA 耳机 + 3 个参数 + 开售</td><td>回到行动</td></tr>
+    <tr><td style="font-weight:600">引用</td><td class="m">0:40–0:45</td><td class="w">「让世界，小声一点。」+ 虚构声明</td><td>收尾</td></tr>
+  </tbody></table></div>
+  <p class="small" style="margin-top:10px">完整的六段占比、五区布局与字号规范见 <a href="guide.html#beat">教程</a>；一份 150 秒的逐镜示例见 <a href="storyboard.html">分镜示例</a>。</p>
+</section>
+
+<section class="gsec" id="paths">
+  <div class="gh"><span class="n">04</span><h2>三条上手路径</h2></div>
+  <div class="steps">
+    <div class="st"><div class="k">PATH A · 最省事</div><h3>把 starter 丢给 Agent</h3><p>Claude Code / Cursor / DSH 都行。打开 <code>starter/</code>，对它说：</p><p class="mini-code">读 README 和 index.html，把主题换成「复利：为什么 7% 能翻倍」，保持 60 秒、1920×1080、30fps、双语字幕，渲染并用 bench/selfcheck.mjs 自测。</p><p>它会自己改代码、渲染、看报错。你只需要看片。</p></div>
+    <div class="st"><div class="k">PATH B · 本地 CLI</div><h3>跟着上面的 4 条命令</h3><p>自己装 Node + FFmpeg，下载 zip，跑 <code>npm run render</code>。适合想把每个像素都握在手里的。</p><p>卡住了 → <a href="faq.html">FAQ 报错速查</a>。</p></div>
+    <div class="st"><div class="k">PATH C · 只改内容</div><h3>会一点 HTML 就够了</h3><p>直接改 <code>index.html</code> 里的文案、数字、颜色；时间线已写好，照着 <code>tl.fromTo</code> 复制一段就能加一个镜头。</p><p>想换成 150 秒？把 <code>data-duration</code> 与时间线拉长，再加 3 个场景。</p></div>
+  </div>
+</section>
+
+<section class="gsec" id="errors">
+  <div class="gh"><span class="n">05</span><h2>最容易卡住的 5 件事</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>症状</th><th>原因</th><th>改法</th></tr></thead><tbody>
+    <tr><td class="m">command not found: ffmpeg</td><td class="w">没装 FFmpeg</td><td class="w"><code>brew install ffmpeg</code>；Windows 用官网压缩包并加 PATH</td></tr>
+    <tr><td class="m">font_family_without_font_face</td><td class="w">用了 PingFang SC 等非映射字体</td><td class="w">改用 <code>Noto Sans SC</code>（HyperFrames 会自动映射），或自己写 <code>@font-face</code></td></tr>
+    <tr><td class="m">中文字变豆腐块</td><td class="w">渲染机没有中文字形</td><td class="w">字体栈只留 Noto Sans SC，并在本机安装该字体</td></tr>
+    <tr><td class="m">画面全黑 / 时间线不动</td><td class="w">元素初始 opacity 0 却没有 tween；或没注册 <code>window.__timelines</code></td><td class="w">确保每个元素都有进入 tween；<code>window.__timelines["main"] = tl</code></td></tr>
+    <tr><td class="m">时长不对 / 渲染超时</td><td class="w"><code>data-duration</code> 与时间线长度不一致；首次下载 Chrome 很慢</td><td class="w">两边设成同一个数；第一次渲染多等一会，或换时间重试</td></tr>
+  </tbody></table></div>
+  <p class="small" style="margin-top:8px">更多在 <a href="faq.html">FAQ / 报错速查</a>。</p>
+</section>
+
+<section class="gsec" id="next">
+  <div class="gh"><span class="n">06</span><h2>下一步</h2></div>
+  <div class="steps">
+    <a class="st" href="prompts.html"><div class="k">01 · 有题可练</div><h3>60 道题 →</h3><p>12 场景 × 5 题，每题带「必须讲清」与观感参考，复制即用。</p></a>
+    <a class="st" href="storyboard.html"><div class="k">02 · 有样可抄</div><h3>150s 分镜示例 →</h3><p>《傅里叶变换》逐镜时间、画面、字幕、运动。</p></a>
+    <a class="st" href="submit.html"><div class="k">03 · 有分可测</div><h3>自测 & 提交 →</h3><p>本地跑 R0 体检；准备好就来提交。</p></a>
+  </div>
+</section>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
+</body></html>

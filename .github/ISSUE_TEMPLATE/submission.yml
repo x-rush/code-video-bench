@@ -1,0 +1,92 @@
+name: 提交一条 Code2Video 作品
+description: 把你做的片子提交到榜单（第一批真实跑批后开放上架）
+title: "[作品] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提交！请先确认：你拥有这条片子的源工程，并同意以 MIT 收录源工程、以链接方式展示成片。
+        提交前请先跑 `node bench/selfcheck.mjs <video.mp4> --scenario <A-L>`。
+        更多要求见站点 `/submit.html`。
+  - type: input
+    id: video
+    attributes:
+      label: 成片链接（B站 / YouTube，公开可播放）
+      placeholder: https://www.bilibili.com/video/BV...
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 源工程链接（GitHub 仓库或 zip）
+      placeholder: https://github.com/you/your-video
+    validations:
+      required: true
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: 所属场景
+      options:
+        - A 知识科普（150s）
+        - B AI / 科技原理（120s）
+        - C 金融理财（60s）
+        - D 健康医学（90s）
+        - E 法律普法（90s）
+        - F 教育升学（90s）
+        - G 教学微课（120s）
+        - H 营销广告（45s）
+        - I 数码评测（60s）
+        - J 数据新闻（60s）
+        - K 政务科普（60s）
+        - L 母婴育儿（60s）
+    validations:
+      required: true
+  - type: input
+    id: prompt_id
+    attributes:
+      label: 对应的题目 id（A1–L5，见 60 题 Prompt 套件）
+      placeholder: H1
+    validations:
+      required: true
+  - type: dropdown
+    id: stack
+    attributes:
+      label: 渲染栈
+      options:
+        - HyperFrames（HTML / GSAP，S1）
+        - Remotion（React，S2）
+        - Manim（Python）
+        - 其他（请在下面说明）
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 用的模型 / Agent 与版本
+      placeholder: Claude Opus 5.5 + starter；或 人工改过 3 处
+    validations:
+      required: true
+  - type: textarea
+    id: selfcheck
+    attributes:
+      label: selfcheck 结果（直接贴输出或 JSON）
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 其他说明（可留空）
+      placeholder: 片子里用了哪些素材 / 有没有参考 / 想强调什么
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我确认源工程可以一条命令重建这条成片
+          required: true
+        - label: 我确认没有使用未授权的真实品牌、版权音乐或图片
+          required: true
+        - label: 我同意以 MIT 收录源工程，并以链接方式展示成片
+          required: true

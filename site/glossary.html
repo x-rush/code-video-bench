@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>术语表 · Code Video Bench</title>
+<meta name="description" content="30 秒读懂排行榜：加权分、CI、同档、exec、$/合格片、静止秒与 10 个信号。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="术语表 · Code Video Bench"/>
+<meta property="og:description" content="30 秒读懂排行榜：加权分、CI、同档、exec、$/合格片、静止秒与 10 个信号。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="submit.html" class="">自测</a><a href="method.html" class="">方法</a><details class="nav-more"><summary>更多</summary><div class="nav-menu"><a href="starter.html" class="">5 分钟 Starter</a><a href="prompts.html" class="">60 题 Prompt 套件</a><a href="storyboard.html" class="">150s 分镜示例</a><a href="glossary.html" class="on">术语表</a><a href="estimate.html" class="">成本 / 时间估算</a><a href="faq.html" class="">FAQ · 报错速查</a><a href="inspiration.html" class="">灵感墙</a><a href="data.html" class="">数据下载与引用</a><a href="changelog.html" class="">更新日志</a></div></details></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="crumb"><a href="guide.html">教程</a><i>/</i><span>术语表</span></div>
+<div class="page-head">
+  <div class="eyebrow">P1 · GLOSSARY</div>
+  <h1>30 秒读懂，<br/>再<em style="font-style:normal;color:var(--amber)">慢慢看</em></h1>
+  <p class="lede">第一次打开排行榜，只需要看 4 个数字：加权分（±CI）、合格率、$/合格片、静止秒。下面先用一行真实格式的示例过一遍，再是完整术语表。</p>
+</div>
+
+<section class="gsec" id="read30">
+  <div class="gh"><span class="n">00</span><h2>30 秒读懂一行</h2></div>
+  <div class="readrow">
+    <div class="rr"><div class="rrk">加权分</div><div class="rrv amber">3.89 <small>±0.02</small></div><div class="rrd">这个场景里 10 个信号按权重合出来的 0–5 分。±CI 是 95% 区间；n=2 时它很粗。</div></div>
+    <div class="rr"><div class="rrk">同档</div><div class="rrv">A</div><div class="rrd">95% CI 重叠 = 同一档；全部重叠显示 <b>—</b>，表示「分不出高下」。档内不排名。</div></div>
+    <div class="rr"><div class="rrk">exec</div><div class="rrv">100%</div><div class="rrd">层 A：有片子、规格对、能重建。不是审美分。</div></div>
+    <div class="rr"><div class="rrk">合格率</div><div class="rrv">100%</div><div class="rrd">层 A 全过 + 加权 ≥3.0 + 合规。</div></div>
+    <div class="rr"><div class="rrk">$/合格片</div><div class="rrv mint">$0.467</div><div class="rrd">总成本 ÷ 合格片数。越左越省。</div></div>
+    <div class="rr"><div class="rrk">静止秒</div><div class="rrv">11%</div><div class="rrd">逐秒帧差里几乎不动的秒数；红线 25%。看展开行里的信号。</div></div>
+  </div>
+  <div class="callout"><b>读表口诀：</b>先看 exec 和合格率（能不能用），再看 $/合格片（贵不贵），最后看加权分（好不好）与展开的片子（信不信）。分数只是入口，片子才是结论。</div>
+</section>
+
+<section class="gsec" id="g-榜单指标">
+  <div class="gh"><span class="n">榜单指标</span><h2>榜单指标</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th style="width:150px">词</th><th>一句话解释</th><th style="width:150px">在哪看到</th></tr></thead><tbody>
+    <tr><td style="font-weight:600;white-space:nowrap">加权分</td><td class="w">10 个信号按「场景权重」合成的 0–5 分。只在本场景内可比，不跨场景比。</td><td class="w" style="color:var(--dim2);font-size:12px">排行榜「加权分」列</td></tr><tr><td style="font-weight:600;white-space:nowrap">±CI</td><td class="w">95% 置信区间，看这一格的分数有多大不确定性。区间越宽，越别当真。n=2 时它只表示“这两条差多少”，不是严格统计。</td><td class="w" style="color:var(--dim2);font-size:12px">加权分下面的 ±0.02</td></tr><tr><td style="font-weight:600;white-space:nowrap">同档</td><td class="w">当前场景、当前栈下，95% CI 有重叠的模型算同档，档内不宣称谁更高。全部重叠就显示 —。</td><td class="w" style="color:var(--dim2);font-size:12px">表格「同档」列</td></tr><tr><td style="font-weight:600;white-space:nowrap">exec</td><td class="w">层 A 执行通过率：有没有产出 MP4、规格是否达标、能否重建。</td><td class="w" style="color:var(--dim2);font-size:12px">排行榜「exec」列</td></tr><tr><td style="font-weight:600;white-space:nowrap">合格率</td><td class="w">层 A 全过、且加权分 ≥ 3.0、且合规的 run 占比。</td><td class="w" style="color:var(--dim2);font-size:12px">排行榜「合格率」列</td></tr><tr><td style="font-weight:600;white-space:nowrap">合格片</td><td class="w">通过层 A + 加权 ≥ 3.0 + 合规的片子。$ / 合格片 的分母。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页 · 合格线</td></tr><tr><td style="font-weight:600;white-space:nowrap">$/合格片</td><td class="w">本场景总成本 ÷ 合格片数。比 $/条 更值得看：跑不通的片子不该摊到成本里。</td><td class="w" style="color:var(--dim2);font-size:12px">价格 × 交付 散点</td></tr><tr><td style="font-weight:600;white-space:nowrap">$/条</td><td class="w">本场景单条 run 的平均成本（含失败）。</td><td class="w" style="color:var(--dim2);font-size:12px">排行榜「$/条」列</td></tr><tr><td style="font-weight:600;white-space:nowrap">迭代</td><td class="w">平均几次「写→渲染→检查」才第一次成功出片。越低越好。</td><td class="w" style="color:var(--dim2);font-size:12px">排行榜「迭代」列</td></tr><tr><td style="font-weight:600;white-space:nowrap">耗时</td><td class="w">单条从开始到拿到 MP4 的平均墙钟时间（秒）。</td><td class="w" style="color:var(--dim2);font-size:12px">排行榜「耗时」列</td></tr><tr><td style="font-weight:600;white-space:nowrap">n</td><td class="w">该格由几条 run 算出来。本站目前每格 n=2（每栈 1 条），没有统计显著性。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页 · 诚实交代</td></tr>
+  </tbody></table></div>
+</section><section class="gsec" id="g-10 个信号">
+  <div class="gh"><span class="n">10 个信号</span><h2>10 个信号</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th style="width:150px">词</th><th>一句话解释</th><th style="width:150px">在哪看到</th></tr></thead><tbody>
+    <tr><td style="font-weight:600;white-space:nowrap">A1 构图平衡</td><td class="w">视觉重心是否稳定、留白是否合理；用亮度质心偏移与象限能量熵近似。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr><tr><td style="font-weight:600;white-space:nowrap">A2 配色</td><td class="w">色相数量、饱和度、前后景对比；用 12 色相直方图与 ΔE 近似。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr><tr><td style="font-weight:600;white-space:nowrap">A3 字体排印</td><td class="w">字体族数量、字号层级、对齐网格、最小字号。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr><tr><td style="font-weight:600;white-space:nowrap">A4 元素密度</td><td class="w">每 100 万像素有多少元素；是否满屏或太空；是否随 beat 起伏。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr><tr><td style="font-weight:600;white-space:nowrap">E1 语义承载</td><td class="w">每个 beat 的文案与画面是否对得上；OCR 文字与图形是否匹配。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr><tr><td style="font-weight:600;white-space:nowrap">E2 视觉化程度</td><td class="w">画面里图形/图表占比；文字像素占画面比例（&gt;70% = 用字幕当画面）。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr><tr><td style="font-weight:600;white-space:nowrap">E3 可读性</td><td class="w">OCR 覆盖率、最小字号（屏高占比）、对比度、是否裁切。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr><tr><td style="font-weight:600;white-space:nowrap">T1 节奏起伏</td><td class="w">逐秒运动包络：静止秒比、变异系数；是否一直静止或全程匀速。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr><tr><td style="font-weight:600;white-space:nowrap">T2 剪辑密度</td><td class="w">每分钟切了几次、转场类型是否多样。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr><tr><td style="font-weight:600;white-space:nowrap">T3 积累-释放</td><td class="w">运动包络是否「低 → 爬升 → 突增 → 回落」；有没有铺垫与释放。</td><td class="w" style="color:var(--dim2);font-size:12px">信号表</td></tr>
+  </tbody></table></div>
+</section><section class="gsec" id="g-制作术语">
+  <div class="gh"><span class="n">制作术语</span><h2>制作术语</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th style="width:150px">词</th><th>一句话解释</th><th style="width:150px">在哪看到</th></tr></thead><tbody>
+    <tr><td style="font-weight:600;white-space:nowrap">beat</td><td class="w">节拍 / 段。六段弧：钩子 6% · 锚点 16% · 机制 33% · 转折 17% · 落点 16% · 引用 12%。</td><td class="w" style="color:var(--dim2);font-size:12px">教程 · 六段 beat</td></tr><tr><td style="font-weight:600;white-space:nowrap">钩子</td><td class="w">开头 0–6%：一个问题、一个反常识或一个画面冲击，让人停下来。</td><td class="w" style="color:var(--dim2);font-size:12px">教程 · 六段 beat</td></tr><tr><td style="font-weight:600;white-space:nowrap">锚点</td><td class="w">建立可信：文献、历史、日常场景；让观众相信你要讲的东西。</td><td class="w" style="color:var(--dim2);font-size:12px">教程 · 六段 beat</td></tr><tr><td style="font-weight:600;white-space:nowrap">机制</td><td class="w">讲清「为什么 / 怎么做到」，是全片最长的段，通常 1/3。</td><td class="w" style="color:var(--dim2);font-size:12px">教程 · 六段 beat</td></tr><tr><td style="font-weight:600;white-space:nowrap">转折</td><td class="w">制造「啊哈」：对比、反转、反例。</td><td class="w" style="color:var(--dim2);font-size:12px">教程 · 六段 beat</td></tr><tr><td style="font-weight:600;white-space:nowrap">落点</td><td class="w">回到现实：应用、数据、行动。</td><td class="w" style="color:var(--dim2);font-size:12px">教程 · 六段 beat</td></tr><tr><td style="font-weight:600;white-space:nowrap">引用</td><td class="w">收尾：来源、延伸、署名。</td><td class="w" style="color:var(--dim2);font-size:12px">教程 · 六段 beat</td></tr><tr><td style="font-weight:600;white-space:nowrap">五区布局</td><td class="w">顶标签 / 中央演示区 / 注释带 / 双语字幕带 / 安全区。</td><td class="w" style="color:var(--dim2);font-size:12px">教程 · 视觉语法</td></tr><tr><td style="font-weight:600;white-space:nowrap">视觉主体</td><td class="w">一个 beat 里观众眼睛要盯着的东西；没有主体 = 只有字幕在动。</td><td class="w" style="color:var(--dim2);font-size:12px">教程 · 视觉语法</td></tr><tr><td style="font-weight:600;white-space:nowrap">静止秒</td><td class="w">逐秒帧差里「几乎没动」的秒数占比；红线 25%。</td><td class="w" style="color:var(--dim2);font-size:12px">自测 · 方法页</td></tr><tr><td style="font-weight:600;white-space:nowrap">死帧</td><td class="w">黑屏、纯色、亮度极低或极高的坏帧。</td><td class="w" style="color:var(--dim2);font-size:12px">自测 · 方法页</td></tr><tr><td style="font-weight:600;white-space:nowrap">OCR 覆盖</td><td class="w">字幕/文字被 OCR 读出来的比例；≥95% 才算可读。</td><td class="w" style="color:var(--dim2);font-size:12px">信号 E3</td></tr><tr><td style="font-weight:600;white-space:nowrap">vibe-knowledge</td><td class="w">抖音 Vibe 知识大赏的视觉语法：深色底、无旁白、双语字幕、六段 beat、合成 BGM。</td><td class="w" style="color:var(--dim2);font-size:12px">工具页</td></tr>
+  </tbody></table></div>
+</section><section class="gsec" id="g-评测体系">
+  <div class="gh"><span class="n">评测体系</span><h2>评测体系</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th style="width:150px">词</th><th>一句话解释</th><th style="width:150px">在哪看到</th></tr></thead><tbody>
+    <tr><td style="font-weight:600;white-space:nowrap">R0 确定性</td><td class="w">ffmpeg / Pillow / OCR 脚本，只出事实（规格、运动、可读性）。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页 · 谁打分</td></tr><tr><td style="font-weight:600;white-space:nowrap">R1 参考模型</td><td class="w">DOVER / Q-Align 等自然视频质量模型，只做参考序；τ 不达标就移除。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页</td></tr><tr><td style="font-weight:600;white-space:nowrap">R2 MLLM 裁判</td><td class="w">两个家族的大模型做换序成对比较，只判「两条谁更好」。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页</td></tr><tr><td style="font-weight:600;white-space:nowrap">R3 人类</td><td class="w">盲投 + 专家 rubric，作为金标准；每场景 8 条。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页</td></tr><tr><td style="font-weight:600;white-space:nowrap">层 A / B / C / D</td><td class="w">A 能不能出片 → B 会不会动/能不能读 → C 好不好看 → D 合规不合格。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页</td></tr><tr><td style="font-weight:600;white-space:nowrap">保真度探针</td><td class="w">每轮前用 6 项测试确认「模型确实是那个模型」；本轮 5/6（P4 跳过）。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页 · 探针</td></tr><tr><td style="font-weight:600;white-space:nowrap">证伪关卡</td><td class="w">6 道校验（人类金标准、已知答案、重复性、一致性…），过不了就不发榜。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页</td></tr><tr><td style="font-weight:600;white-space:nowrap">MOCK</td><td class="w">示例数据，由脚本确定性生成；用于评审 UI 与口径，不代表真实模型表现。</td><td class="w" style="color:var(--dim2);font-size:12px">每页顶部黄条</td></tr><tr><td style="font-weight:600;white-space:nowrap">加权分 vs 总分</td><td class="w">本站不做跨场景总分：45 秒广告和 150 秒科普的权重不同，硬合一个数是撒谎。</td><td class="w" style="color:var(--dim2);font-size:12px">方法页 · 为什么不做总分</td></tr>
+  </tbody></table></div>
+</section>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
+</body></html>

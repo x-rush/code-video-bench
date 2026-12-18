@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>数据与引用 · Code Video Bench</title>
+<meta name="description" content="下载 312 条运行记录、汇总、60 题、模型与评分口径，及 BibTeX 引用。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="数据与引用 · Code Video Bench"/>
+<meta property="og:description" content="下载 312 条运行记录、汇总、60 题、模型与评分口径，及 BibTeX 引用。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="submit.html" class="">自测</a><a href="method.html" class="">方法</a><details class="nav-more"><summary>更多</summary><div class="nav-menu"><a href="starter.html" class="">5 分钟 Starter</a><a href="prompts.html" class="">60 题 Prompt 套件</a><a href="storyboard.html" class="">150s 分镜示例</a><a href="glossary.html" class="">术语表</a><a href="estimate.html" class="">成本 / 时间估算</a><a href="faq.html" class="">FAQ · 报错速查</a><a href="inspiration.html" class="">灵感墙</a><a href="data.html" class="on">数据下载与引用</a><a href="changelog.html" class="">更新日志</a></div></details></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="crumb"><a href="method.html">方法</a><i>/</i><span>数据与引用</span></div>
+<div class="page-head">
+  <div class="eyebrow">P1 · DATA & CITATION</div>
+  <h1>数据下载<br/>与<em style="font-style:normal;color:var(--amber)">引用</em></h1>
+  <p class="lede">页面上的每个数字都有出处：312 条运行记录、汇总、60 道题、模型价目、评分口径。全部开放下载，欢迎复核、二次分析或拿去做你自己的表。</p>
+  <div class="meta"><span class="stat">MOCK 数据 · 明确标注</span><span class="stat">JSON + CSV</span><span class="stat">MIT</span></div>
+</div>
+
+<section class="gsec" id="download">
+  <div class="gh"><span class="n">00</span><h2>下载</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>文件</th><th>内容</th><th>大小</th><th>下载</th></tr></thead><tbody>
+    <tr><td class="m">runs.json</td><td class="w">312 条 run：模型、场景、栈、10 信号、成本、耗时</td><td class="m dim">402 KB</td><td><a class="amber" href="data/runs.json" download>↓ 下载</a></td></tr><tr><td class="m">summary.json</td><td class="w">模型汇总、场景榜、热度、权重</td><td class="m dim">106 KB</td><td><a class="amber" href="data/summary.json" download>↓ 下载</a></td></tr><tr><td class="m">runs.csv</td><td class="w">同 runs.json 的扁平 CSV，可直接进表格</td><td class="m dim">71 KB</td><td><a class="amber" href="data/runs.csv" download>↓ 下载</a></td></tr><tr><td class="m">prompts.json</td><td class="w">60 道题 + 系统提示 + 任务模板</td><td class="m dim">33 KB</td><td><a class="amber" href="data/prompts.json" download>↓ 下载</a></td></tr><tr><td class="m">models.json</td><td class="w">13 个模型：厂商、档位、价目、路由</td><td class="m dim">2 KB</td><td><a class="amber" href="data/models.json" download>↓ 下载</a></td></tr><tr><td class="m">scenarios.json</td><td class="w">12 个场景：时长、画幅、权重、热度依据</td><td class="m dim">5 KB</td><td><a class="amber" href="data/scenarios.json" download>↓ 下载</a></td></tr><tr><td class="m">scoring.json</td><td class="w">10 信号、1/3/5 锚点、权重、校验阈值</td><td class="m dim">5 KB</td><td><a class="amber" href="data/scoring.json" download>↓ 下载</a></td></tr><tr><td class="m">tools.json</td><td class="w">12 个开源工具 / 技能 / 基准（star 为 2026-12-17）</td><td class="m dim">10 KB</td><td><a class="amber" href="data/tools.json" download>↓ 下载</a></td></tr>
+  </tbody></table></div>
+  <p class="small" style="margin-top:8px">所有数据由 <code>bench/mock/gen.mjs</code> 确定性生成（同一 seed 得到同一份）；真实跑批后会由 <code>bench/score.mjs</code> 产出同结构数据。</p>
+</section>
+
+<section class="gsec" id="schema">
+  <div class="gh"><span class="n">01</span><h2>字段速查（runs.json）</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>字段</th><th>含义</th><th>示例</th></tr></thead><tbody>
+    <tr><td class="m">run_id</td><td class="w">一次运行：阶段-场景-栈-模型-组-序号</td><td class="m dim" style="font-size:11px">p1-A-S1-gpt-6.3-astra-raw-1</td></tr><tr><td class="m">model</td><td class="w">模型 id / 名称 / 厂商 / 档位</td><td class="m dim" style="font-size:11px">gpt-6.3-astra</td></tr><tr><td class="m">stack</td><td class="w">渲染栈 S1 HTML/GSAP 或 S2 Remotion</td><td class="m dim" style="font-size:11px">S1</td></tr><tr><td class="m">metrics.exec_ok</td><td class="w">层 A：是否产出可解码成片</td><td class="m dim" style="font-size:11px">true</td></tr><tr><td class="m">metrics.duration_s</td><td class="w">成片时长（秒）</td><td class="m dim" style="font-size:11px">152.28</td></tr><tr><td class="m">metrics.static_second_ratio</td><td class="w">静止秒占比（红线 0.25）</td><td class="m dim" style="font-size:11px">0.11</td></tr><tr><td class="m">metrics.motion_density</td><td class="w">运动密度（1–5）</td><td class="m dim" style="font-size:11px">3.82</td></tr><tr><td class="m">metrics.dead_frame_rate</td><td class="w">死帧率</td><td class="m dim" style="font-size:11px">0</td></tr><tr><td class="m">metrics.ocr_coverage</td><td class="w">字幕 OCR 覆盖率</td><td class="m dim" style="font-size:11px">0.99</td></tr><tr><td class="m">metrics.aesthetic</td><td class="w">审美均分（0–5）</td><td class="m dim" style="font-size:11px">4.49</td></tr><tr><td class="m">metrics.weighted_score</td><td class="w">该场景加权分（0–5）</td><td class="m dim" style="font-size:11px">3.81</td></tr><tr><td class="m">metrics.signals</td><td class="w">A1–A4 / E1–E3 / T1–T3 十个信号</td><td class="m dim" style="font-size:11px">{...}</td></tr><tr><td class="m">tokens / cost_usd</td><td class="w">in_k / out_k 与单条成本</td><td class="m dim" style="font-size:11px">81 / 31 / $1.888</td></tr><tr><td class="m">pass / failure</td><td class="w">是否合格 / 失败归因</td><td class="m dim" style="font-size:11px">true / null</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="gsec" id="cite">
+  <div class="gh"><span class="n">02</span><h2>引用</h2></div>
+  <div class="code"><div class="code-h"><span>BibTeX</span><button class="copy" type="button">复制</button></div><pre>@misc{codevideobench2026,
+  title  = {Code Video Bench: a scenario-weighted leaderboard for code-generated videos},
+  author = {x-rush},
+  year   = {2026},
+  url    = {https://code2video.x-rush.ai}
+}</pre></div>
+  <p class="small">引用时请注明：数据为 MOCK 示例阶段（2026-12），不代表任何模型的真实表现；外部工具 star 数与许可信息以 2026-12-17 为准。</p>
+  <div class="callout"><b>许可：</b>代码以 MIT 发布（见 <a href="https://github.com/x-rush/code-video-bench/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>）；数据与文字内容可自由用于研究与教学，请保留出处链接。</div>
+</section>
+
+<section class="gsec" id="repro">
+  <div class="gh"><span class="n">03</span><h2>重新生成 / 复核</h2></div>
+  <div class="code"><div class="code-h"><span>终端</span><button class="copy" type="button">复制</button></div><pre>node bench/mock/gen.mjs        # 重新生成 312 条 MOCK 数据（确定性）
+node site/build.mjs           # 重建 342 页静态站
+node bench/selfcheck.mjs x.mp4 --scenario H   # 对任意视频做 R0 自测</pre></div>
+  <p class="small">想改口径？改 <code>bench/config/scoring.json</code>（唯一真源），再重建数据与站点。</p>
+</section>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
+</body></html>

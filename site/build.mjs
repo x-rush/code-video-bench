@@ -34,7 +34,8 @@ const AES = new Map(MODELS.map((m) => [m.id, aesCI(m.id)]));
 const AES_HALF = Object.fromEntries([...AES].map(([k, v]) => [k, +v.half.toFixed(3)]));
 const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
-const NAV = [['index.html', '排行榜'], ['scenarios.html', '场景'], ['guide.html', '教程'], ['tools.html', '工具'], ['method.html', '方法']];
+const NAV = [['index.html', '排行榜'], ['scenarios.html', '场景'], ['guide.html', '教程'], ['tools.html', '工具'], ['submit.html', '自测'], ['method.html', '方法']];
+const MORE = [['starter.html', '5 分钟 Starter'], ['prompts.html', '60 题 Prompt 套件'], ['storyboard.html', '150s 分镜示例'], ['glossary.html', '术语表'], ['estimate.html', '成本 / 时间估算'], ['faq.html', 'FAQ · 报错速查'], ['inspiration.html', '灵感墙'], ['data.html', '数据下载与引用'], ['changelog.html', '更新日志']];
 const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E";
 
 function page({ title, path, body, desc, og }) {
@@ -52,13 +53,13 @@ ${og ? `<meta property="og:image" content="${esc(og)}"/>` : ''}
 </head><body>
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
-  <div class="nav-links">${NAV.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('')}</div>
+  <div class="nav-links">${NAV.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('')}<details class="nav-more"><summary>更多</summary><div class="nav-menu">${MORE.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('')}</div></details></div>
 </div></nav>
 <div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
 ${body}
 <footer><div class="wrap">
   <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
-  <div class="fl"><a href="guide.html">做一条 Code2Video</a><a href="tools.html">工具与方法论</a><a href="method.html">方法与口径</a><span>MOCK · 2026-12</span></div>
+  <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
 </div></footer>
 <button class="totop" id="totop" aria-label="回到顶部">↑</button>
 <script>
@@ -104,6 +105,12 @@ const boardBody = `<div class="wrap">
     <div class="step"><span class="n">01</span><div><div class="t">选一个场景</div><div class="d">按外部热度排（抖音播放、招投标价），不是按我们的分数。分数只在场景内比较。</div></div></div>
     <div class="step"><span class="n">02</span><div><div class="t">看两列数字</div><div class="d">「加权分 ±CI」看质量，「$/合格片」看成本。跑不通或违规的片子不进合格分母。</div></div></div>
     <div class="step"><span class="n">03</span><div><div class="t">点开看片</div><div class="d">每一行都能展开：两套栈的成片、10 个信号分项。分数只是参考，你自己看。 <a href="guide.html" style="color:var(--amber)">新手教程 →</a></div></div></div>
+  </div>
+  <div class="routebar">
+    <a href="starter.html"><span class="rk">我要做一条</span><b>5 分钟 Starter →</b><em>下载就能渲染</em></a>
+    <a href="prompts.html"><span class="rk">缺个题</span><b>60 道 Prompt →</b><em>12 场景 × 5 题</em></a>
+    <a href="submit.html"><span class="rk">做完了</span><b>自测 / 提交 →</b><em>R0 体检 + 上架</em></a>
+    <a href="scenarios.html"><span class="rk">只想看片</span><b>12 个场景 →</b><em>每个 26 条</em></a>
   </div>
 </div>
 
@@ -356,6 +363,7 @@ ${crumb([['排行榜', 'index.html'], ['场景', 'scenarios.html'], [s.name, nul
   <div class="wcell"><div class="wk">张力</div><div class="wv" style="color:var(--coral)">${W.T}%</div><div class="wd">节奏 · 剪辑 · 积累-释放</div></div>
   <div class="wcell"><div class="wk">合规</div><div class="wv" style="color:${s.regulated ? 'var(--coral)' : 'var(--dim2)'}">${W.compliance}%</div><div class="wd">${esc(W.why)}</div></div>
 </div>
+<div class="sc-tasks"><span class="sct-k">本场景 5 道题</span>${TASKS.filter((t) => t.scenario === s.id).map((t) => `<a href="prompts.html#psc-${s.id}" title="复制 prompt">${esc(t.title)}</a>`).join('')}<a class="sct-more" href="prompts.html#psc-${s.id}">去拿 Prompt →</a></div>
 
 <section style="padding-top:26px">
   <div class="sec-head"><h2>全部片子</h2><span class="note">13 模型 × 2 栈 · 按本场景参考分排序 · 分数只是参考，先自己看</span></div>
@@ -547,6 +555,13 @@ ${crumb([['排行榜', 'index.html'], ['场景', 'scenario-' + sc.id + '.html'],
 </section>
 
 <section>
+  <div class="sec-head"><h2>复跑这条</h2><span class="note">同题、同栈、同 prompt；真实跑批后这里会是实际命令</span></div>
+  ${codeBlock('复跑命令', (function(){ const t = TASKS.find(x => x.scenario === sc.id && x.title === r.task); return '# 1. 取题目 prompt（' + (t ? t.id : sc.id) + '）\n#    prompts.html#psc-' + sc.id + '\n# 2. 用 ' + r.stack.name + ' 栈，把 prompt 喂给模型\n# 3. 渲染后自测\nnode bench/selfcheck.mjs out/' + r.run_id + '.mp4 --scenario ' + sc.id; })())}
+  ${codeBlock('run.json（MOCK 示例）', JSON.stringify({ run_id: r.run_id, model: m.id, stack: r.stack.id, scenario: sc.id, task: r.task, prompt_id: (TASKS.find(x => x.scenario === sc.id && x.title === r.task) || {}).id || null, video: { provider: 'bilibili', id: 'BV_MOCK' }, cost_usd: r.cost_usd, token: r.tokens || null }, null, 2))}
+  <p class="small" style="margin-top:8px">真实跑批后，run.json → video{provider,id} 会接 B站 / YouTube 播放器；这里同时会给出可复制的 prompt 与命令。</p>
+</section>
+
+<section>
   <div class="sec-head"><h2>证据文件</h2><span class="note">真实跑批后每一项都是可下载的实体文件</span></div>
   <details class="drawer" open><summary>展开全部证据（5 项）</summary>
   <div class="evbody">${[['video.mp4', 'B站 / YouTube 嵌入或本地文件；run.json → video{provider,id}'], ['source/', '模型写出的工程与一条命令重建说明'], ['render.log', '渲染器 stdout / stderr 全文'], ['score.json', '层 A/B/C/D 原始指标与 10 信号'], ['run.json', 'prompt / 参数 / token / provider / 成本']].map(([f, d]) => `<div class="evidence"><div class="fn">${f}</div><div class="ds">${esc(d)}</div></div>`).join('')}</div></details>
@@ -621,6 +636,13 @@ const guideBody = `<div class="wrap">
   <h1>做一条 <em style="font-style:normal;color:var(--amber)">Code2Video</em></h1>
   <p class="lede">不是「让 AI 生成视频」，而是<b style="color:var(--paper)">让模型写代码，把知识画出来</b>。一条合格的片子 = 一个反直觉的题 + 六段 beat + 一个可渲染工程 + 一条 MP4 + 一份可复现的证据。下面是完整的做法。</p>
   <div class="meta"><span class="stat">读完约 12 分钟</span><span class="stat">含 beat 表 / 提示词 / 自检清单</span><span class="stat">对应本站评测口径</span></div>
+</div>
+<div class="quickrow">
+  <a href="starter.html"><b>5 分钟 Starter</b><span>下载就能跑出第一条 MP4</span></a>
+  <a href="prompts.html"><b>60 道题</b><span>12 场景 × 5 题，复制即用</span></a>
+  <a href="storyboard.html"><b>150s 分镜示例</b><span>17 镜逐镜照抄</span></a>
+  <a href="submit.html"><b>自测与提交</b><span>R0 体检 → 上架</span></a>
+  <a href="glossary.html"><b>术语表</b><span>30 秒读懂这张表</span></a>
 </div>
 <div class="guide-layout">
   <aside class="toc"><div class="tk">目录</div>${GUIDE_TOC.map(([id, n, t]) => `<a href="#${id}"><em>${n}</em>${esc(t)}</a>`).join('')}</aside>
@@ -826,6 +848,7 @@ ${TOOLS.groups.map((g) => `<section class="toolgroup" id="${g.id}">
     <div class="col"><div class="k">口径</div><h3>方法与打分</h3><p>四类评审者、10 个信号与 1/3/5 锚点、场景权重、6 道证伪关卡。<a href="method.html">查看 →</a></p></div>
     <div class="col"><div class="k">来源</div><h3>参考链接</h3><p><a href="https://github.com/showlab/Code2Video" target="_blank" rel="noopener">Code2Video</a> · <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> · <a href="https://www.remotion.dev/docs/agents/skills" target="_blank" rel="noopener">Remotion Skills</a> · <a href="https://github.com/xiazhuo123456789/vibe-knowledge-video" target="_blank" rel="noopener">vibe-knowledge-video</a> · <a href="https://cloud.tencent.com.cn/developer/article/2765339" target="_blank" rel="noopener">四栈实测</a></p></div>
   </div>
+  <div class="cta-row"><a class="btn amber" href="starter.html">用 HyperFrames 跑一条 →</a><a class="btn" href="estimate.html">算算一条多少钱 →</a><a class="btn" href="prompts.html">拿 60 道题 →</a><a class="btn" href="faq.html">许可与报错 →</a></div>
 </section>
 </div>`;
 
@@ -910,8 +933,718 @@ node bench/score.mjs
 # 聚合 + 重建站点
 node bench/aggregate.mjs && node site/build.mjs`)}
   <p class="small">当前站点为 MOCK 数据：每页顶部有黄色横幅说明。真实跑批后只替换 <code style="font-family:var(--font-mono);font-size:11.5px;color:var(--amber)">site/data/*.json</code> 与 <code style="font-family:var(--font-mono);font-size:11.5px;color:var(--amber)">assets/</code>，页面代码不变。</p>
+  <div class="cta-row"><a class="btn" href="glossary.html">术语表 →</a><a class="btn" href="data.html">数据下载与引用 →</a><a class="btn" href="changelog.html">更新日志 →</a><a class="btn" href="submit.html">自测与提交 →</a></div>
 </div>
 </div>`;
+
+
+/* =====================================================================
+   P0/P1/P2 — 内容页（starter / prompts / submit / glossary / storyboard /
+   faq / inspiration / data / changelog / estimate）
+   ===================================================================== */
+const PROMPTS = JSON.parse(readFileSync(join(HERE, '..', 'bench', 'config', 'prompts.json'), 'utf8'));
+const TASKS = PROMPTS.tasks;
+const SYS_PROMPT = PROMPTS.system_prompt;
+const TASK_TEMPLATE = PROMPTS.task_template;
+const REPO = 'https://github.com/x-rush/code-video-bench';
+const STACK_NAMES = ['HyperFrames（S1 · HTML/GSAP）', 'Remotion（S2 · React）'];
+
+function promptFor(t, stack = 'HyperFrames（S1 · HTML/GSAP）') {
+  return TASK_TEMPLATE
+    .replace('{{title}}', t.title)
+    .replace('{{must_cover}}', t.must_cover.map((x, i) => `${i + 1}. ${x}`).join('\n'))
+    .replace('{{duration}}', String(t.duration))
+    .replace('{{aspect}}', t.aspect)
+    .replace('{{ref_desc}}', t.ref_desc)
+    .replace('{{stack_name}}', stack);
+}
+
+const starterBody = `<div class="wrap">
+${crumb([['教程', 'guide.html'], ['Starter', null]])}
+<div class="page-head">
+  <div class="eyebrow">P0 · STARTER · 5 分钟</div>
+  <h1>5 分钟，<br/>跑出第一条 <em style="font-style:normal;color:var(--amber)">MP4</em></h1>
+  <p class="lede">一条真实的 45 秒 Code2Video：NOVA 耳机新品预告，1920×1080 / 30fps / 双语字幕 / 无旁白。全部画面由一个 HTML + GSAP 时间线写出来，渲染只要 25 秒——不需要装剪辑软件。</p>
+  <div class="meta"><span class="stat">HyperFrames 0.10.43</span><span class="stat"><b>45s</b> 成片</span><span class="stat"><b>25.9s</b> 渲染</span><span class="stat"><b>0 error</b> check</span><span class="stat"><b>层 A/B</b> 自测通过</span></div>
+</div>
+
+<div class="starter-grid">
+  <div class="starter-main">
+    <video class="starter-video" controls playsinline preload="metadata" poster="assets/starter/poster.jpg"><source src="assets/starter/nova-45s.mp4" type="video/mp4"/></video>
+    <p class="small" style="margin-top:8px">上面这条是真的由 starter 工程渲染出来的（7.5 MB → 压到 4.3 MB 便于网页播放）。NOVA 是虚构品牌，不是真实产品；榜单上的分数是 MOCK，这条片子的帧和渲染时间是真实的。</p>
+  </div>
+  <aside class="sidecard starter-files">
+    <div class="sidecard-h"><b>下载就能跑</b><span class="sidehint">4 个文件</span></div>
+    <ul class="filelist">
+      <li><span>index.html</span><em>26 KB · 全片</em></li>
+      <li><span>package.json</span><em>3 条命令</em></li>
+      <li><span>hyperframes.json</span><em>工程配置</em></li>
+      <li><span>README.md</span><em>怎么做</em></li>
+    </ul>
+    <a class="btn amber" href="assets/starter/nova-starter.zip">↓ 下载 nova-starter.zip</a>
+    <a class="btn" href="https://github.com/x-rush/code-video-bench/tree/main/starter" target="_blank" rel="noopener">在 GitHub 看源码 ↗</a>
+    <p class="small" style="margin-top:10px">版本钉死 <code style="font-family:var(--font-mono);color:#e6c98f">hyperframes@0.10.43</code>，保证你跑出一样的结果。</p>
+  </aside>
+</div>
+
+<section class="gsec" id="run">
+  <div class="gh"><span class="n">00</span><h2>准备：Node 与 FFmpeg</h2></div>
+  <p>HyperFrames 需要 <b>Node.js ≥ 22.19</b> 与 <b>FFmpeg</b>。先检查：</p>
+  ${codeBlock('检查依赖', 'node -v          # 需要 >= 22.19\nffmpeg -version\nffprobe -version')}
+  <div class="callout">没装？macOS：<code>brew install ffmpeg</code>；Node 用 nvm 或官网安装包。不想装环境的话，跳到最后「<a href="#paths">三条上手路径</a>」。</div>
+
+  <div class="gh" style="margin-top:28px"><span class="n">01</span><h2>跑起来：4 条命令</h2></div>
+  ${codeBlock('终端', 'unzip nova-starter.zip && cd nova-starter\n\nnpm run check      # 可选：静态检查（字体、时间线、重叠 tween）\nnpm run dev        # 在浏览器里预览\nnpm run render     # 渲染成 MP4 → renders/starter_*.mp4\nnode ../bench/selfcheck.mjs renders/starter_*.mp4 --scenario H')}
+  <p>最后一行会用本站的 <a href="submit.html">自测脚本</a> 体检：规格、静止秒、死帧。你应该看到 <b>层 A/B 通过</b>。渲染约 25 秒，成片在 <code>renders/</code> 目录。</p>
+  <div class="callout ok"><b>实测记录（本页视频就是这样生成的）：</b> check 0 error（仅 1 条 <code>film_silent</code> 提醒，因为这条片子刻意没有音轨）；render 25.9s；45.0s · 1920×1080 · 30fps · h264；自测静止秒 20%（&lt;25%）、无死帧、无黑屏。</div>
+
+  <div class="gh" style="margin-top:28px"><span class="n">02</span><h2>改一个数，重渲染</h2></div>
+  <p>打开 <code>index.html</code>，最上面的 <code>--amber</code> 换个颜色，或把 <code>#s5 .name</code> 的 NOVA 换成你的品牌名，然后 <code>npm run render</code>。这就是从「看教程」到「做自己的」之间最短的一步。</p>
+  ${codeBlock('index.html · 开头', ':root {\n  --ground: #0a0a1e;\n  --ink: #f2efe8;\n  --amber: #ffb454;   /* 换成你的强调色 */\n}')}
+</section>
+
+<section class="gsec" id="how">
+  <div class="gh"><span class="n">03</span><h2>这 45 秒里发生了什么</h2></div>
+  <p>它严格按六段 beat 搭：钩子 6% / 锚点 16% / 机制 33% / 转折 17% / 落点 16% / 引用 12%。</p>
+  <div class="tblwrap"><table class="data"><thead><tr><th>段落</th><th>时间</th><th>画面</th><th>任务</th></tr></thead><tbody>
+    <tr><td style="font-weight:600">钩子</td><td class="m">0:00–0:03</td><td class="w">大字「世界，太吵了。」+ 声波条</td><td>3 秒内让人停下</td></tr>
+    <tr><td style="font-weight:600">锚点</td><td class="m">0:03–0:10</td><td class="w">地铁 85 dB 数字 + 噪声计</td><td>建立日常可信的场景</td></tr>
+    <tr><td style="font-weight:600">机制</td><td class="m">0:10–0:19.5</td><td class="w">声波收成一条线，−42 dB 计数</td><td>讲清「怎么做到」</td></tr>
+    <tr><td style="font-weight:600">转折</td><td class="m">0:19.5–0:25</td><td class="w">85 dB → 43 dB 对照</td><td>把结果可视化</td></tr>
+    <tr><td style="font-weight:600">转折 / 落点</td><td class="m">0:25–0:32</td><td class="w">「安静，但不隔绝」三个卖点</td><td>制造「原来如此」</td></tr>
+    <tr><td style="font-weight:600">落点</td><td class="m">0:32–0:40</td><td class="w">NOVA 耳机 + 3 个参数 + 开售</td><td>回到行动</td></tr>
+    <tr><td style="font-weight:600">引用</td><td class="m">0:40–0:45</td><td class="w">「让世界，小声一点。」+ 虚构声明</td><td>收尾</td></tr>
+  </tbody></table></div>
+  <p class="small" style="margin-top:10px">完整的六段占比、五区布局与字号规范见 <a href="guide.html#beat">教程</a>；一份 150 秒的逐镜示例见 <a href="storyboard.html">分镜示例</a>。</p>
+</section>
+
+<section class="gsec" id="paths">
+  <div class="gh"><span class="n">04</span><h2>三条上手路径</h2></div>
+  <div class="steps">
+    <div class="st"><div class="k">PATH A · 最省事</div><h3>把 starter 丢给 Agent</h3><p>Claude Code / Cursor / DSH 都行。打开 <code>starter/</code>，对它说：</p><p class="mini-code">读 README 和 index.html，把主题换成「复利：为什么 7% 能翻倍」，保持 60 秒、1920×1080、30fps、双语字幕，渲染并用 bench/selfcheck.mjs 自测。</p><p>它会自己改代码、渲染、看报错。你只需要看片。</p></div>
+    <div class="st"><div class="k">PATH B · 本地 CLI</div><h3>跟着上面的 4 条命令</h3><p>自己装 Node + FFmpeg，下载 zip，跑 <code>npm run render</code>。适合想把每个像素都握在手里的。</p><p>卡住了 → <a href="faq.html">FAQ 报错速查</a>。</p></div>
+    <div class="st"><div class="k">PATH C · 只改内容</div><h3>会一点 HTML 就够了</h3><p>直接改 <code>index.html</code> 里的文案、数字、颜色；时间线已写好，照着 <code>tl.fromTo</code> 复制一段就能加一个镜头。</p><p>想换成 150 秒？把 <code>data-duration</code> 与时间线拉长，再加 3 个场景。</p></div>
+  </div>
+</section>
+
+<section class="gsec" id="errors">
+  <div class="gh"><span class="n">05</span><h2>最容易卡住的 5 件事</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>症状</th><th>原因</th><th>改法</th></tr></thead><tbody>
+    <tr><td class="m">command not found: ffmpeg</td><td class="w">没装 FFmpeg</td><td class="w"><code>brew install ffmpeg</code>；Windows 用官网压缩包并加 PATH</td></tr>
+    <tr><td class="m">font_family_without_font_face</td><td class="w">用了 PingFang SC 等非映射字体</td><td class="w">改用 <code>Noto Sans SC</code>（HyperFrames 会自动映射），或自己写 <code>@font-face</code></td></tr>
+    <tr><td class="m">中文字变豆腐块</td><td class="w">渲染机没有中文字形</td><td class="w">字体栈只留 Noto Sans SC，并在本机安装该字体</td></tr>
+    <tr><td class="m">画面全黑 / 时间线不动</td><td class="w">元素初始 opacity 0 却没有 tween；或没注册 <code>window.__timelines</code></td><td class="w">确保每个元素都有进入 tween；<code>window.__timelines["main"] = tl</code></td></tr>
+    <tr><td class="m">时长不对 / 渲染超时</td><td class="w"><code>data-duration</code> 与时间线长度不一致；首次下载 Chrome 很慢</td><td class="w">两边设成同一个数；第一次渲染多等一会，或换时间重试</td></tr>
+  </tbody></table></div>
+  <p class="small" style="margin-top:8px">更多在 <a href="faq.html">FAQ / 报错速查</a>。</p>
+</section>
+
+<section class="gsec" id="next">
+  <div class="gh"><span class="n">06</span><h2>下一步</h2></div>
+  <div class="steps">
+    <a class="st" href="prompts.html"><div class="k">01 · 有题可练</div><h3>60 道题 →</h3><p>12 场景 × 5 题，每题带「必须讲清」与观感参考，复制即用。</p></a>
+    <a class="st" href="storyboard.html"><div class="k">02 · 有样可抄</div><h3>150s 分镜示例 →</h3><p>《傅里叶变换》逐镜时间、画面、字幕、运动。</p></a>
+    <a class="st" href="submit.html"><div class="k">03 · 有分可测</div><h3>自测 & 提交 →</h3><p>本地跑 R0 体检；准备好就来提交。</p></a>
+  </div>
+</section>
+</div>`;
+
+/* ---------- PROMPTS ---------- */
+const promptsBody = `<div class="wrap">
+${crumb([['教程', 'guide.html'], ['60 题', null]])}
+<div class="page-head">
+  <div class="eyebrow">P0 · PROMPT SUITE · 60 道题</div>
+  <h1>60 道题，<br/><em style="font-style:normal;color:var(--amber)">照着做就行</em></h1>
+  <p class="lede">12 个场景 × 5 题。每一题都写好：反直觉的钩子、必须讲清的要点、观感参考（只给一句话气质描述，不给参考视频），以及时长和画幅。配合 <a href="starter.html">Starter</a> 的工程，复制就能开工。</p>
+  <div class="meta"><span class="stat"><b>12</b> 场景</span><span class="stat"><b>5</b> 题 / 场景</span><span class="stat"><b>60</b> 题</span><span class="stat">45–150s</span><span class="stat"><a class="amber" href="data/prompts.json" download>下载 prompts.json ↓</a></span></div>
+</div>
+
+<section class="gsec" id="how-use">
+  <div class="gh"><span class="n">00</span><h2>怎么用</h2></div>
+  <div class="steps">
+    <div class="st"><div class="k">STEP 1</div><h3>选一题</h3><p>按场景或热度选；新手从 H 营销广告（45s）开始最省时间。</p></div>
+    <div class="st"><div class="k">STEP 2</div><h3>拼接两段 prompt</h3><p>系统提示（所有题相同）＋ 本题任务提示（下面每张卡片可复制）。</p></div>
+    <div class="st"><div class="k">STEP 3</div><h3>开工</h3><p>把 starter 工程交给 Agent；没有 Agent？把任务提示换成你自己写代码的清单也行。</p></div>
+  </div>
+  <h3 style="font-family:var(--font-display);margin:18px 0 6px">系统提示（所有题、所有模型完全一致）</h3>
+  ${codeBlock('system prompt', SYS_PROMPT)}
+  <h3 style="font-family:var(--font-display);margin:18px 0 6px">任务提示模板</h3>
+  ${codeBlock('task template', TASK_TEMPLATE)}
+  <div class="callout"><b>为什么只给「一句话气质描述」？</b> 因为给参考视频会让模型去模仿画面（甚至复读）。给一句「像黑板上推演一支自己画出来的公式」既给方向，又不限制它。</div>
+</section>
+
+<div class="ctl" id="promptfilter">
+  <div class="ctl-row"><span class="ctl-l">场景</span>
+    <button class="chip-tab on" data-psc="all">全部 <span>60</span></button>
+    ${SCEN.map((s) => `<button class="chip-tab" data-psc="${s.id}"><em>${s.heatRank}</em>${s.short}<span>5</span></button>`).join('')}
+  </div>
+</div>
+
+${SCEN.map((s) => `<section class="prompt-sc" id="psc-${s.id}" data-psc="${s.id}">
+  <div class="psh">
+    <div class="psh-l"><span class="pn">${s.id}</span><h2>${esc(s.name)}</h2><span class="pm">${s.duration}s · ${s.aspect} · 热度 #${s.heatRank} · 语法：${esc(s.grammar)}</span></div>
+    <a href="scenario-${s.id}.html">看这个场景的 26 条片子 →</a>
+  </div>
+  <div class="taskgrid">${TASKS.filter((t) => t.scenario === s.id).map((t) => `
+    <article class="taskcard" data-task="${t.id}">
+      <div class="th"><span class="tid">${t.id}</span><span class="tsc">${esc(t.scenarioName)} · ${t.duration}s</span>${t.regulated ? '<span class="badge warn">合规硬约束</span>' : ''}</div>
+      <h3>${esc(t.title)}</h3>
+      <p class="hook">${esc(t.hook)}</p>
+      <div class="must"><div class="mk">必须讲清</div><ol>${t.must_cover.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      <div class="refd"><span>观感参考</span>${esc(t.ref_desc)}</div>
+      <div class="tactions"><button class="copybtn" data-copy-task="${t.id}" type="button">复制 Prompt ⧉</button><details><summary>看完整 prompt</summary><div class="code"><div class="code-h"><span>task prompt · ${t.id}</span><button class="copy" type="button">复制</button></div><pre id="pre-${t.id}">${esc(promptFor(t))}</pre></div></details></div>
+    </article>`).join('')}</div>
+</section>`).join('')}
+
+<section class="gsec" id="next">
+  <div class="gh"><span class="n">01</span><h2>做完之后</h2></div>
+  <div class="steps">
+    <a class="st" href="submit.html"><div class="k">自测</div><h3>测测你的 →</h3><p>本地跑 R0 规格 / 静止秒 / 死帧体检。</p></a>
+    <a class="st" href="guide.html#check"><div class="k">自检</div><h3>10 条清单 →</h3><p>看片时逐条过一遍。</p></a>
+    <a class="st" href="method.html"><div class="k">口径</div><h3>分数怎么算 →</h3><p>加权分、10 信号、场景权重。</p></a>
+  </div>
+</section>
+</div>
+<script>
+var PROMPTS=${JSON.stringify(TASKS.map((t) => ({ id: t.id, title: t.title, must: t.must_cover, ref: t.ref_desc, d: t.duration, a: t.aspect })))};
+var TPL=${JSON.stringify(TASK_TEMPLATE)};
+function promptFor(t){return TPL.replace('{{title}}',t.title).replace('{{must_cover}}',t.must.map(function(x,i){return (i+1)+'. '+x;}).join('\\n')).replace('{{duration}}',String(t.d)).replace('{{aspect}}',t.a).replace('{{ref_desc}}',t.ref).replace('{{stack_name}}','HyperFrames（S1 · HTML/GSAP）');}
+document.querySelectorAll('[data-copy-task]').forEach(function(btn){btn.addEventListener('click',function(){var q=PROMPTS.find(function(x){return x.id===btn.dataset.copyTask;});if(!q)return;var text=promptFor(q);var ok=function(){btn.textContent='已复制 ✓';btn.classList.add('done');setTimeout(function(){btn.textContent='复制 Prompt ⧉';btn.classList.remove('done')},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok();}});});
+document.querySelectorAll('#promptfilter [data-psc]').forEach(function(btn){btn.addEventListener('click',function(){var id=btn.dataset.psc;document.querySelectorAll('#promptfilter [data-psc]').forEach(function(b){b.classList.toggle('on',b===btn);});document.querySelectorAll('.prompt-sc').forEach(function(sec){sec.style.display=(id==='all'||sec.dataset.psc===id)?'':'none';});});});
+</script>`;
+
+/* ---------- SUBMIT / SELFCHECK ---------- */
+const SAMPLE_REPORT = `  Code2Video 自测 · nova-45s.mp4
+  场景 H 营销广告 · 目标 45s · 45.00s · 1920×1080 · 30.00fps · h264
+  ──────────────────────────────────────────────────────────
+  ✓ 有片子、能解码              h264 · 1920×1080 · 45.0s
+  ✓ 规格 1920×1080         1920×1080
+  ✓ 帧率 30fps             30.00 fps
+  ✓ 时长 45s ±3s           45.00s（偏差 0.00s）
+  ✓ 静止秒 < 25%            20%（9/45 秒帧差 < 0.8）
+  ✓ 无死帧                  0 / 90 帧
+  ✓ 全片无黑屏                0 帧平均亮度 < 8
+  ──────────────────────────────────────────────────────────
+  逐秒帧差均值 2.42（0–255）· 运动包络 CV 0.94 · 峰值 11.91
+  结果：层 A/B 通过
+  边界：只查 R0 事实，不评审美，也不是榜单分数。`;
+
+const submitBody = `<div class="wrap">
+${crumb([['教程', 'guide.html'], ['自测与提交', null]])}
+<div class="page-head">
+  <div class="eyebrow">P0 · SELF-CHECK & SUBMIT</div>
+  <h1>测测你的，<br/>再<em style="font-style:normal;color:var(--amber)">提交</em></h1>
+  <p class="lede">做完一条片子，先别急着发。用本站的 R0 自测脚本跑一遍：规格对不对、有没有静止太久、有没有死帧。然后按下面的清单提交——第一批真实跑批后会进入对应场景页。</p>
+  <div class="meta"><span class="stat">本地脚本 · 需要 ffmpeg</span><span class="stat">只查事实，不打审美分</span><span class="stat">R0 · 确定性</span></div>
+</div>
+
+<section class="gsec" id="selfcheck">
+  <div class="gh"><span class="n">01</span><h2>本地自测：一条命令</h2></div>
+  <p>只需要 <code>ffmpeg</code> / <code>ffprobe</code>（macOS 用 <code>brew install ffmpeg</code>）。脚本在仓库的 <code>bench/selfcheck.mjs</code>，纯 Node，无额外依赖。</p>
+  ${codeBlock('终端', 'node bench/selfcheck.mjs my-video.mp4 --scenario H\n# 或：node bench/selfcheck.mjs my-video.mp4 --duration 150\n# 生成 JSON 报告：node bench/selfcheck.mjs my-video.mp4 --scenario A --json --out report.json')}
+  <p>你大概会看到这样的输出（这就是 <a href="starter.html">starter</a> 那条 45 秒片子的真实自测）：</p>
+  ${codeBlock('selfcheck 输出', SAMPLE_REPORT)}
+  <h3 style="font-family:var(--font-display);margin:22px 0 6px">它查什么、不查什么</h3>
+  <div class="tblwrap"><table class="data"><thead><tr><th>检查</th><th>怎么查</th><th>通过线</th></tr></thead><tbody>
+    <tr><td style="font-weight:600">有片子、能解码</td><td class="w">ffprobe</td><td class="m">能读出视频流</td></tr>
+    <tr><td style="font-weight:600">规格</td><td class="w">ffprobe</td><td class="m">1920×1080 · 30fps · 时长 ±3s</td></tr>
+    <tr><td style="font-weight:600">静止秒比</td><td class="w">2fps 抽 160×90 灰度帧，逐秒帧差均值</td><td class="m">&lt; 25%</td></tr>
+    <tr><td style="font-weight:600">死帧 / 黑屏</td><td class="w">平均亮度 &lt;8 或 &gt;247 且方差 &lt;3</td><td class="m">0</td></tr>
+    <tr><td style="font-weight:600">运动包络</td><td class="w">逐秒帧差的均值、CV、峰值</td><td class="m">信息项</td></tr>
+  </tbody></table></div>
+  <div class="callout"><b>它不查：</b> OCR 可读性、配色、构图、字体排印、语义承载、审美、合规。这些在正式评测里由 R0 的 OCR/色组 + R1/R2 裁判 + 人类盲投补上（见 <a href="method.html">方法页</a>）。所以「自测通过」只是过了层 A/B 的硬门槛，不等于能上榜。</div>
+  <p class="small">阈值是启发式（帧差 &lt; 0.8 算静止、2fps 采样）。我们在真实跑批后会按 R0 分布校准；当前先用它做「有没有明显问题」的体检。</p>
+</section>
+
+<section class="gsec" id="submit">
+  <div class="gh"><span class="n">02</span><h2>提交到榜单</h2></div>
+  <div class="callout warn"><b>当前阶段：MOCK。</b> 榜单上的分数、帧条与失败由脚本生成（每页顶部有黄条）。第一批真实跑批完成后，提交入口正式启用；现在可以先<a href="${REPO}/issues/new?template=submission.yml" target="_blank" rel="noopener">开一条 issue 登记你的作品</a>，也可以<a href="${REPO}/issues/new?template=suggest-tool.yml" target="_blank" rel="noopener">推荐模型 / 工具</a>。</div>
+  <p>我们接受两种：<b>你做的片子</b>（进入对应场景页），或<b>你跑的一组模型</b>（补进排行榜）。请用 GitHub issue 提交，模板会提示要填什么。</p>
+  <h3 style="font-family:var(--font-display);margin:20px 0 6px">提交前准备这 5 样</h3>
+  <div class="checklist">
+    <div class="ci"><span class="box"></span><span class="what">成片链接：B站 / YouTube 公开可播放<small>不下载、不搬运；用一个公开链接</small></span><span class="how">必填</span></div>
+    <div class="ci"><span class="box"></span><span class="what">源工程：GitHub 仓库或 zip<small>能一条命令重建，不能只交成片</small></span><span class="how">必填</span></div>
+    <div class="ci"><span class="box"></span><span class="what">run.json：所用模型、渲染栈、prompt id、token、耗时<small>用模板里的字段，或直接提供 starter 的 run 记录</small></span><span class="how">必填</span></div>
+    <div class="ci"><span class="box"></span><span class="what">自查报告：selfcheck 的 JSON 或输出<small>先过层 A/B，省得来回</small></span><span class="how">推荐</span></div>
+    <div class="ci"><span class="box"></span><span class="what">授权：同意以 MIT 收录源工程、以链接方式展示成片</span><span class="how">在 issue 里勾选</span></div>
+  </div>
+  <h3 style="font-family:var(--font-display);margin:20px 0 6px">我们会怎么处理</h3>
+  <div class="tblwrap"><table class="data"><thead><tr><th>步</th><th>做什么</th><th>标准</th></tr></thead><tbody>
+    <tr><td class="m">1</td><td>人工过一遍</td><td class="w">无版权素材、无真实品牌 logo、无隐私；合规场景不越线</td></tr>
+    <tr><td class="m">2</td><td>重建测试</td><td class="w">在干净目录按 README 一条命令能再渲染出成片</td></tr>
+    <tr><td class="m">3</td><td>R0 + R1/R2</td><td class="w">跑同一套 10 信号；人类盲投作为金标准</td></tr>
+    <tr><td class="m">4</td><td>上架</td><td class="w">进入对应场景页，标注作者、模型、栈与日期</td></tr>
+  </tbody></table></div>
+  <h3 style="font-family:var(--font-display);margin:20px 0 6px">不会被收录的情况</h3>
+  <div class="pitfalls">
+    <div class="pf"><span class="x">✗</span><div><div class="t">只有成片，没有源工程</div><div class="d">Code2Video 的核心是「代码可重建」，纯剪辑/AI 视频不在范围内。</div></div></div>
+    <div class="pf"><span class="x">✗</span><div><div class="t">用了真实品牌 / 版权音乐 / 未授权图片</div><div class="d">合规风险；品牌与机构请全部虚构，BGM 用代码合成。</div></div></div>
+    <div class="pf"><span class="x">✗</span><div><div class="t">数据编造且未标注</div><div class="d">金融 / 健康 / 法律 / 政务场景尤其严格；虚构数据要在画面与简介同时标注。</div></div></div>
+    <div class="pf"><span class="x">✗</span><div><div class="t">人工剪辑冒充代码生成</div><div class="d">重建测试会检出：干净目录重跑应当得到同一条片子。</div></div></div>
+  </div>
+  <div class="cta-row">
+    <a class="btn amber" href="${REPO}/issues/new?template=submission.yml" target="_blank" rel="noopener">提交一条作品 → GitHub Issue</a>
+    <a class="btn" href="${REPO}/issues/new?template=suggest-tool.yml" target="_blank" rel="noopener">推荐模型 / 工具</a>
+    <a class="btn" href="${REPO}" target="_blank" rel="noopener">仓库源码 ↗</a>
+  </div>
+</section>
+
+<section class="gsec" id="checklist">
+  <div class="gh"><span class="n">03</span><h2>发布前最后一遍</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>✓</th><th>检查</th><th>怎么确认</th></tr></thead><tbody>
+    <tr><td class="m">□</td><td>自测 层 A/B 通过</td><td class="w"><code>node bench/selfcheck.mjs … --scenario X</code></td></tr>
+    <tr><td class="m">□</td><td>10 条自检清单过一遍</td><td class="w"><a href="guide.html#check">教程 · 自检 10 条</a></td></tr>
+    <tr><td class="m">□</td><td>双语字幕在画面内、无裁切</td><td class="w">看 5 帧条 + contact sheet</td></tr>
+    <tr><td class="m">□</td><td>来源 / 虚构声明在片尾与简介</td><td class="w">成片最后 5 秒 + 视频简介</td></tr>
+    <tr><td class="m">□</td><td>跑过 <code>npm run check</code>（HyperFrames）</td><td class="w">0 error；warning 知道原因即可</td></tr>
+  </tbody></table></div>
+</section>
+</div>`;
+
+/* ---------- GLOSSARY ---------- */
+const GLOSSARY = [
+  ['榜单指标', [
+    ['加权分', '10 个信号按「场景权重」合成的 0–5 分。只在本场景内可比，不跨场景比。', '排行榜「加权分」列'],
+    ['±CI', '95% 置信区间，看这一格的分数有多大不确定性。区间越宽，越别当真。n=2 时它只表示“这两条差多少”，不是严格统计。', '加权分下面的 ±0.02'],
+    ['同档', '当前场景、当前栈下，95% CI 有重叠的模型算同档，档内不宣称谁更高。全部重叠就显示 —。', '表格「同档」列'],
+    ['exec', '层 A 执行通过率：有没有产出 MP4、规格是否达标、能否重建。', '排行榜「exec」列'],
+    ['合格率', '层 A 全过、且加权分 ≥ 3.0、且合规的 run 占比。', '排行榜「合格率」列'],
+    ['合格片', '通过层 A + 加权 ≥ 3.0 + 合规的片子。$ / 合格片 的分母。', '方法页 · 合格线'],
+    ['$/合格片', '本场景总成本 ÷ 合格片数。比 $/条 更值得看：跑不通的片子不该摊到成本里。', '价格 × 交付 散点'],
+    ['$/条', '本场景单条 run 的平均成本（含失败）。', '排行榜「$/条」列'],
+    ['迭代', '平均几次「写→渲染→检查」才第一次成功出片。越低越好。', '排行榜「迭代」列'],
+    ['耗时', '单条从开始到拿到 MP4 的平均墙钟时间（秒）。', '排行榜「耗时」列'],
+    ['n', '该格由几条 run 算出来。本站目前每格 n=2（每栈 1 条），没有统计显著性。', '方法页 · 诚实交代'],
+  ]],
+  ['10 个信号', [
+    ['A1 构图平衡', '视觉重心是否稳定、留白是否合理；用亮度质心偏移与象限能量熵近似。', '信号表'],
+    ['A2 配色', '色相数量、饱和度、前后景对比；用 12 色相直方图与 ΔE 近似。', '信号表'],
+    ['A3 字体排印', '字体族数量、字号层级、对齐网格、最小字号。', '信号表'],
+    ['A4 元素密度', '每 100 万像素有多少元素；是否满屏或太空；是否随 beat 起伏。', '信号表'],
+    ['E1 语义承载', '每个 beat 的文案与画面是否对得上；OCR 文字与图形是否匹配。', '信号表'],
+    ['E2 视觉化程度', '画面里图形/图表占比；文字像素占画面比例（>70% = 用字幕当画面）。', '信号表'],
+    ['E3 可读性', 'OCR 覆盖率、最小字号（屏高占比）、对比度、是否裁切。', '信号表'],
+    ['T1 节奏起伏', '逐秒运动包络：静止秒比、变异系数；是否一直静止或全程匀速。', '信号表'],
+    ['T2 剪辑密度', '每分钟切了几次、转场类型是否多样。', '信号表'],
+    ['T3 积累-释放', '运动包络是否「低 → 爬升 → 突增 → 回落」；有没有铺垫与释放。', '信号表'],
+  ]],
+  ['制作术语', [
+    ['beat', '节拍 / 段。六段弧：钩子 6% · 锚点 16% · 机制 33% · 转折 17% · 落点 16% · 引用 12%。', '教程 · 六段 beat'],
+    ['钩子', '开头 0–6%：一个问题、一个反常识或一个画面冲击，让人停下来。', '教程 · 六段 beat'],
+    ['锚点', '建立可信：文献、历史、日常场景；让观众相信你要讲的东西。', '教程 · 六段 beat'],
+    ['机制', '讲清「为什么 / 怎么做到」，是全片最长的段，通常 1/3。', '教程 · 六段 beat'],
+    ['转折', '制造「啊哈」：对比、反转、反例。', '教程 · 六段 beat'],
+    ['落点', '回到现实：应用、数据、行动。', '教程 · 六段 beat'],
+    ['引用', '收尾：来源、延伸、署名。', '教程 · 六段 beat'],
+    ['五区布局', '顶标签 / 中央演示区 / 注释带 / 双语字幕带 / 安全区。', '教程 · 视觉语法'],
+    ['视觉主体', '一个 beat 里观众眼睛要盯着的东西；没有主体 = 只有字幕在动。', '教程 · 视觉语法'],
+    ['静止秒', '逐秒帧差里「几乎没动」的秒数占比；红线 25%。', '自测 · 方法页'],
+    ['死帧', '黑屏、纯色、亮度极低或极高的坏帧。', '自测 · 方法页'],
+    ['OCR 覆盖', '字幕/文字被 OCR 读出来的比例；≥95% 才算可读。', '信号 E3'],
+    ['vibe-knowledge', '抖音 Vibe 知识大赏的视觉语法：深色底、无旁白、双语字幕、六段 beat、合成 BGM。', '工具页'],
+  ]],
+  ['评测体系', [
+    ['R0 确定性', 'ffmpeg / Pillow / OCR 脚本，只出事实（规格、运动、可读性）。', '方法页 · 谁打分'],
+    ['R1 参考模型', 'DOVER / Q-Align 等自然视频质量模型，只做参考序；τ 不达标就移除。', '方法页'],
+    ['R2 MLLM 裁判', '两个家族的大模型做换序成对比较，只判「两条谁更好」。', '方法页'],
+    ['R3 人类', '盲投 + 专家 rubric，作为金标准；每场景 8 条。', '方法页'],
+    ['层 A / B / C / D', 'A 能不能出片 → B 会不会动/能不能读 → C 好不好看 → D 合规不合格。', '方法页'],
+    ['保真度探针', '每轮前用 6 项测试确认「模型确实是那个模型」；本轮 5/6（P4 跳过）。', '方法页 · 探针'],
+    ['证伪关卡', '6 道校验（人类金标准、已知答案、重复性、一致性…），过不了就不发榜。', '方法页'],
+    ['MOCK', '示例数据，由脚本确定性生成；用于评审 UI 与口径，不代表真实模型表现。', '每页顶部黄条'],
+    ['加权分 vs 总分', '本站不做跨场景总分：45 秒广告和 150 秒科普的权重不同，硬合一个数是撒谎。', '方法页 · 为什么不做总分'],
+  ]],
+];
+
+const glossaryBody = `<div class="wrap">
+${crumb([['教程', 'guide.html'], ['术语表', null]])}
+<div class="page-head">
+  <div class="eyebrow">P1 · GLOSSARY</div>
+  <h1>30 秒读懂，<br/>再<em style="font-style:normal;color:var(--amber)">慢慢看</em></h1>
+  <p class="lede">第一次打开排行榜，只需要看 4 个数字：加权分（±CI）、合格率、$/合格片、静止秒。下面先用一行真实格式的示例过一遍，再是完整术语表。</p>
+</div>
+
+<section class="gsec" id="read30">
+  <div class="gh"><span class="n">00</span><h2>30 秒读懂一行</h2></div>
+  <div class="readrow">
+    <div class="rr"><div class="rrk">加权分</div><div class="rrv amber">3.89 <small>±0.02</small></div><div class="rrd">这个场景里 10 个信号按权重合出来的 0–5 分。±CI 是 95% 区间；n=2 时它很粗。</div></div>
+    <div class="rr"><div class="rrk">同档</div><div class="rrv">A</div><div class="rrd">95% CI 重叠 = 同一档；全部重叠显示 <b>—</b>，表示「分不出高下」。档内不排名。</div></div>
+    <div class="rr"><div class="rrk">exec</div><div class="rrv">100%</div><div class="rrd">层 A：有片子、规格对、能重建。不是审美分。</div></div>
+    <div class="rr"><div class="rrk">合格率</div><div class="rrv">100%</div><div class="rrd">层 A 全过 + 加权 ≥3.0 + 合规。</div></div>
+    <div class="rr"><div class="rrk">$/合格片</div><div class="rrv mint">$0.467</div><div class="rrd">总成本 ÷ 合格片数。越左越省。</div></div>
+    <div class="rr"><div class="rrk">静止秒</div><div class="rrv">11%</div><div class="rrd">逐秒帧差里几乎不动的秒数；红线 25%。看展开行里的信号。</div></div>
+  </div>
+  <div class="callout"><b>读表口诀：</b>先看 exec 和合格率（能不能用），再看 $/合格片（贵不贵），最后看加权分（好不好）与展开的片子（信不信）。分数只是入口，片子才是结论。</div>
+</section>
+
+${GLOSSARY.map(([g, items]) => `<section class="gsec" id="g-${g}">
+  <div class="gh"><span class="n">${g}</span><h2>${esc(g)}</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th style="width:150px">词</th><th>一句话解释</th><th style="width:150px">在哪看到</th></tr></thead><tbody>
+    ${items.map(([k, v, w]) => `<tr><td style="font-weight:600;white-space:nowrap">${esc(k)}</td><td class="w">${esc(v)}</td><td class="w" style="color:var(--dim2);font-size:12px">${esc(w)}</td></tr>`).join('')}
+  </tbody></table></div>
+</section>`).join('')}
+</div>`;
+
+/* ---------- STORYBOARD (150s) ---------- */
+const SB = [
+  { beat: '钩子', pct: 6, time: '0:00–0:09', goal: '用一个反常识问题抓住人', color: '#ffb454', shots: [
+    { t: '0:00–0:03', v: '黑场。一条细白线从中间抖动、变成方波；旁边只出现一个波形标记。', zh: '这个声音，其实是方波。', en: 'This sound… is a square wave.', m: '线从左向右生长；8-bit 方波音 220Hz。无 BGM。', s: '方波音（干声）' },
+    { t: '0:03–0:09', v: '方波拆成三条正弦波（1× / 3× / 5×），再叠回一条更方的波。', zh: '而它，只是几个正弦波叠出来的。', en: "And it's just a few sine waves added together.", m: '三条曲线依次生长；叠加项数 1→3→5→9 快闪。', s: 'BGM 进（76 BPM）' },
+  ]},
+  { beat: '锚点', pct: 16, time: '0:09–0:33', goal: '给出来源与可信的日常锚点', color: '#f5a742', shots: [
+    { t: '0:09–0:16', v: '1807 年《热的解析理论》书页、铜版画风格的傅里叶侧影；纸纹泛黄。', zh: '1807 年，傅里叶在研究热传导时提出一个想法。', en: 'In 1807, while studying heat, Fourier had an idea.', m: '书页翻动；手写体公式在页边浮现。', s: '纸张翻动 + 低音垫' },
+    { t: '0:16–0:27', v: '一根拨动的琴弦 → 分解成 1、2、3… 条谐波 → 右侧频谱柱依次立起。', zh: '任何复杂的振动，都能拆成简单振动的叠加。', en: 'Any complex vibration can be broken into simple ones.', m: '琴弦振动波腹放大；频谱柱由左至右生长。', s: '拨弦 + 柱状音阶' },
+    { t: '0:27–0:33', v: '当年的评审批注：「这不可能」。随后批注被擦掉，换成「它是对的」。', zh: '当时的同行说：这不可能。', en: 'His peers said: impossible.', m: '红笔批注划入；半秒后反转。', s: 'BGM 短暂停顿' },
+  ]},
+  { beat: '机制', pct: 33, time: '0:33–1:22', goal: '一步不跳地讲清「怎么来的」', color: '#e09a3c', shots: [
+    { t: '0:33–0:42', v: '公式逐项写出：f(x) = 4/π (sin x + 1/3 sin3x + 1/5 sin5x + …)。', zh: '把奇次谐波，按 1/n 的权重加起来。', en: 'Add the odd harmonics, each weighted by 1/n.', m: '每一项写出时，右侧对应出现一条正弦波。', s: '笔尖声 + 音高递升' },
+    { t: '0:42–0:54', v: '叠加项数 1 → 3 → 7 → 21；波形从圆润变成方波。', zh: '项数越多，棱角越清晰。', en: 'The more terms, the sharper the edges.', m: '同一坐标系里逐帧叠加；右上角项数计数器。', s: 'BGM 渐强' },
+    { t: '0:54–1:02', v: '放大方波边角：尖角处出现振铃；标出「吉布斯现象」。', zh: '但尖角处永远差一点——吉布斯现象。', en: 'But the corners never quite settle — the Gibbs phenomenon.', m: '镜头推近 4 倍；尖峰被圆圈圈出。', s: '高频颤音' },
+    { t: '1:02–1:12', v: '切到频域：1,3,5,7,9,11 六根柱子，高度 1, 1/3, 1/5…；横轴是频率。', zh: '换成频率来看：每根柱子就是一个频率的权重。', en: 'In frequency: each bar is the weight of one frequency.', m: '横轴从时间轴 morph 成频率轴；柱子依次落下。', s: '低频鼓点' },
+    { t: '1:12–1:22', v: '六根柱子同时生长成各自的波，合回时域——与开头同一条方波。', zh: '把它们加起来，波形就回来了。', en: 'Add them back, and the wave returns.', m: '频域 → 时域的反向动画；首尾呼应。', s: 'BGM 到主段落' },
+  ]},
+  { beat: '转折', pct: 17, time: '1:22–1:48', goal: '一个反转把「级数」推向「变换」', color: '#c9883a', shots: [
+    { t: '1:22–1:31', v: '方波被拉长：周期 → 无限长；频谱柱越来越密。', zh: '可如果信号不再重复呢？', en: 'But what if the signal never repeats?', m: '波形横向拉伸；柱子间隙缩小、变密。', s: 'BGM 抽掉，只留长音' },
+    { t: '1:31–1:39', v: '离散的柱子连成一条连续曲线（sinc 形状）。', zh: '柱子连成一片——傅里叶变换诞生了。', en: 'The bars merge into a continuum — the Fourier transform is born.', m: '点连成线，再展开为连续谱。', s: '长音 + 玻璃质感音' },
+    { t: '1:39–1:48', v: '时域信号 ↔ 频域曲线 双向箭头；中间出现「变换」二字。', zh: '时域和频域，是同一个东西的两张脸。', en: 'Time and frequency: two faces of the same thing.', m: '两边互为镜像地翻转。', s: 'BGM 回归、渐强' },
+  ]},
+  { beat: '落点', pct: 16, time: '1:48–2:12', goal: '拉回日常：你每天都在用它', color: '#a8773a', shots: [
+    { t: '1:48–1:56', v: '耳机里的一首歌 → 波形 → 频谱；再切到 Wi-Fi 信号。', zh: '你的耳机、Wi-Fi 和 MP3，都在用它。', en: 'Your headphones, Wi-Fi and MP3 all run on it.', m: '同一波形在三种场景里连续变形。', s: '音效：耳机「咔」+ 电流声' },
+    { t: '1:56–2:04', v: 'JPEG：一张照片切成 8×8 小块 → 每块变成频率系数 → 高频被抹掉。', zh: 'JPEG 把每 8×8 个像素做一次变换，砍掉看不见的高频。', en: 'JPEG transforms every 8×8 block and drops the high frequencies you cannot see.', m: '网格浮现 → 块内频谱 → 高频变灰消失。', s: '轻快鼓点' },
+    { t: '2:04–2:12', v: '回到开头：方波再次出现，这次标着 1×、3×、5×… 并逐项变亮。', zh: '所以，下次听到方波——', en: 'So next time you hear a square wave—', m: '与 S01 首尾呼应，色彩从白变琥珀。', s: 'BGM 收束' },
+  ]},
+  { beat: '引用', pct: 12, time: '2:12–2:30', goal: '收尾、署名、声明', color: '#7c5c33', shots: [
+    { t: '2:12–2:17', v: '大字：「它只是几个正弦波。」', zh: '它只是几个正弦波。', en: 'It was only a few sine waves.', m: '黑场，字从中心向外展开。', s: '留白' },
+    { t: '2:17–2:24', v: '来源：Fourier (1807) · 3Blue1Brown · 参考书目；标注「MOCK 示例分镜」。', zh: '本片为 MOCK 示例分镜；引用与数据仅作演示。', en: 'Mock storyboard for demonstration only.', m: '字幕左对齐，逐行显现。', s: '轻垫音' },
+    { t: '2:24–2:30', v: '字尾：Code2Video Bench · 教程 / 60 题 / 自测。', zh: 'Code2Video Bench', en: 'code2video.x-rush.ai', m: '淡出。', s: 'BGM 收尾' },
+  ]},
+];
+
+const storyboardBody = `<div class="wrap">
+${crumb([['教程', 'guide.html'], ['分镜示例', null]])}
+<div class="page-head">
+  <div class="eyebrow">P1 · STORYBOARD · 150s</div>
+  <h1>《傅里叶变换》<br/><em style="font-style:normal;color:var(--amber)">150 秒分镜</em></h1>
+  <p class="lede">这不是文案模板，而是一份可以直接照着写的逐镜分镜：17 镜、6 段 beat，每一镜都定了时间、画面、中英字幕、运动与声音。照抄结构，换掉内容，就能做你自己的题（A1）。</p>
+  <div class="meta"><span class="stat">知识科普 · A 场景</span><span class="stat"><b>150s</b> · 16:9 · 30fps</span><span class="stat"><b>17</b> 镜</span><span class="stat">无旁白 · 双语字幕</span><span class="stat">MOCK 示例 · 非真实成片</span></div>
+</div>
+
+<div class="beatbar" style="margin-top:22px">
+  <div class="b b1">钩子<small>6%</small></div><div class="b b2">锚点<small>16%</small></div><div class="b b3">机制<small>33%</small></div><div class="b b4">转折<small>17%</small></div><div class="b b5">落点<small>16%</small></div><div class="b b6">引用<small>12%</small></div>
+</div>
+<div class="beat-note"><span>0:00</span><span>0:09</span><span>0:33</span><span>1:22</span><span>1:48</span><span>2:12</span><span>2:30</span></div>
+
+<section class="gsec" id="how-read">
+  <div class="gh"><span class="n">00</span><h2>先看三条规则</h2></div>
+  <ul>
+    <li><b>每段只干一件事。</b> 钩子只负责抓人，机制才负责讲清；不要把解释塞进钩子。</li>
+    <li><b>每个 beat 都要有「视觉主体」。</b> 一个观众眼睛会盯着的图形/动画；它变化，字幕只是注解。</li>
+    <li><b>声音是最后 20%。</b> 无旁白、BGM 76–78 BPM、关键动作有轻音效；没有也行，但不要抢字幕。</li>
+  </ul>
+  <div class="callout"><b>时间怎么算：</b> 每段时长 = 150s × 占比。例如机制段 33% ≈ 50 秒；45 秒广告版按同一比例缩到 15 秒。占比不变，长度变。</div>
+</section>
+
+${SB.map((b, i) => `<section class="gsec sb-beat" id="sb-${i}">
+  <div class="gh"><span class="n">${String(i + 1).padStart(2, '0')}</span><h2>${b.beat} <span style="font-family:var(--font-mono);font-size:12px;color:var(--dim2);font-weight:400">${b.pct}% · ${b.time}</span></h2></div>
+  <p>${esc(b.goal)}</p>
+  <div class="tblwrap"><table class="data sb-table"><thead><tr><th>镜 / 时间</th><th>画面（发生什么）</th><th>中文字幕</th><th>英文字幕</th><th>运动 / 转场</th><th>声音</th></tr></thead><tbody>
+    ${b.shots.map((s, j) => `<tr><td class="m" style="white-space:nowrap"><b style="color:var(--amber)">S${String(i + 1).padStart(2, '0')}${String(j + 1).padStart(2, '0')}</b><br/>${s.t}</td><td class="w">${esc(s.v)}</td><td class="w" style="color:var(--paper)">${esc(s.zh)}</td><td class="w" style="color:var(--dim2);font-size:11.5px">${esc(s.en)}</td><td class="w">${esc(s.m)}</td><td class="w" style="font-size:11.5px;color:var(--dim2)">${esc(s.s)}</td></tr>`).join('')}
+  </tbody></table></div>
+</section>`).join('')}
+
+<section class="gsec" id="spec">
+  <div class="gh"><span class="n">07</span><h2>交付规格（照这个写进 prompt）</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>项</th><th>值</th><th>自检怎么验</th></tr></thead><tbody>
+    <tr><td>画幅 / 帧率</td><td class="m">1920×1080 · 30fps</td><td class="w">ffprobe</td></tr>
+    <tr><td>时长</td><td class="m">150s ±3s</td><td class="w">selfcheck</td></tr>
+    <tr><td>字幕</td><td class="m">中 + 英 · 烧进画面</td><td class="w">抽帧 + OCR</td></tr>
+    <tr><td>字号</td><td class="m">标题 72–120 · 字幕 36–44 · 最小 ≥ 27px</td><td class="w">对比度 / OCR</td></tr>
+    <tr><td>色彩</td><td class="m">深底 #0A0A1E · 主色 ≤ 3</td><td class="w">色组分析</td></tr>
+    <tr><td>运动</td><td class="m">无连续 1.5s 静止 · 静止秒 &lt;25%</td><td class="w">selfcheck</td></tr>
+    <tr><td>声音</td><td class="m">无旁白；合成 BGM 76–78 BPM</td><td class="w">人工</td></tr>
+  </tbody></table></div>
+  <div class="cta-row" style="margin-top:16px"><a class="btn amber" href="prompts.html">去看 A1 的 Prompt →</a><a class="btn" href="starter.html">下载 Starter →</a><a class="btn" href="submit.html">自测与提交 →</a></div>
+</section>
+</div>`;
+
+/* ---------- FAQ ---------- */
+const FAQ_GROUPS = [
+  ['开始之前', [
+    ['站点是给谁看的？', '两类人：① 想选 Code2Video 模型/工具的人（看排行榜、场景页、工具页）；② 想自己做一条的人（教程、Starter、60 题、分镜、自测）。'],
+    ['为什么叫 MOCK？', '当前全站分数、帧条与失败是脚本生成的示例数据，用来把 UI、口径、页面先跑通；每页顶部都有黄条，页脚也写明。真实跑批完成后会整体替换。唯一真实的是：工具页的 star 数、starter 视频、以及文档里的调研数据。'],
+    ['什么时候有真实数据？', '第一批目标是 8 条 + 场景 H 的 26 条真实成片，用来验证「26 条片子并排可播放」的体验；之后按场景滚动更新。见 <a href="changelog.html">更新日志</a>。'],
+    ['这个站是谁做的？', 'x-rush。代码 MIT，数据与文字请注明来源。联系与提交都在 <a href="' + REPO + '" target="_blank" rel="noopener">GitHub</a>。'],
+  ]],
+  ['选工具', [
+    ['我该选 HyperFrames 还是 Remotion？', '只想最快出片 → HyperFrames（单 HTML，Apache-2.0，本评测 S1 主栈）。要 React 生态、组件复用、官方 Agent Skill → Remotion（注意：个人 / ≤3 人免费，4+ 公司需付费）。数学公式 → Manim。详见 <a href="tools.html">工具页</a>。'],
+    ['Remotion 可以商用吗？', '可以，但不是免费。个人和 ≤3 人的公司免费；更大公司需要 Company License。子包写 MIT 不代表整条链路 MIT。'],
+    ['要 GPU 吗？', '不需要。HyperFrames 用无头 Chrome 逐帧截图，CPU 可跑；带 GPU 会快一些（starter 45 秒渲染 25.9 秒，在本机用 hardware gpu）。'],
+    ['能不用旁白吗？', '本站全部场景按「无旁白 + 双语字幕 + 合成 BGM」评测。这是 Vibe 知识大赏的主流形态，也避免 TTS 引入变量。'],
+    ['需要写代码吗？', '不一定。可以用 Claude Code / Cursor / DSH 这类 Agent，让它读 starter 并改主题；你只需要看片和给反馈。完全不碰代码的话，用 Agent 路径（教程 PATH A）。'],
+  ]],
+  ['渲染与报错', [
+    ['<code>command not found: ffmpeg</code>', '没装 FFmpeg。macOS：<code>brew install ffmpeg</code>；Windows：官网下载解压后把 bin 加入 PATH。'],
+    ['<code>font_family_without_font_face: PingFang SC</code>', 'HyperFrames 只自动映射一批字体；PingFang SC 不在列表里。把字体栈改成 <code>"Noto Sans SC"</code>（会自动映射），或用 <code>@font-face</code> 指定本地字体文件。'],
+    ['中文变成豆腐块（□□□）', '渲染环境没有中文字形。用 Noto Sans SC / 思源黑体，并在机器上安装（或在工程里打包字体文件）。'],
+    ['画面全黑 / 元素不出现', '最常见：元素初始 <code>opacity: 0</code>，但忘了加进入的 tween；或者 timeline 没注册。检查 <code>window.__timelines["main"] = tl</code> 的 key 是否与 <code>data-composition-id</code> 一致。'],
+    ['报错 <code>overlapping_gsap_tweens</code>', '同一个元素的同一属性被两段 tween 重叠控制。缩短前一段、后移后一段，或给后一段加 <code>overwrite: "auto"</code>。'],
+    ['<code>text_below_floor</code> 警告', '字号小于 28px（屏高 2.6%）。把正文提到 ≥28px，或给纯装饰文字加 <code>data-layout-ignore</code>。'],
+    ['<code>film_silent</code> 警告', '片子里没有音频。starter 是刻意无声；正式投稿请加合成 BGM（76–78 BPM、无版权音乐）并重新检查。'],
+    ['渲染很慢 / 超时', '第一次会下载 Chrome；之后主要是逐帧截图。45 秒大约 25–30 秒。超时先重试，或把无头模式/硬件也开启。'],
+    ['时长不是我写的那个', '检查根节点的 <code>data-duration</code> 与 timeline 总长是否一致；tween 的 end time 不能超过总时长。'],
+    ['我改了颜色/字，但预览没变', '重启 <code>npm run dev</code>；或确认改的是当前工程里的 index.html（不是下载前的旧文件）。'],
+  ]],
+  ['榜单与分数', [
+    ['为什么没有跨场景总分？', '45 秒广告（张力 45%）和 150 秒科普（表现力 40%）权重完全不同；硬合一个数会误导。榜单只在场景内比较。'],
+    ['为什么 n=2？', '当前 MOCK 阶段每模型每场景跑两栈各 1 条；没有统计显著性，±CI 只作参考。真实跑批会做重复。'],
+    ['「同档」的字母什么意思？', '当前场景/当前栈下，95% CI 重叠的模型归为一档（A、B…）；全部重叠显示 —，即「分不出高下」。'],
+    ['为什么「加权分」和「审美」对不上？', '审美只是 4 个美观信号；加权分还乘了表现力、张力、合规的权重，所以排序可能不同。'],
+    ['MOCK 数据能引用吗？', '不能当真实结论引用。请引用方法与口径，等真实数据。'],
+  ]],
+];
+
+const faqBody = `<div class="wrap">
+${crumb([['教程', 'guide.html'], ['FAQ', null]])}
+<div class="page-head">
+  <div class="eyebrow">P1 · FAQ & TROUBLESHOOTING</div>
+  <h1>常见问题<br/>与<em style="font-style:normal;color:var(--amber)">报错速查</em></h1>
+  <p class="lede">上手、工具许可、渲染报错、榜单口径、提交——按我们自己在做站和做片时踩过的坑整理。找不到答案？去 <a href="${REPO}/issues" target="_blank" rel="noopener">GitHub Issues</a> 问。</p>
+</div>
+${FAQ_GROUPS.map(([g, items], gi) => `<section class="gsec">
+  <div class="gh"><span class="n">0${gi + 1}</span><h2>${esc(g)}</h2></div>
+  ${items.map(([q, a]) => `<details class="drawer faq"><summary>${q}</summary><div class="faq-a">${a}</div></details>`).join('')}
+</section>`).join('')}
+<section class="gsec">
+  <div class="gh"><span class="n">05</span><h2>还卡着？</h2></div>
+  <div class="steps">
+    <a class="st" href="starter.html"><div class="k">跑一遍</div><h3>Starter →</h3><p>4 条命令，最快确认环境是好的。</p></a>
+    <a class="st" href="submit.html"><div class="k">测一遍</div><h3>自测脚本 →</h3><p>看看到底哪一项没过。</p></a>
+    <a class="st" href="${REPO}/issues" target="_blank" rel="noopener"><div class="k">问一下</div><h3>GitHub Issues ↗</h3><p>贴上报错与 video 名称。</p></a>
+  </div>
+</section>
+</div>`;
+
+/* ---------- INSPIRATION ---------- */
+const INSP = [
+  ['新榜 · 从 Vibe Coding 到 Vibe 知识', 'https://cp.newrank.cn/article/detail/34823', '电子智人《信息论·惊奇之学》：1600 万播放、140 万点赞、12 万涨粉', '看它怎么把「熵 / 比特」这种抽象概念，翻译成猜诗句、猜数字的互动。选题与「翻译」比画面更值得学。', '现象拆解'],
+  ['机器之心 · 即梦动效工作室实测', 'https://www.jiqizhixin.com/articles/2026-11-12-2', '四组测试（60 秒 → 4 分钟），从提示词写到成片', '看他们怎么把「开场意象、中段比喻、点题公式、结尾金句」写进一句提示词；以及刻意避开「黑底发光线」的指令。', '提示词'],
+  ['3Blue1Brown · But what is a Fourier series?', 'https://www.youtube.com/watch?v=r6sGWTCMz2k', '24:47 · 1870 万播放', '机制动画的黄金标准。看它如何用「圆上圆」把级数变成看得见的东西——不是炫技，是让抽象有形状。', '机制动画'],
+  ['vibe-knowledge-video · 8 条原片逆向', 'https://github.com/xiazhuo123456789/vibe-knowledge-video', '1091 帧逐秒分析出的 Vibe 知识规范', '六段 beat、五区布局、运动密度 3.97、静止秒 <25%、BGM 76–78 BPM 的数字都来自这里。想抄结构，先读它。', '风格规范'],
+  ['HyperFrames Inspiration', 'https://hyperframes.heygen.com/examples', '用 HyperFrames 做的发布片、动效、解说', '看单 HTML + GSAP 能做到什么程度。挑一条你喜欢的，在 Studio 里 remix。', '案例库'],
+  ['Code2Video · ICML 2026', 'https://github.com/showlab/Code2Video', 'Manim 代码生成教学视频 + MMMC 数据集', '学术路线：把「讲什么」先写成可执行代码，再渲染。适合想系统读论文的人。', '论文 / 数据集'],
+  ['Remotion Showcase', 'https://www.remotion.dev/showcase', 'React 写视频的真实作品', '如果选 Remotion 栈，先看它的组件复用思路与动效质感。', '案例库'],
+];
+
+const inspPicks = [];
+for (const s of SCEN.slice(0, 6)) {
+  const rs = RUNS.filter((r) => r.scenario.id === s.id && r.metrics.exec_ok).sort((a, b) => b.metrics.weighted_score - a.metrics.weighted_score);
+  if (rs[0]) inspPicks.push({ s, r: rs[0] });
+}
+const inspirationBody = `<div class="wrap">
+${crumb([['教程', 'guide.html'], ['灵感墙', null]])}
+<div class="page-head">
+  <div class="eyebrow">P1 · INSPIRATION</div>
+  <h1>先拆片，<br/>再<em style="font-style:normal;color:var(--amber)">动手</em></h1>
+  <p class="lede">「看别人的片子」不是抄画面，而是拆它的结构：几秒钩子、几个镜头、什么在动。下面这些是真实可查的参考（外部链接）+ 本站场景入口。先把一条片子拆透，再写你的第一条。</p>
+</div>
+
+<section class="gsec" id="method">
+  <div class="gh"><span class="n">00</span><h2>怎么拆一条参考片</h2></div>
+  <div class="steps">
+    <div class="st"><div class="k">STEP 1 · 记时间</div><h3>每一镜记下起止与画面</h3><p>用一个表格：时间、画面、字幕、什么在动。10 分钟就能记完一条 2 分钟片。</p></div>
+    <div class="st"><div class="k">STEP 2 · 标 beat</div><h3>它什么时候转入「机制」？</h3><p>把镜头归到六段 beat 里。你会看到：好的片子，机制段一定最长。</p></div>
+    <div class="st"><div class="k">STEP 3 · 偷结构</div><h3>抄占比与节奏，换内容</h3><p>不要抄它的画面元素；抄每段占比、转场位置、运动强弱。</p></div>
+  </div>
+  <div class="callout"><b>一句提醒：</b>外部作品受版权保护；教程里只给链接、不搬运。你的片子请用虚构品牌与原创图形。</div>
+</section>
+
+<section class="gsec" id="refs">
+  <div class="gh"><span class="n">01</span><h2>外部参考（真实链接）</h2></div>
+  <div class="inspgrid">
+    ${INSP.map(([t, u, meta, why, tag]) => `<a class="inspcard" href="${u}" target="_blank" rel="noopener">
+      <div class="it"><span class="itag">${esc(tag)}</span><span class="iarr">↗</span></div>
+      <h3>${esc(t)}</h3>
+      <div class="im">${esc(meta)}</div>
+      <p>${esc(why)}</p>
+    </a>`).join('')}
+  </div>
+</section>
+
+<section class="gsec" id="site">
+  <div class="gh"><span class="n">02</span><h2>站内：每个场景都有 26 条片子</h2></div>
+  <p>按热度排的 12 个场景，各自独立成榜。下面每张是「本站目前 MOCK 数据的场景最高分示例」——等真实跑批后会替换为真实高分片。</p>
+  <div class="inspgrid">
+    ${inspPicks.map(({ s, r }) => `<a class="inspcard pick" href="scenario-${s.id}.html">
+      <img src="assets/stills/${r.run_id}.jpg" alt=""/>
+      <div class="it"><span class="itag">MOCK 示例 · ${s.short}</span><span class="iarr">→</span></div>
+      <h3>${esc(r.model.label)} · ${esc(r.task)}</h3>
+      <div class="im">加权 ${f2(r.metrics.weighted_score)} · 审美 ${f2(r.metrics.aesthetic)} · ${r.stack.short} · ${s.duration}s</div>
+    </a>`).join('')}
+  </div>
+  <div class="cta-row"><a class="btn amber" href="scenarios.html">看全部 12 个场景 →</a><a class="btn" href="prompts.html">去拿 60 道题 →</a></div>
+</section>
+</div>`;
+
+// 可下载的数据副本 + CSV
+for (const f of ['prompts.json', 'models.json', 'scenarios.json', 'scoring.json', 'tools.json']) writeFileSync(join(DATA, f), readFileSync(join(HERE, '..', 'bench', 'config', f)));
+const csvEsc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+const runCols = ['run_id', 'model', 'model_id', 'tier', 'stack', 'scenario', 'task', 'exec_ok', 'spec_ok', 'rebuild_ok', 'duration_s', 'duration_dev', 'static_second_ratio', 'motion_density', 'dead_frame_rate', 'ocr_coverage', 'aesthetic', 'compliant', 'iterations_to_first_render', 'weighted_score', 'latency_s', 'cost_usd', 'pass', 'failure', 'tokens_in_k', 'tokens_out_k'];
+const csvRows = RUNS.map((r) => [r.run_id, r.model.label, r.model.id, r.model.tier, r.stack.id, r.scenario.id, r.task, r.metrics.exec_ok, r.metrics.spec_ok, r.metrics.rebuild_ok, r.metrics.duration_s, r.metrics.duration_dev, r.metrics.static_second_ratio, r.metrics.motion_density, r.metrics.dead_frame_rate, r.metrics.ocr_coverage, r.metrics.aesthetic, r.metrics.compliant, r.metrics.iterations_to_first_render, r.metrics.weighted_score, r.metrics.latency_s, r.cost_usd, r.pass, r.failure, r.tokens?.in_k, r.tokens?.out_k].map(csvEsc).join(','));
+writeFileSync(join(DATA, 'runs.csv'), runCols.join(',') + '\n' + csvRows.join('\n') + '\n');
+const modelCols = ['id', 'label', 'vendor', 'tier', 'route', 'price_in_per_m', 'price_out_per_m', 'released'];
+const modelCsv = [modelCols.join(','), ...MODELS.map((m) => [m.id, m.label, m.vendor, m.tier, m.route, m.price_in, m.price_out, m.released].map(csvEsc).join(','))].join('\n') + '\n';
+writeFileSync(join(DATA, 'models.csv'), modelCsv);
+
+/* ---------- DATA ---------- */
+const dataBody = `<div class="wrap">
+${crumb([['方法', 'method.html'], ['数据与引用', null]])}
+<div class="page-head">
+  <div class="eyebrow">P1 · DATA & CITATION</div>
+  <h1>数据下载<br/>与<em style="font-style:normal;color:var(--amber)">引用</em></h1>
+  <p class="lede">页面上的每个数字都有出处：312 条运行记录、汇总、60 道题、模型价目、评分口径。全部开放下载，欢迎复核、二次分析或拿去做你自己的表。</p>
+  <div class="meta"><span class="stat">MOCK 数据 · 明确标注</span><span class="stat">JSON + CSV</span><span class="stat">MIT</span></div>
+</div>
+
+<section class="gsec" id="download">
+  <div class="gh"><span class="n">00</span><h2>下载</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>文件</th><th>内容</th><th>大小</th><th>下载</th></tr></thead><tbody>
+    ${[['data/runs.json', '312 条 run：模型、场景、栈、10 信号、成本、耗时', 'runs.json'], ['data/summary.json', '模型汇总、场景榜、热度、权重', 'summary.json'], ['data/runs.csv', '同 runs.json 的扁平 CSV，可直接进表格', 'runs.csv'], ['data/prompts.json', '60 道题 + 系统提示 + 任务模板', 'prompts.json'], ['data/models.json', '13 个模型：厂商、档位、价目、路由', 'models.json'], ['data/scenarios.json', '12 个场景：时长、画幅、权重、热度依据', 'scenarios.json'], ['data/scoring.json', '10 信号、1/3/5 锚点、权重、校验阈值', 'scoring.json'], ['data/tools.json', '12 个开源工具 / 技能 / 基准（star 为 2026-12-17）', 'tools.json']].map(([p, d, f]) => `<tr><td class="m">${f}</td><td class="w">${esc(d)}</td><td class="m dim">${(readFileSync(join(HERE, p)).length / 1024).toFixed(0)} KB</td><td><a class="amber" href="${p}" download>↓ 下载</a></td></tr>`).join('')}
+  </tbody></table></div>
+  <p class="small" style="margin-top:8px">所有数据由 <code>bench/mock/gen.mjs</code> 确定性生成（同一 seed 得到同一份）；真实跑批后会由 <code>bench/score.mjs</code> 产出同结构数据。</p>
+</section>
+
+<section class="gsec" id="schema">
+  <div class="gh"><span class="n">01</span><h2>字段速查（runs.json）</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>字段</th><th>含义</th><th>示例</th></tr></thead><tbody>
+    ${[['run_id', '一次运行：阶段-场景-栈-模型-组-序号', 'p1-A-S1-gpt-6.3-astra-raw-1'], ['model', '模型 id / 名称 / 厂商 / 档位', 'gpt-6.3-astra'], ['stack', '渲染栈 S1 HTML/GSAP 或 S2 Remotion', 'S1'], ['metrics.exec_ok', '层 A：是否产出可解码成片', 'true'], ['metrics.duration_s', '成片时长（秒）', '152.28'], ['metrics.static_second_ratio', '静止秒占比（红线 0.25）', '0.11'], ['metrics.motion_density', '运动密度（1–5）', '3.82'], ['metrics.dead_frame_rate', '死帧率', '0'], ['metrics.ocr_coverage', '字幕 OCR 覆盖率', '0.99'], ['metrics.aesthetic', '审美均分（0–5）', '4.49'], ['metrics.weighted_score', '该场景加权分（0–5）', '3.81'], ['metrics.signals', 'A1–A4 / E1–E3 / T1–T3 十个信号', '{...}'], ['tokens / cost_usd', 'in_k / out_k 与单条成本', '81 / 31 / $1.888'], ['pass / failure', '是否合格 / 失败归因', 'true / null']].map(([k, d, v]) => `<tr><td class="m">${k}</td><td class="w">${esc(d)}</td><td class="m dim" style="font-size:11px">${esc(v)}</td></tr>`).join('')}
+  </tbody></table></div>
+</section>
+
+<section class="gsec" id="cite">
+  <div class="gh"><span class="n">02</span><h2>引用</h2></div>
+  ${codeBlock('BibTeX', '@misc{codevideobench2026,\n  title  = {Code Video Bench: a scenario-weighted leaderboard for code-generated videos},\n  author = {x-rush},\n  year   = {2026},\n  url    = {https://code2video.x-rush.ai}\n}')}
+  <p class="small">引用时请注明：数据为 MOCK 示例阶段（2026-12），不代表任何模型的真实表现；外部工具 star 数与许可信息以 2026-12-17 为准。</p>
+  <div class="callout"><b>许可：</b>代码以 MIT 发布（见 <a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>）；数据与文字内容可自由用于研究与教学，请保留出处链接。</div>
+</section>
+
+<section class="gsec" id="repro">
+  <div class="gh"><span class="n">03</span><h2>重新生成 / 复核</h2></div>
+  ${codeBlock('终端', 'node bench/mock/gen.mjs        # 重新生成 312 条 MOCK 数据（确定性）\nnode site/build.mjs           # 重建 342 页静态站\nnode bench/selfcheck.mjs x.mp4 --scenario H   # 对任意视频做 R0 自测')}
+  <p class="small">想改口径？改 <code>bench/config/scoring.json</code>（唯一真源），再重建数据与站点。</p>
+</section>
+</div>`;
+
+/* ---------- CHANGELOG ---------- */
+const LOG = [
+  ['2026-12-18', 'P0/P1/P2：把站变成「能动手」的站', '新增 Starter（真实渲染 45s 成片 + 可下载工程）、60 题 Prompt 套件、R0 自测脚本、提交入口、术语表、150s 分镜示例、FAQ、灵感墙、数据下载/引用、更新日志、成本估算器；首页加三条分流；run 页加复跑命令。', ['starter.html', 'prompts.html', 'submit.html', 'storyboard.html', 'glossary.html', 'faq.html', 'inspiration.html', 'data.html', 'changelog.html', 'estimate.html']],
+  ['2026-12-17', '编辑式改版 Signal & Ink', '研究「如何让 AI 做的网站不像模板」后整体重做：暖墨底 + 琥珀强调色、衬线大标题、单色强调、编辑式首屏、实时「本场景领先」卡、设计过的交互状态。新增教程与工具页。', ['index.html', 'guide.html', 'tools.html']],
+  ['2026-12-17', 'AA 式排行榜 + 方法与口径', '12 场景 × 5 题、13 模型、10 信号与 1/3/5 锚点、场景权重、6 道证伪关卡、保真度探针 5/6；312 条 run 与全部证据页。', ['method.html', 'scenarios.html', 'index.html']],
+  ['2026-12-16', 'MOCK 数据与站点骨架', '确定性生成 312 条 run；13 个模型 / 8 家、两套渲染栈；B站 / YouTube 托管契约写入文档。', ['data.html', 'method.html']],
+  ['2026-12-14', '需求、模型矩阵、场景调研、打分体系', '四份文档定稿：需求、13 模型价目、12 场景热度、10 信号与评分口径。', ['docs/01-需求.md', 'docs/04-场景调研.md', 'docs/05-打分体系.md']],
+];
+const chgBody = `<div class="wrap">
+${crumb([['方法', 'method.html'], ['更新日志', null]])}
+<div class="page-head">
+  <div class="eyebrow">P1 · CHANGELOG & ROADMAP</div>
+  <h1>更新日志<br/>与<em style="font-style:normal;color:var(--amber)">路线图</em></h1>
+  <p class="lede">这个站怎么一步步长成现在这样；以及下一步要做什么、现在哪里还不行。</p>
+  <div class="meta"><span class="stat">最后更新 2026-12-18</span><span class="stat">MOCK 阶段</span></div>
+</div>
+
+<section class="gsec" id="log">
+  <div class="gh"><span class="n">00</span><h2>更新日志</h2></div>
+  <div class="timeline">
+    ${LOG.map(([d, t, dsc, links]) => `<div class="tl"><div class="tld">${d}</div><div class="tlb"><h3>${esc(t)}</h3><p>${esc(dsc)}</p><div class="tll">${links.map((l) => `<a href="${l}">${l.replace('.html', '')}</a>`).join('')}</div></div></div>`).join('')}
+  </div>
+</section>
+
+<section class="gsec" id="road">
+  <div class="gh"><span class="n">01</span><h2>路线图</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>阶段</th><th>要做什么</th><th>状态</th></tr></thead><tbody>
+    <tr><td style="font-weight:600;white-space:nowrap">现在</td><td class="w">MOCK 全站、教程/工具/Starter/60 题/自测/提交入口；部署到 <b>code2video.x-rush.ai</b></td><td><span class="chip g">已上线</span></td></tr>
+    <tr><td style="font-weight:600;white-space:nowrap">下一批 · 真实数据</td><td class="w">先跑 8 条 + 场景 H 的 26 条真实成片（约 $8–60），接入 B站 / YouTube，验证「26 条并排可播放」</td><td><span class="chip a">待跑</span></td></tr>
+    <tr><td style="font-weight:600;white-space:nowrap">之后</td><td class="w">全 12 场景真实跑批（312 条）；人类盲投 8 条 / 场景；R2 双家族裁判；每格 n=3 重复</td><td><span class="chip">计划</span></td></tr>
+    <tr><td style="font-weight:600;white-space:nowrap">更远</td><td class="w">每周滚动更新、公开提交与复跑、成本/时间估算接入实时价目、历史趋势</td><td><span class="chip">想法</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="gsec" id="known">
+  <div class="gh"><span class="n">02</span><h2>已知问题（诚实交代）</h2></div>
+  <div class="pitfalls">
+    <div class="pf"><span class="x">!</span><div><div class="t">全部分数仍是 MOCK</div><div class="d">页面上的加权分、帧条、失败是脚本生成的，不可引用为真实结论。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">n=1~2，没有统计显著性</div><div class="d">±CI 只作方向参考；同档判定因此很粗。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">自测脚本不含 OCR / 审美</div><div class="d">只查规格、静止秒、死帧；完整信号以 R0 + 裁判为准。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">外部链接会失效</div><div class="d">灵感墙指向第三方内容；若打不开请到 GitHub 提 issue。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">成本估算基于 MOCK 平均 token</div><div class="d">真实用量随模型、迭代次数变化，估算器仅给量级。</div></div></div>
+    <div class="pf"><span class="x">!</span><div><div class="t">只评测「代码生成」视频</div><div class="d">纯 AI 视频生成、人工剪辑不在范围内。</div></div></div>
+  </div>
+</section>
+</div>`;
+
+/* ---------- ESTIMATE ---------- */
+const EST = MODELS.map((m) => {
+  const rs = RUNS.filter((r) => r.model.id === m.id);
+  return { id: m.id, label: m.label, vendor: m.vendor, tier: m.tier, pin: m.price_in, pout: m.price_out, route: m.route, pass: +(rs.filter((r) => r.pass).length / Math.max(1, rs.length)).toFixed(2), lat: Math.round(rs.reduce((a, r) => a + r.metrics.latency_s, 0) / Math.max(1, rs.length)), it: +(rs.reduce((a, r) => a + r.metrics.iterations_to_first_render, 0) / Math.max(1, rs.length)).toFixed(1) };
+});
+const estBody = `<div class="wrap">
+${crumb([['方法', 'method.html'], ['成本估算', null]])}
+<div class="page-head">
+  <div class="eyebrow">P2 · ESTIMATOR</div>
+  <h1>跑一条，<br/>要<em style="font-style:normal;color:var(--amber)">多少钱</em>、多久？</h1>
+  <p class="lede">选模型、填 token 量，立刻估算单条与总成本，以及挂钟时间。默认值取自 MOCK 样本的平均（输入 99k / 输出 56k token、单条 10 分钟），所以它给的是<b>量级</b>，不是报价。</p>
+</div>
+
+<div class="estgrid">
+  <div class="estform">
+    <div class="fg"><label for="em">模型</label><select id="em">${EST.map((m) => `<option value="${m.id}">${esc(m.label)} · ${m.tier} · $${m.pin}/$${m.pout}</option>`).join('')}</select></div>
+    <div class="fg"><label for="er">条数（runs）</label><input id="er" type="number" min="1" max="5000" value="26"/></div>
+    <div class="fg"><label for="ein">输入 token / 条（k）</label><input id="ein" type="number" min="1" max="2000" value="99"/></div>
+    <div class="fg"><label for="eout">输出 token / 条（k）</label><input id="eout" type="number" min="1" max="2000" value="56"/></div>
+    <div class="fg"><label for="elat">单条耗时（分钟）</label><input id="elat" type="number" min="1" max="240" value="10"/></div>
+    <div class="fg"><label for="ec">并发数</label><input id="ec" type="number" min="1" max="100" value="1"/></div>
+    <p class="small">按官方价目（美元 / 百万 token）：成本 = 输入k × 单价 + 输出k × 单价，再 ÷1000。默认 token 量来自 312 条 MOCK run 的均值。</p>
+  </div>
+  <div class="estout">
+    <div class="kpis" style="grid-template-columns:1fr 1fr">
+      <div class="kpi"><div class="n amber num" id="o1">—</div><div class="l">总成本（估算）</div></div>
+      <div class="kpi"><div class="n num" id="o2">—</div><div class="l">单条成本</div></div>
+      <div class="kpi"><div class="n num" id="o3">—</div><div class="l">预计合格条数（按 MOCK 合格率）</div></div>
+      <div class="kpi"><div class="n num" id="o4">—</div><div class="l">合计成本 / 合格片</div></div>
+      <div class="kpi"><div class="n num" id="o5">—</div><div class="l">预计挂钟时间（并发后）</div></div>
+      <div class="kpi"><div class="n num" id="o6">—</div><div class="l">该模型 MOCK 合格率</div></div>
+    </div>
+    <p class="small" style="margin-top:10px" id="o7"></p>
+  </div>
+</div>
+
+<section class="gsec" id="table">
+  <div class="gh"><span class="n">00</span><h2>13 个模型的单条成本（默认 token 量）</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>模型</th><th>档</th><th>输入 $/M</th><th>输出 $/M</th><th>单条成本</th><th>MOCK 合格率</th><th>MOCK 单条耗时</th></tr></thead><tbody>
+    ${EST.slice().sort((a, b) => (b.pin * 99 + b.pout * 56) - (a.pin * 99 + a.pout * 56)).map((m) => `<tr><td><a href="model-${m.id}.html" style="font-weight:600">${esc(m.label)}</a></td><td><span class="badge">${m.tier}</span></td><td class="m">$${m.pin}</td><td class="m">$${m.pout}</td><td class="m amber">$${((m.pin * 99 + m.pout * 56) / 1000).toFixed(2)}</td><td class="m">${(m.pass * 100).toFixed(0)}%</td><td class="m dim">${m.lat}s</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="callout"><b>怎么省：</b>先用 1–2 条便宜的 T3 模型试 prompt；定型后再用 T1 跑正式片。每多一轮迭代，成本大致再加一条。真要省钱，先把分镜写死，再让模型写代码。</div>
+</section>
+</div>
+<script>
+var EST=${JSON.stringify(EST)};
+var E={m:document.getElementById('em'),r:document.getElementById('er'),i:document.getElementById('ein'),o:document.getElementById('eout'),l:document.getElementById('elat'),c:document.getElementById('ec')};
+function money(n){return n>=100?'$'+Math.round(n).toLocaleString('en-US'):n>=1?'$'+n.toFixed(2):'$'+n.toFixed(3);}
+function fmtMin(n){ if(n<60) return Math.round(n)+' 分钟'; var h=Math.floor(n/60), m=Math.round(n%60); return h+' 小时'+(m?' '+m+' 分':''); }
+function calc(){
+  var m=EST.find(function(x){return x.id===E.m.value;});
+  var runs=Math.max(1,+E.r.value||1), ink=Math.max(0,+E.i.value||0), outk=Math.max(0,+E.o.value||0), lat=Math.max(1,+E.l.value||1), conc=Math.max(1,+E.c.value||1);
+  var per=(ink*m.pin+outk*m.pout)/1000, total=per*runs, passN=runs*m.pass, wall=lat*runs/conc;
+  document.getElementById('o1').textContent=money(total);
+  document.getElementById('o2').textContent=money(per);
+  document.getElementById('o3').textContent=(Math.round(passN*10)/10)+' 条';
+  document.getElementById('o4').textContent=passN>0?money(total/passN):'—';
+  document.getElementById('o5').textContent=fmtMin(wall);
+  document.getElementById('o6').textContent=(m.pass*100).toFixed(0)+'%';
+  document.getElementById('o7').textContent='按 '+m.label+'（'+m.vendor+' · '+m.tier+'）：单条约 '+money(per)+'，'+runs+' 条约 '+money(total)+'；按 MOCK 合格率 '+Math.round(m.pass*100)+'% 预计合格 '+Math.round(passN*10)/10+' 条。渲染/网络等待已含在「单条耗时」里。';
+}
+['input','change'].forEach(function(ev){Object.keys(E).forEach(function(k){E[k].addEventListener(ev,calc);});});
+calc();
+</script>`;
 
 /* =====================================================================
    WRITE ALL PAGES
@@ -925,7 +1658,18 @@ writeFileSync(join(HERE, 'scenarios.html'), page({ title: '场景', path: 'scena
 writeFileSync(join(HERE, 'guide.html'), page({ title: '做一条 Code2Video', path: 'guide.html', desc: '从选题到成片：六段 beat、视觉语法、提示词、自检清单与常见翻车。', body: guideBody }));
 writeFileSync(join(HERE, 'tools.html'), page({ title: '工具与方法论', path: 'tools.html', desc: 'Code2Video 生态的开源渲染栈、Agent 技能与学术基准。', body: toolsBody }));
 writeFileSync(join(HERE, 'method.html'), page({ title: '方法与口径', path: 'method.html', desc: '四层指标、10 个信号、场景权重、6 道证伪关卡与保真度探针。', body: methodBody }));
+writeFileSync(join(HERE, 'starter.html'), page({ title: '5 分钟跑出第一条 MP4', path: 'starter.html', desc: 'Code2Video Starter：下载即跑，45 秒成片，25 秒渲染，含依赖、命令、6 段拆解与报错速查。', body: starterBody }));
+writeFileSync(join(HERE, 'prompts.html'), page({ title: '60 道 Prompt 套件', path: 'prompts.html', desc: '12 个场景 × 5 题：钩子、必须讲清的要点、观感参考、时长画幅与可复制的 prompt。', body: promptsBody }));
+writeFileSync(join(HERE, 'submit.html'), page({ title: '自测与提交', path: 'submit.html', desc: '用 R0 自测脚本体检你的 Code2Video，再按清单提交到榜单。', body: submitBody }));
+writeFileSync(join(HERE, 'glossary.html'), page({ title: '术语表', path: 'glossary.html', desc: '30 秒读懂排行榜：加权分、CI、同档、exec、$/合格片、静止秒与 10 个信号。', body: glossaryBody }));
+writeFileSync(join(HERE, 'storyboard.html'), page({ title: '150s 分镜示例', path: 'storyboard.html', desc: '《傅里叶变换》150 秒逐镜分镜：17 镜、6 段 beat、字幕、运动与声音。', body: storyboardBody }));
+writeFileSync(join(HERE, 'faq.html'), page({ title: 'FAQ 与报错速查', path: 'faq.html', desc: '工具许可、渲染报错、榜单口径、提交，按踩过的坑整理。', body: faqBody }));
+writeFileSync(join(HERE, 'inspiration.html'), page({ title: '灵感墙', path: 'inspiration.html', desc: '值得拆解的真实参考片与拆片方法，以及本站场景入口。', body: inspirationBody }));
+writeFileSync(join(HERE, 'data.html'), page({ title: '数据与引用', path: 'data.html', desc: '下载 312 条运行记录、汇总、60 题、模型与评分口径，及 BibTeX 引用。', body: dataBody }));
+writeFileSync(join(HERE, 'changelog.html'), page({ title: '更新日志与路线图', path: 'changelog.html', desc: '网站怎么做成现在这样：更新日志、路线图与已知问题。', body: chgBody }));
+writeFileSync(join(HERE, 'estimate.html'), page({ title: '成本 / 时间估算', path: 'estimate.html', desc: '选模型、填 token 量，估算跑一条与一批 Code2Video 的成本与挂钟时间。', body: estBody }));
 for (const s of SCEN) writeFileSync(join(HERE, `scenario-${s.id}.html`), scenarioPage(s));
 for (const m of MODELS) writeFileSync(join(HERE, `model-${m.id}.html`), modelPage(m));
 for (const r of RUNS) writeFileSync(join(HERE, `run-${r.run_id}.html`), runPage(r));
-console.log(JSON.stringify({ ok: true, pages: 5 + SCEN.length + MODELS.length + RUNS.length, runs: RUNS.length }));
+
+console.log(JSON.stringify({ ok: true, pages: 15 + SCEN.length + MODELS.length + RUNS.length, runs: RUNS.length }));

@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>成本 / 时间估算 · Code Video Bench</title>
+<meta name="description" content="选模型、填 token 量，估算跑一条与一批 Code2Video 的成本与挂钟时间。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="成本 / 时间估算 · Code Video Bench"/>
+<meta property="og:description" content="选模型、填 token 量，估算跑一条与一批 Code2Video 的成本与挂钟时间。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="submit.html" class="">自测</a><a href="method.html" class="">方法</a><details class="nav-more"><summary>更多</summary><div class="nav-menu"><a href="starter.html" class="">5 分钟 Starter</a><a href="prompts.html" class="">60 题 Prompt 套件</a><a href="storyboard.html" class="">150s 分镜示例</a><a href="glossary.html" class="">术语表</a><a href="estimate.html" class="on">成本 / 时间估算</a><a href="faq.html" class="">FAQ · 报错速查</a><a href="inspiration.html" class="">灵感墙</a><a href="data.html" class="">数据下载与引用</a><a href="changelog.html" class="">更新日志</a></div></details></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="crumb"><a href="method.html">方法</a><i>/</i><span>成本估算</span></div>
+<div class="page-head">
+  <div class="eyebrow">P2 · ESTIMATOR</div>
+  <h1>跑一条，<br/>要<em style="font-style:normal;color:var(--amber)">多少钱</em>、多久？</h1>
+  <p class="lede">选模型、填 token 量，立刻估算单条与总成本，以及挂钟时间。默认值取自 MOCK 样本的平均（输入 99k / 输出 56k token、单条 10 分钟），所以它给的是<b>量级</b>，不是报价。</p>
+</div>
+
+<div class="estgrid">
+  <div class="estform">
+    <div class="fg"><label for="em">模型</label><select id="em"><option value="gpt-6.3-astra">GPT-6.3 Astra · T1 · $8/$40</option><option value="claude-fable-5-2">Claude Fable 5.2 · T1 · $8/$40</option><option value="gemini-4-carbon">Gemini 4 Carbon · T1 · $4/$20</option><option value="qwen4-max">Qwen4-Max · T1 · $1.413/$4.24</option><option value="claude-opus-5-5">Claude Opus 5.5 · T2 · $4/$20</option><option value="gpt-6.2-sol">GPT-6.2 Sol · T2 · $2/$10</option><option value="gemini-4-neon">Gemini 4 Neon · T2 · $3/$15</option><option value="kimi-k3.1-pro">Kimi K3.1 Pro · T2 · $2/$10</option><option value="glm-5.4">GLM-5.4 · T2 · $1.4/$4.4</option><option value="gemini-4-hydrogen">Gemini 4 Hydrogen · T3 · $1.5/$7.5</option><option value="deepseek-v4.1-flash">DeepSeek V4.1 Flash · T3 · $0.283/$1.131</option><option value="minimax-m4">MiniMax-M4 · T3 · $0.8/$3.1</option><option value="claude-haiku-5-5">Claude Haiku 5.5 · T3 · $0.1/$0.5</option></select></div>
+    <div class="fg"><label for="er">条数（runs）</label><input id="er" type="number" min="1" max="5000" value="26"/></div>
+    <div class="fg"><label for="ein">输入 token / 条（k）</label><input id="ein" type="number" min="1" max="2000" value="99"/></div>
+    <div class="fg"><label for="eout">输出 token / 条（k）</label><input id="eout" type="number" min="1" max="2000" value="56"/></div>
+    <div class="fg"><label for="elat">单条耗时（分钟）</label><input id="elat" type="number" min="1" max="240" value="10"/></div>
+    <div class="fg"><label for="ec">并发数</label><input id="ec" type="number" min="1" max="100" value="1"/></div>
+    <p class="small">按官方价目（美元 / 百万 token）：成本 = 输入k × 单价 + 输出k × 单价，再 ÷1000。默认 token 量来自 312 条 MOCK run 的均值。</p>
+  </div>
+  <div class="estout">
+    <div class="kpis" style="grid-template-columns:1fr 1fr">
+      <div class="kpi"><div class="n amber num" id="o1">—</div><div class="l">总成本（估算）</div></div>
+      <div class="kpi"><div class="n num" id="o2">—</div><div class="l">单条成本</div></div>
+      <div class="kpi"><div class="n num" id="o3">—</div><div class="l">预计合格条数（按 MOCK 合格率）</div></div>
+      <div class="kpi"><div class="n num" id="o4">—</div><div class="l">合计成本 / 合格片</div></div>
+      <div class="kpi"><div class="n num" id="o5">—</div><div class="l">预计挂钟时间（并发后）</div></div>
+      <div class="kpi"><div class="n num" id="o6">—</div><div class="l">该模型 MOCK 合格率</div></div>
+    </div>
+    <p class="small" style="margin-top:10px" id="o7"></p>
+  </div>
+</div>
+
+<section class="gsec" id="table">
+  <div class="gh"><span class="n">00</span><h2>13 个模型的单条成本（默认 token 量）</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>模型</th><th>档</th><th>输入 $/M</th><th>输出 $/M</th><th>单条成本</th><th>MOCK 合格率</th><th>MOCK 单条耗时</th></tr></thead><tbody>
+    <tr><td><a href="model-gpt-6.3-astra.html" style="font-weight:600">GPT-6.3 Astra</a></td><td><span class="badge">T1</span></td><td class="m">$8</td><td class="m">$40</td><td class="m amber">$3.03</td><td class="m">88%</td><td class="m dim">600s</td></tr><tr><td><a href="model-claude-fable-5-2.html" style="font-weight:600">Claude Fable 5.2</a></td><td><span class="badge">T1</span></td><td class="m">$8</td><td class="m">$40</td><td class="m amber">$3.03</td><td class="m">88%</td><td class="m dim">668s</td></tr><tr><td><a href="model-gemini-4-carbon.html" style="font-weight:600">Gemini 4 Carbon</a></td><td><span class="badge">T1</span></td><td class="m">$4</td><td class="m">$20</td><td class="m amber">$1.52</td><td class="m">88%</td><td class="m dim">644s</td></tr><tr><td><a href="model-claude-opus-5-5.html" style="font-weight:600">Claude Opus 5.5</a></td><td><span class="badge">T2</span></td><td class="m">$4</td><td class="m">$20</td><td class="m amber">$1.52</td><td class="m">75%</td><td class="m dim">579s</td></tr><tr><td><a href="model-gemini-4-neon.html" style="font-weight:600">Gemini 4 Neon</a></td><td><span class="badge">T2</span></td><td class="m">$3</td><td class="m">$15</td><td class="m amber">$1.14</td><td class="m">88%</td><td class="m dim">570s</td></tr><tr><td><a href="model-gpt-6.2-sol.html" style="font-weight:600">GPT-6.2 Sol</a></td><td><span class="badge">T2</span></td><td class="m">$2</td><td class="m">$10</td><td class="m amber">$0.76</td><td class="m">63%</td><td class="m dim">616s</td></tr><tr><td><a href="model-kimi-k3.1-pro.html" style="font-weight:600">Kimi K3.1 Pro</a></td><td><span class="badge">T2</span></td><td class="m">$2</td><td class="m">$10</td><td class="m amber">$0.76</td><td class="m">75%</td><td class="m dim">549s</td></tr><tr><td><a href="model-gemini-4-hydrogen.html" style="font-weight:600">Gemini 4 Hydrogen</a></td><td><span class="badge">T3</span></td><td class="m">$1.5</td><td class="m">$7.5</td><td class="m amber">$0.57</td><td class="m">71%</td><td class="m dim">497s</td></tr><tr><td><a href="model-glm-5.4.html" style="font-weight:600">GLM-5.4</a></td><td><span class="badge">T2</span></td><td class="m">$1.4</td><td class="m">$4.4</td><td class="m amber">$0.39</td><td class="m">71%</td><td class="m dim">583s</td></tr><tr><td><a href="model-qwen4-max.html" style="font-weight:600">Qwen4-Max</a></td><td><span class="badge">T1</span></td><td class="m">$1.413</td><td class="m">$4.24</td><td class="m amber">$0.38</td><td class="m">79%</td><td class="m dim">569s</td></tr><tr><td><a href="model-minimax-m4.html" style="font-weight:600">MiniMax-M4</a></td><td><span class="badge">T3</span></td><td class="m">$0.8</td><td class="m">$3.1</td><td class="m amber">$0.25</td><td class="m">88%</td><td class="m dim">567s</td></tr><tr><td><a href="model-deepseek-v4.1-flash.html" style="font-weight:600">DeepSeek V4.1 Flash</a></td><td><span class="badge">T3</span></td><td class="m">$0.283</td><td class="m">$1.131</td><td class="m amber">$0.09</td><td class="m">83%</td><td class="m dim">583s</td></tr><tr><td><a href="model-claude-haiku-5-5.html" style="font-weight:600">Claude Haiku 5.5</a></td><td><span class="badge">T3</span></td><td class="m">$0.1</td><td class="m">$0.5</td><td class="m amber">$0.04</td><td class="m">75%</td><td class="m dim">599s</td></tr>
+  </tbody></table></div>
+  <div class="callout"><b>怎么省：</b>先用 1–2 条便宜的 T3 模型试 prompt；定型后再用 T1 跑正式片。每多一轮迭代，成本大致再加一条。真要省钱，先把分镜写死，再让模型写代码。</div>
+</section>
+</div>
+<script>
+var EST=[{"id":"gpt-6.3-astra","label":"GPT-6.3 Astra","vendor":"OpenAI","tier":"T1","pin":8,"pout":40,"route":"openrouter","pass":0.88,"lat":600,"it":2.8},{"id":"claude-fable-5-2","label":"Claude Fable 5.2","vendor":"Anthropic","tier":"T1","pin":8,"pout":40,"route":"openrouter","pass":0.88,"lat":668,"it":2.5},{"id":"gemini-4-carbon","label":"Gemini 4 Carbon","vendor":"Google","tier":"T1","pin":4,"pout":20,"route":"openrouter","pass":0.88,"lat":644,"it":2.2},{"id":"qwen4-max","label":"Qwen4-Max","vendor":"阿里","tier":"T1","pin":1.413,"pout":4.24,"route":"openrouter","pass":0.79,"lat":569,"it":2.9},{"id":"claude-opus-5-5","label":"Claude Opus 5.5","vendor":"Anthropic","tier":"T2","pin":4,"pout":20,"route":"openrouter","pass":0.75,"lat":579,"it":3},{"id":"gpt-6.2-sol","label":"GPT-6.2 Sol","vendor":"OpenAI","tier":"T2","pin":2,"pout":10,"route":"openrouter","pass":0.63,"lat":616,"it":3.1},{"id":"gemini-4-neon","label":"Gemini 4 Neon","vendor":"Google","tier":"T2","pin":3,"pout":15,"route":"openrouter","pass":0.88,"lat":570,"it":2.9},{"id":"kimi-k3.1-pro","label":"Kimi K3.1 Pro","vendor":"Moonshot","tier":"T2","pin":2,"pout":10,"route":"builtin","pass":0.75,"lat":549,"it":2.8},{"id":"glm-5.4","label":"GLM-5.4","vendor":"智谱","tier":"T2","pin":1.4,"pout":4.4,"route":"openrouter","pass":0.71,"lat":583,"it":3.3},{"id":"gemini-4-hydrogen","label":"Gemini 4 Hydrogen","vendor":"Google","tier":"T3","pin":1.5,"pout":7.5,"route":"openrouter","pass":0.71,"lat":497,"it":3.2},{"id":"deepseek-v4.1-flash","label":"DeepSeek V4.1 Flash","vendor":"DeepSeek","tier":"T3","pin":0.283,"pout":1.131,"route":"builtin","pass":0.83,"lat":583,"it":2.9},{"id":"minimax-m4","label":"MiniMax-M4","vendor":"MiniMax","tier":"T3","pin":0.8,"pout":3.1,"route":"openrouter","pass":0.88,"lat":567,"it":2.3},{"id":"claude-haiku-5-5","label":"Claude Haiku 5.5","vendor":"Anthropic","tier":"T3","pin":0.1,"pout":0.5,"route":"openrouter","pass":0.75,"lat":599,"it":3.3}];
+var E={m:document.getElementById('em'),r:document.getElementById('er'),i:document.getElementById('ein'),o:document.getElementById('eout'),l:document.getElementById('elat'),c:document.getElementById('ec')};
+function money(n){return n>=100?'$'+Math.round(n).toLocaleString('en-US'):n>=1?'$'+n.toFixed(2):'$'+n.toFixed(3);}
+function fmtMin(n){ if(n<60) return Math.round(n)+' 分钟'; var h=Math.floor(n/60), m=Math.round(n%60); return h+' 小时'+(m?' '+m+' 分':''); }
+function calc(){
+  var m=EST.find(function(x){return x.id===E.m.value;});
+  var runs=Math.max(1,+E.r.value||1), ink=Math.max(0,+E.i.value||0), outk=Math.max(0,+E.o.value||0), lat=Math.max(1,+E.l.value||1), conc=Math.max(1,+E.c.value||1);
+  var per=(ink*m.pin+outk*m.pout)/1000, total=per*runs, passN=runs*m.pass, wall=lat*runs/conc;
+  document.getElementById('o1').textContent=money(total);
+  document.getElementById('o2').textContent=money(per);
+  document.getElementById('o3').textContent=(Math.round(passN*10)/10)+' 条';
+  document.getElementById('o4').textContent=passN>0?money(total/passN):'—';
+  document.getElementById('o5').textContent=fmtMin(wall);
+  document.getElementById('o6').textContent=(m.pass*100).toFixed(0)+'%';
+  document.getElementById('o7').textContent='按 '+m.label+'（'+m.vendor+' · '+m.tier+'）：单条约 '+money(per)+'，'+runs+' 条约 '+money(total)+'；按 MOCK 合格率 '+Math.round(m.pass*100)+'% 预计合格 '+Math.round(passN*10)/10+' 条。渲染/网络等待已含在「单条耗时」里。';
+}
+['input','change'].forEach(function(ev){Object.keys(E).forEach(function(k){E[k].addEventListener(ev,calc);});});
+calc();
+</script>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
+</body></html>

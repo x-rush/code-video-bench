@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>自测与提交 · Code Video Bench</title>
+<meta name="description" content="用 R0 自测脚本体检你的 Code2Video，再按清单提交到榜单。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="自测与提交 · Code Video Bench"/>
+<meta property="og:description" content="用 R0 自测脚本体检你的 Code2Video，再按清单提交到榜单。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="submit.html" class="on">自测</a><a href="method.html" class="">方法</a><details class="nav-more"><summary>更多</summary><div class="nav-menu"><a href="starter.html" class="">5 分钟 Starter</a><a href="prompts.html" class="">60 题 Prompt 套件</a><a href="storyboard.html" class="">150s 分镜示例</a><a href="glossary.html" class="">术语表</a><a href="estimate.html" class="">成本 / 时间估算</a><a href="faq.html" class="">FAQ · 报错速查</a><a href="inspiration.html" class="">灵感墙</a><a href="data.html" class="">数据下载与引用</a><a href="changelog.html" class="">更新日志</a></div></details></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="crumb"><a href="guide.html">教程</a><i>/</i><span>自测与提交</span></div>
+<div class="page-head">
+  <div class="eyebrow">P0 · SELF-CHECK & SUBMIT</div>
+  <h1>测测你的，<br/>再<em style="font-style:normal;color:var(--amber)">提交</em></h1>
+  <p class="lede">做完一条片子，先别急着发。用本站的 R0 自测脚本跑一遍：规格对不对、有没有静止太久、有没有死帧。然后按下面的清单提交——第一批真实跑批后会进入对应场景页。</p>
+  <div class="meta"><span class="stat">本地脚本 · 需要 ffmpeg</span><span class="stat">只查事实，不打审美分</span><span class="stat">R0 · 确定性</span></div>
+</div>
+
+<section class="gsec" id="selfcheck">
+  <div class="gh"><span class="n">01</span><h2>本地自测：一条命令</h2></div>
+  <p>只需要 <code>ffmpeg</code> / <code>ffprobe</code>（macOS 用 <code>brew install ffmpeg</code>）。脚本在仓库的 <code>bench/selfcheck.mjs</code>，纯 Node，无额外依赖。</p>
+  <div class="code"><div class="code-h"><span>终端</span><button class="copy" type="button">复制</button></div><pre>node bench/selfcheck.mjs my-video.mp4 --scenario H
+# 或：node bench/selfcheck.mjs my-video.mp4 --duration 150
+# 生成 JSON 报告：node bench/selfcheck.mjs my-video.mp4 --scenario A --json --out report.json</pre></div>
+  <p>你大概会看到这样的输出（这就是 <a href="starter.html">starter</a> 那条 45 秒片子的真实自测）：</p>
+  <div class="code"><div class="code-h"><span>selfcheck 输出</span><button class="copy" type="button">复制</button></div><pre>  Code2Video 自测 · nova-45s.mp4
+  场景 H 营销广告 · 目标 45s · 45.00s · 1920×1080 · 30.00fps · h264
+  ──────────────────────────────────────────────────────────
+  ✓ 有片子、能解码              h264 · 1920×1080 · 45.0s
+  ✓ 规格 1920×1080         1920×1080
+  ✓ 帧率 30fps             30.00 fps
+  ✓ 时长 45s ±3s           45.00s（偏差 0.00s）
+  ✓ 静止秒 &lt; 25%            20%（9/45 秒帧差 &lt; 0.8）
+  ✓ 无死帧                  0 / 90 帧
+  ✓ 全片无黑屏                0 帧平均亮度 &lt; 8
+  ──────────────────────────────────────────────────────────
+  逐秒帧差均值 2.42（0–255）· 运动包络 CV 0.94 · 峰值 11.91
+  结果：层 A/B 通过
+  边界：只查 R0 事实，不评审美，也不是榜单分数。</pre></div>
+  <h3 style="font-family:var(--font-display);margin:22px 0 6px">它查什么、不查什么</h3>
+  <div class="tblwrap"><table class="data"><thead><tr><th>检查</th><th>怎么查</th><th>通过线</th></tr></thead><tbody>
+    <tr><td style="font-weight:600">有片子、能解码</td><td class="w">ffprobe</td><td class="m">能读出视频流</td></tr>
+    <tr><td style="font-weight:600">规格</td><td class="w">ffprobe</td><td class="m">1920×1080 · 30fps · 时长 ±3s</td></tr>
+    <tr><td style="font-weight:600">静止秒比</td><td class="w">2fps 抽 160×90 灰度帧，逐秒帧差均值</td><td class="m">&lt; 25%</td></tr>
+    <tr><td style="font-weight:600">死帧 / 黑屏</td><td class="w">平均亮度 &lt;8 或 &gt;247 且方差 &lt;3</td><td class="m">0</td></tr>
+    <tr><td style="font-weight:600">运动包络</td><td class="w">逐秒帧差的均值、CV、峰值</td><td class="m">信息项</td></tr>
+  </tbody></table></div>
+  <div class="callout"><b>它不查：</b> OCR 可读性、配色、构图、字体排印、语义承载、审美、合规。这些在正式评测里由 R0 的 OCR/色组 + R1/R2 裁判 + 人类盲投补上（见 <a href="method.html">方法页</a>）。所以「自测通过」只是过了层 A/B 的硬门槛，不等于能上榜。</div>
+  <p class="small">阈值是启发式（帧差 &lt; 0.8 算静止、2fps 采样）。我们在真实跑批后会按 R0 分布校准；当前先用它做「有没有明显问题」的体检。</p>
+</section>
+
+<section class="gsec" id="submit">
+  <div class="gh"><span class="n">02</span><h2>提交到榜单</h2></div>
+  <div class="callout warn"><b>当前阶段：MOCK。</b> 榜单上的分数、帧条与失败由脚本生成（每页顶部有黄条）。第一批真实跑批完成后，提交入口正式启用；现在可以先<a href="https://github.com/x-rush/code-video-bench/issues/new?template=submission.yml" target="_blank" rel="noopener">开一条 issue 登记你的作品</a>，也可以<a href="https://github.com/x-rush/code-video-bench/issues/new?template=suggest-tool.yml" target="_blank" rel="noopener">推荐模型 / 工具</a>。</div>
+  <p>我们接受两种：<b>你做的片子</b>（进入对应场景页），或<b>你跑的一组模型</b>（补进排行榜）。请用 GitHub issue 提交，模板会提示要填什么。</p>
+  <h3 style="font-family:var(--font-display);margin:20px 0 6px">提交前准备这 5 样</h3>
+  <div class="checklist">
+    <div class="ci"><span class="box"></span><span class="what">成片链接：B站 / YouTube 公开可播放<small>不下载、不搬运；用一个公开链接</small></span><span class="how">必填</span></div>
+    <div class="ci"><span class="box"></span><span class="what">源工程：GitHub 仓库或 zip<small>能一条命令重建，不能只交成片</small></span><span class="how">必填</span></div>
+    <div class="ci"><span class="box"></span><span class="what">run.json：所用模型、渲染栈、prompt id、token、耗时<small>用模板里的字段，或直接提供 starter 的 run 记录</small></span><span class="how">必填</span></div>
+    <div class="ci"><span class="box"></span><span class="what">自查报告：selfcheck 的 JSON 或输出<small>先过层 A/B，省得来回</small></span><span class="how">推荐</span></div>
+    <div class="ci"><span class="box"></span><span class="what">授权：同意以 MIT 收录源工程、以链接方式展示成片</span><span class="how">在 issue 里勾选</span></div>
+  </div>
+  <h3 style="font-family:var(--font-display);margin:20px 0 6px">我们会怎么处理</h3>
+  <div class="tblwrap"><table class="data"><thead><tr><th>步</th><th>做什么</th><th>标准</th></tr></thead><tbody>
+    <tr><td class="m">1</td><td>人工过一遍</td><td class="w">无版权素材、无真实品牌 logo、无隐私；合规场景不越线</td></tr>
+    <tr><td class="m">2</td><td>重建测试</td><td class="w">在干净目录按 README 一条命令能再渲染出成片</td></tr>
+    <tr><td class="m">3</td><td>R0 + R1/R2</td><td class="w">跑同一套 10 信号；人类盲投作为金标准</td></tr>
+    <tr><td class="m">4</td><td>上架</td><td class="w">进入对应场景页，标注作者、模型、栈与日期</td></tr>
+  </tbody></table></div>
+  <h3 style="font-family:var(--font-display);margin:20px 0 6px">不会被收录的情况</h3>
+  <div class="pitfalls">
+    <div class="pf"><span class="x">✗</span><div><div class="t">只有成片，没有源工程</div><div class="d">Code2Video 的核心是「代码可重建」，纯剪辑/AI 视频不在范围内。</div></div></div>
+    <div class="pf"><span class="x">✗</span><div><div class="t">用了真实品牌 / 版权音乐 / 未授权图片</div><div class="d">合规风险；品牌与机构请全部虚构，BGM 用代码合成。</div></div></div>
+    <div class="pf"><span class="x">✗</span><div><div class="t">数据编造且未标注</div><div class="d">金融 / 健康 / 法律 / 政务场景尤其严格；虚构数据要在画面与简介同时标注。</div></div></div>
+    <div class="pf"><span class="x">✗</span><div><div class="t">人工剪辑冒充代码生成</div><div class="d">重建测试会检出：干净目录重跑应当得到同一条片子。</div></div></div>
+  </div>
+  <div class="cta-row">
+    <a class="btn amber" href="https://github.com/x-rush/code-video-bench/issues/new?template=submission.yml" target="_blank" rel="noopener">提交一条作品 → GitHub Issue</a>
+    <a class="btn" href="https://github.com/x-rush/code-video-bench/issues/new?template=suggest-tool.yml" target="_blank" rel="noopener">推荐模型 / 工具</a>
+    <a class="btn" href="https://github.com/x-rush/code-video-bench" target="_blank" rel="noopener">仓库源码 ↗</a>
+  </div>
+</section>
+
+<section class="gsec" id="checklist">
+  <div class="gh"><span class="n">03</span><h2>发布前最后一遍</h2></div>
+  <div class="tblwrap"><table class="data"><thead><tr><th>✓</th><th>检查</th><th>怎么确认</th></tr></thead><tbody>
+    <tr><td class="m">□</td><td>自测 层 A/B 通过</td><td class="w"><code>node bench/selfcheck.mjs … --scenario X</code></td></tr>
+    <tr><td class="m">□</td><td>10 条自检清单过一遍</td><td class="w"><a href="guide.html#check">教程 · 自检 10 条</a></td></tr>
+    <tr><td class="m">□</td><td>双语字幕在画面内、无裁切</td><td class="w">看 5 帧条 + contact sheet</td></tr>
+    <tr><td class="m">□</td><td>来源 / 虚构声明在片尾与简介</td><td class="w">成片最后 5 秒 + 视频简介</td></tr>
+    <tr><td class="m">□</td><td>跑过 <code>npm run check</code>（HyperFrames）</td><td class="w">0 error；warning 知道原因即可</td></tr>
+  </tbody></table></div>
+</section>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
+</body></html>

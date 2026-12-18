@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>FAQ 与报错速查 · Code Video Bench</title>
+<meta name="description" content="工具许可、渲染报错、榜单口径、提交，按踩过的坑整理。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="FAQ 与报错速查 · Code Video Bench"/>
+<meta property="og:description" content="工具许可、渲染报错、榜单口径、提交，按踩过的坑整理。"/>
+
+<meta name="theme-color" content="#0a0908"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb454'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='%231d1507'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/style.css"/>
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="bname">Code Video Bench</span><span class="tag">MOCK</span></a>
+  <div class="nav-links"><a href="index.html" class="">排行榜</a><a href="scenarios.html" class="">场景</a><a href="guide.html" class="">教程</a><a href="tools.html" class="">工具</a><a href="submit.html" class="">自测</a><a href="method.html" class="">方法</a><details class="nav-more"><summary>更多</summary><div class="nav-menu"><a href="starter.html" class="">5 分钟 Starter</a><a href="prompts.html" class="">60 题 Prompt 套件</a><a href="storyboard.html" class="">150s 分镜示例</a><a href="glossary.html" class="">术语表</a><a href="estimate.html" class="">成本 / 时间估算</a><a href="faq.html" class="on">FAQ · 报错速查</a><a href="inspiration.html" class="">灵感墙</a><a href="data.html" class="">数据下载与引用</a><a href="changelog.html" class="">更新日志</a></div></details></div>
+</div></nav>
+<div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
+<div class="wrap">
+<div class="crumb"><a href="guide.html">教程</a><i>/</i><span>FAQ</span></div>
+<div class="page-head">
+  <div class="eyebrow">P1 · FAQ & TROUBLESHOOTING</div>
+  <h1>常见问题<br/>与<em style="font-style:normal;color:var(--amber)">报错速查</em></h1>
+  <p class="lede">上手、工具许可、渲染报错、榜单口径、提交——按我们自己在做站和做片时踩过的坑整理。找不到答案？去 <a href="https://github.com/x-rush/code-video-bench/issues" target="_blank" rel="noopener">GitHub Issues</a> 问。</p>
+</div>
+<section class="gsec">
+  <div class="gh"><span class="n">01</span><h2>开始之前</h2></div>
+  <details class="drawer faq"><summary>站点是给谁看的？</summary><div class="faq-a">两类人：① 想选 Code2Video 模型/工具的人（看排行榜、场景页、工具页）；② 想自己做一条的人（教程、Starter、60 题、分镜、自测）。</div></details><details class="drawer faq"><summary>为什么叫 MOCK？</summary><div class="faq-a">当前全站分数、帧条与失败是脚本生成的示例数据，用来把 UI、口径、页面先跑通；每页顶部都有黄条，页脚也写明。真实跑批完成后会整体替换。唯一真实的是：工具页的 star 数、starter 视频、以及文档里的调研数据。</div></details><details class="drawer faq"><summary>什么时候有真实数据？</summary><div class="faq-a">第一批目标是 8 条 + 场景 H 的 26 条真实成片，用来验证「26 条片子并排可播放」的体验；之后按场景滚动更新。见 <a href="changelog.html">更新日志</a>。</div></details><details class="drawer faq"><summary>这个站是谁做的？</summary><div class="faq-a">x-rush。代码 MIT，数据与文字请注明来源。联系与提交都在 <a href="https://github.com/x-rush/code-video-bench" target="_blank" rel="noopener">GitHub</a>。</div></details>
+</section><section class="gsec">
+  <div class="gh"><span class="n">02</span><h2>选工具</h2></div>
+  <details class="drawer faq"><summary>我该选 HyperFrames 还是 Remotion？</summary><div class="faq-a">只想最快出片 → HyperFrames（单 HTML，Apache-2.0，本评测 S1 主栈）。要 React 生态、组件复用、官方 Agent Skill → Remotion（注意：个人 / ≤3 人免费，4+ 公司需付费）。数学公式 → Manim。详见 <a href="tools.html">工具页</a>。</div></details><details class="drawer faq"><summary>Remotion 可以商用吗？</summary><div class="faq-a">可以，但不是免费。个人和 ≤3 人的公司免费；更大公司需要 Company License。子包写 MIT 不代表整条链路 MIT。</div></details><details class="drawer faq"><summary>要 GPU 吗？</summary><div class="faq-a">不需要。HyperFrames 用无头 Chrome 逐帧截图，CPU 可跑；带 GPU 会快一些（starter 45 秒渲染 25.9 秒，在本机用 hardware gpu）。</div></details><details class="drawer faq"><summary>能不用旁白吗？</summary><div class="faq-a">本站全部场景按「无旁白 + 双语字幕 + 合成 BGM」评测。这是 Vibe 知识大赏的主流形态，也避免 TTS 引入变量。</div></details><details class="drawer faq"><summary>需要写代码吗？</summary><div class="faq-a">不一定。可以用 Claude Code / Cursor / DSH 这类 Agent，让它读 starter 并改主题；你只需要看片和给反馈。完全不碰代码的话，用 Agent 路径（教程 PATH A）。</div></details>
+</section><section class="gsec">
+  <div class="gh"><span class="n">03</span><h2>渲染与报错</h2></div>
+  <details class="drawer faq"><summary><code>command not found: ffmpeg</code></summary><div class="faq-a">没装 FFmpeg。macOS：<code>brew install ffmpeg</code>；Windows：官网下载解压后把 bin 加入 PATH。</div></details><details class="drawer faq"><summary><code>font_family_without_font_face: PingFang SC</code></summary><div class="faq-a">HyperFrames 只自动映射一批字体；PingFang SC 不在列表里。把字体栈改成 <code>"Noto Sans SC"</code>（会自动映射），或用 <code>@font-face</code> 指定本地字体文件。</div></details><details class="drawer faq"><summary>中文变成豆腐块（□□□）</summary><div class="faq-a">渲染环境没有中文字形。用 Noto Sans SC / 思源黑体，并在机器上安装（或在工程里打包字体文件）。</div></details><details class="drawer faq"><summary>画面全黑 / 元素不出现</summary><div class="faq-a">最常见：元素初始 <code>opacity: 0</code>，但忘了加进入的 tween；或者 timeline 没注册。检查 <code>window.__timelines["main"] = tl</code> 的 key 是否与 <code>data-composition-id</code> 一致。</div></details><details class="drawer faq"><summary>报错 <code>overlapping_gsap_tweens</code></summary><div class="faq-a">同一个元素的同一属性被两段 tween 重叠控制。缩短前一段、后移后一段，或给后一段加 <code>overwrite: "auto"</code>。</div></details><details class="drawer faq"><summary><code>text_below_floor</code> 警告</summary><div class="faq-a">字号小于 28px（屏高 2.6%）。把正文提到 ≥28px，或给纯装饰文字加 <code>data-layout-ignore</code>。</div></details><details class="drawer faq"><summary><code>film_silent</code> 警告</summary><div class="faq-a">片子里没有音频。starter 是刻意无声；正式投稿请加合成 BGM（76–78 BPM、无版权音乐）并重新检查。</div></details><details class="drawer faq"><summary>渲染很慢 / 超时</summary><div class="faq-a">第一次会下载 Chrome；之后主要是逐帧截图。45 秒大约 25–30 秒。超时先重试，或把无头模式/硬件也开启。</div></details><details class="drawer faq"><summary>时长不是我写的那个</summary><div class="faq-a">检查根节点的 <code>data-duration</code> 与 timeline 总长是否一致；tween 的 end time 不能超过总时长。</div></details><details class="drawer faq"><summary>我改了颜色/字，但预览没变</summary><div class="faq-a">重启 <code>npm run dev</code>；或确认改的是当前工程里的 index.html（不是下载前的旧文件）。</div></details>
+</section><section class="gsec">
+  <div class="gh"><span class="n">04</span><h2>榜单与分数</h2></div>
+  <details class="drawer faq"><summary>为什么没有跨场景总分？</summary><div class="faq-a">45 秒广告（张力 45%）和 150 秒科普（表现力 40%）权重完全不同；硬合一个数会误导。榜单只在场景内比较。</div></details><details class="drawer faq"><summary>为什么 n=2？</summary><div class="faq-a">当前 MOCK 阶段每模型每场景跑两栈各 1 条；没有统计显著性，±CI 只作参考。真实跑批会做重复。</div></details><details class="drawer faq"><summary>「同档」的字母什么意思？</summary><div class="faq-a">当前场景/当前栈下，95% CI 重叠的模型归为一档（A、B…）；全部重叠显示 —，即「分不出高下」。</div></details><details class="drawer faq"><summary>为什么「加权分」和「审美」对不上？</summary><div class="faq-a">审美只是 4 个美观信号；加权分还乘了表现力、张力、合规的权重，所以排序可能不同。</div></details><details class="drawer faq"><summary>MOCK 数据能引用吗？</summary><div class="faq-a">不能当真实结论引用。请引用方法与口径，等真实数据。</div></details>
+</section>
+<section class="gsec">
+  <div class="gh"><span class="n">05</span><h2>还卡着？</h2></div>
+  <div class="steps">
+    <a class="st" href="starter.html"><div class="k">跑一遍</div><h3>Starter →</h3><p>4 条命令，最快确认环境是好的。</p></a>
+    <a class="st" href="submit.html"><div class="k">测一遍</div><h3>自测脚本 →</h3><p>看看到底哪一项没过。</p></a>
+    <a class="st" href="https://github.com/x-rush/code-video-bench/issues" target="_blank" rel="noopener"><div class="k">问一下</div><h3>GitHub Issues ↗</h3><p>贴上报错与 video 名称。</p></a>
+  </div>
+</section>
+</div>
+<footer><div class="wrap">
+  <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
+  <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var text=code.innerText;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}})});
+</script>
+</body></html>
