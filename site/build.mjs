@@ -1384,7 +1384,7 @@ const SB = [
   { beat: '引用', pct: 12, time: '2:12–2:30', goal: '收尾、署名、声明', color: '#7c5c33', shots: [
     { t: '2:12–2:17', v: '大字：「它只是几个正弦波。」', zh: '它只是几个正弦波。', en: 'It was only a few sine waves.', m: '黑场，字从中心向外展开。', s: '留白' },
     { t: '2:17–2:24', v: '来源：Fourier (1807) · 3Blue1Brown · 参考书目；标注「MOCK 示例分镜」。', zh: '本片为 MOCK 示例分镜；引用与数据仅作演示。', en: 'Mock storyboard for demonstration only.', m: '字幕左对齐，逐行显现。', s: '轻垫音' },
-    { t: '2:24–2:30', v: '字尾：Code2Video Bench · 教程 / 60 题 / 自测。', zh: 'Code2Video Bench', en: 'code2video.x-rush.ai', m: '淡出。', s: 'BGM 收尾' },
+    { t: '2:24–2:30', v: '字尾：Code2Video Bench · 教程 / 60 题 / 自测。', zh: 'Code2Video Bench', en: 'x-rush.github.io/code-video-bench', m: '淡出。', s: 'BGM 收尾' },
   ]},
 ];
 
@@ -1590,7 +1590,7 @@ ${crumb([['方法', 'method.html'], ['数据与引用', null]])}
 
 <section class="gsec" id="cite">
   <div class="gh"><span class="n">02</span><h2>引用</h2></div>
-  ${codeBlock('BibTeX', '@misc{codevideobench2026,\n  title  = {Code Video Bench: a scenario-weighted leaderboard for code-generated videos},\n  author = {x-rush},\n  year   = {2026},\n  url    = {https://code2video.x-rush.ai}\n}')}
+  ${codeBlock('BibTeX', '@misc{codevideobench2026,\n  title  = {Code Video Bench: a scenario-weighted leaderboard for code-generated videos},\n  author = {x-rush},\n  year   = {2026},\n  url    = {https://x-rush.github.io/code-video-bench/}\n}')}
   <p class="small">引用时请注明：数据为 MOCK 示例阶段（2026-12），不代表任何模型的真实表现；外部工具 star 数与许可信息以 2026-12-17 为准。</p>
   <div class="callout"><b>许可：</b>代码以 MIT 发布（见 <a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>）；数据与文字内容可自由用于研究与教学，请保留出处链接。</div>
 </section>
@@ -1629,7 +1629,7 @@ ${crumb([['方法', 'method.html'], ['更新日志', null]])}
 <section class="gsec" id="road">
   <div class="gh"><span class="n">01</span><h2>路线图</h2></div>
   <div class="tblwrap"><table class="data"><thead><tr><th>阶段</th><th>要做什么</th><th>状态</th></tr></thead><tbody>
-    <tr><td style="font-weight:600;white-space:nowrap">现在</td><td class="w">MOCK 全站、教程/工具/Starter/60 题/自测/提交入口；部署到 <b>code2video.x-rush.ai</b></td><td><span class="chip g">已上线</span></td></tr>
+    <tr><td style="font-weight:600;white-space:nowrap">现在</td><td class="w">MOCK 全站、教程/工具/Starter/60 题/自测/提交入口；部署到 <b>x-rush.github.io/code-video-bench</b></td><td><span class="chip g">已上线</span></td></tr>
     <tr><td style="font-weight:600;white-space:nowrap">下一批 · 真实数据</td><td class="w">先跑 8 条 + 场景 H 的 26 条真实成片（约 $8–60），接入 B站 / YouTube，验证「26 条并排可播放」</td><td><span class="chip a">待跑</span></td></tr>
     <tr><td style="font-weight:600;white-space:nowrap">之后</td><td class="w">全 12 场景真实跑批（312 条）；人类盲投 8 条 / 场景；R2 双家族裁判；每格 n=3 重复</td><td><span class="chip">计划</span></td></tr>
     <tr><td style="font-weight:600;white-space:nowrap">更远</td><td class="w">每周滚动更新、公开提交与复跑、成本/时间估算接入实时价目、历史趋势</td><td><span class="chip">想法</span></td></tr>

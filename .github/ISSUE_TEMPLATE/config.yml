@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: 网站 · 自测与提交说明
-    url: https://code2video.x-rush.ai/submit.html
+    url: https://x-rush.github.io/code-video-bench/submit.html
     about: 先看提交要求与自查脚本
   - name: 网站 · FAQ
-    url: https://code2video.x-rush.ai/faq.html
+    url: https://x-rush.github.io/code-video-bench/faq.html
     about: 常见报错与许可问题

@@ -72,7 +72,7 @@ node bench/selfcheck.mjs my-video.mp4 --scenario H
 - 已花钱：0（只用免费接口校验了 OpenRouter 在架与价格）。
 - 已新增并实测：Starter 45 秒成片（HyperFrames 0.10.43，渲染 25.9s，check 0 error，自测层 A/B 通过）、60 题、R0 自测脚本、提交入口与全部 P1/P2 页面。
 - 下一步：P0 冒烟 8 条（4 模型 × 2 栈 × A 首题，约 $5.6），需 OpenRouter key + 少量充值。
-- 部署：GitHub Pages（`https://x-rush.github.io/code-video-bench/`），自定义子域名 `code2video.x-rush.ai`；见 [docs/07-部署.md](docs/07-部署.md)。
+- 部署：GitHub Pages，当前地址 **https://x-rush.github.io/code-video-bench/**；自定义域名暂不绑定；见 [docs/07-部署.md](docs/07-部署.md)。
 - 视频托管：B站 / YouTube，`run.json` 带 `video{provider,id}`，iframe 懒加载（见 06）。
 
 MIT
