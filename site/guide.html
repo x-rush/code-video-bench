@@ -16,24 +16,34 @@
 </div></nav>
 <div class="mockbar"><div class="wrap"><b>示例数据 · MOCK</b> 分数、帧条、失败由脚本生成，用于评审 UI 与口径，<b>不代表任何真实模型表现</b> · 真实跑批后由 <code>bench/score.mjs</code> 产出同结构数据替换</div></div>
 <div class="wrap">
-<div class="page-head">
-  <div class="eyebrow">Guide · 从 0 到 1</div>
-  <h1>做一条 <em style="font-style:normal;color:var(--amber)">Code2Video</em></h1>
-  <p class="lede">不是「让 AI 生成视频」，而是<b style="color:var(--paper)">让模型写代码，把知识画出来</b>。一条合格的片子 = 一个反直觉的题 + 六段 beat + 一个可渲染工程 + 一条 MP4 + 一份可复现的证据。下面是完整的做法。</p>
-  <div class="meta"><span class="stat">读完约 12 分钟</span><span class="stat">含 beat 表 / 提示词 / 自检清单</span><span class="stat">对应本站评测口径</span></div>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="page-head ghead" id="top">
+  <div class="ghead-main">
+    <div class="eyebrow">Guide · 从 0 到 1</div>
+    <h1>做一条 <em style="font-style:normal;color:var(--amber)">Code2Video</em></h1>
+    <p class="lede">不是「让 AI 生成视频」，而是<b style="color:var(--paper)">让模型写代码，把知识画出来</b>。一条合格的片子 = 一个反直觉的题 + 六段 beat + 一个可渲染工程 + 一条 MP4 + 一份可复现的证据。</p>
+    <div class="meta"><span class="stat">9 节 · 约 12 分钟</span><span class="stat">含 beat 表 / 提示词 / 自检清单</span><span class="stat">对应本站评测口径</span></div>
+  </div>
+  <aside class="gstart">
+    <div class="gs-k">第一次来？按这个顺序</div>
+    <a class="gs-item" href="starter.html"><span class="gs-n">1</span><span class="gs-t"><b>先跑通</b><small>5 分钟 Starter → 第一条 MP4</small></span></a>
+    <a class="gs-item" href="#idea"><span class="gs-n">2</span><span class="gs-t"><b>再读方法</b><small>下面 9 节 · 约 12 分钟</small></span></a>
+    <a class="gs-item" href="prompts.html"><span class="gs-n">3</span><span class="gs-t"><b>做自己的</b><small>60 题 → 自测 → 提交</small></span></a>
+  </aside>
 </div>
-<div class="quickrow">
-  <a href="starter.html"><b>5 分钟 Starter</b><span>下载就能跑出第一条 MP4</span></a>
-  <a href="prompts.html"><b>60 道题</b><span>12 场景 × 5 题，复制即用</span></a>
-  <a href="storyboard.html"><b>150s 分镜示例</b><span>17 镜逐镜照抄</span></a>
-  <a href="submit.html"><b>自测与提交</b><span>R0 体检 → 上架</span></a>
-  <a href="glossary.html"><b>术语表</b><span>30 秒读懂这张表</span></a>
-</div>
+<div class="glinkrow"><span>配套：</span><a href="starter.html">Starter</a><a href="prompts.html">60 道题</a><a href="storyboard.html">150s 分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语表</a><a href="faq.html">FAQ</a><span class="glink-hint">本页所有 ☐ 清单可点，进度保存在本机</span></div>
+
 <div class="guide-layout">
-  <aside class="toc"><div class="tk">目录</div><a href="#idea"><em>00</em>先想清楚</a><a href="#topic"><em>01</em>选题</a><a href="#beat"><em>02</em>六段 beat</a><a href="#visual"><em>03</em>视觉语法</a><a href="#code"><em>04</em>写代码</a><a href="#check"><em>05</em>自检 10 条</a><a href="#publish"><em>06</em>发布</a><a href="#pitfall"><em>07</em>常见翻车</a><a href="#next"><em>08</em>下一步</a></aside>
-  <main>
-    <section class="gsec" id="idea">
-      <div class="gh"><span class="n">00</span><h2>先想清楚：一条片子只讲一件事</h2></div>
+  <aside class="toc" id="toc" aria-label="本页目录">
+    <div class="tk">本页目录</div>
+    <div class="toc-sub">9 节 · 约 12 分钟 · 点击跳转</div>
+    <nav class="toc-links"><a href="#idea"><em>00</em><span>先想清楚</span></a><a href="#topic"><em>01</em><span>选题</span></a><a href="#beat"><em>02</em><span>六段 beat</span></a><a href="#visual"><em>03</em><span>视觉语法</span></a><a href="#code"><em>04</em><span>写代码</span></a><a href="#check"><em>05</em><span>自检 10 条</span></a><a href="#publish"><em>06</em><span>发布</span></a><a href="#pitfall"><em>07</em><span>常见翻车</span></a><a href="#next"><em>08</em><span>下一步</span></a></nav>
+    <div class="toc-cta"><a class="btn amber" href="starter.html">先跑一条 →</a><button type="button" class="toc-print" id="printBtn">打印 / 存 PDF</button></div>
+  </aside>
+  <main id="guide-main">
+<section class="gsec" id="idea">
+    <div class="gh"><span class="n">00</span><div class="ght"><h2>先想清楚：一条片子只讲一件事</h2><div class="gk">STEP 1 / 9 · 约 1 分钟</div></div></div>
+    
       <p>一条 150 秒的片子，观众能带走的只有一句话。先把这句话写下来，再想画面。三条铁律：</p>
       <ul>
         <li><b>一条片子只讲一件事。</b> 如果选题需要两个「啊哈」，拆成两条。</li>
@@ -41,17 +51,21 @@
         <li><b>字幕是内容，不是画面。</b> 如果画面只有文字在动，它其实是 PPT。</li>
       </ul>
       <div class="callout"><b>写下来。</b> 把「观众看完能复述的一句话」写进 script.md 的第一行。后面每个 beat 都只服务这一句。</div>
-    </section>
 
-    <section class="gsec" id="topic">
-      <div class="gh"><span class="n">01</span><h2>选题：反直觉 + 有过程</h2></div>
-      <p>不是所有知识都适合做成动画。用四个问题筛：</p>
-      <div class="checklist">
-        <div class="ci"><span class="box"></span><span class="what">能不能用一个<b>反常识的问题</b>开头？<small>「为什么越努力，结果越差？」「一个每天都在用、却从没想明白的东西」</small></span><span class="how">钩子</span></div>
-        <div class="ci"><span class="box"></span><span class="what">有没有一个<b>可以画出来的过程</b>？<small>变化、流动、拆解、生成、对比——而不是只有结论</small></span><span class="how">机制</span></div>
-        <div class="ci"><span class="box"></span><span class="what">有没有一个<b>「啊哈」时刻</b>？<small>观众会在哪一秒「哦——原来是这样」</small></span><span class="how">转折</span></div>
-        <div class="ci"><span class="box"></span><span class="what">看完能<b>一句话复述</b>吗？</span><span class="how">落点</span></div>
-      </div>
+    <nav class="gnav" aria-label="小节导航">
+      <span class="gprev gdisabled">已是第一节</span>
+      <a class="gup" href="#toc">↑ 目录</a>
+      <a class="gnext" href="#topic">01 选题 →</a>
+    </nav>
+  </section>
+<section class="gsec" id="topic">
+    <div class="gh"><span class="n">01</span><div class="ght"><h2>选题：反直觉 + 有过程</h2><div class="gk">STEP 2 / 9 · 约 2 分钟</div></div></div>
+    
+      <p>不是所有知识都适合做成动画。用四个问题筛（点方框打勾）：</p>
+      <div class="checklist interactive" data-checklist="c2v-guide-topic">
+    <div class="cl-head"><span class="cl-count">已勾选 <b data-cl-count>0</b> / 4</span><span class="cl-bar"><i data-cl-bar></i></span><span class="cl-hint">四项都过再动手</span><button class="cl-reset" type="button" data-cl-reset>重置</button></div>
+    <label class="ci"><input type="checkbox" aria-label="能不能用一个反常识的问题开头？"/><span class="box" aria-hidden="true"></span><span class="what">能不能用一个<b>反常识的问题</b>开头？<small>「为什么越努力，结果越差？」「一个每天都在用、却从没想明白的东西」</small></span><span class="how">钩子</span></label><label class="ci"><input type="checkbox" aria-label="有没有一个可以画出来的过程？"/><span class="box" aria-hidden="true"></span><span class="what">有没有一个<b>可以画出来的过程</b>？<small>变化、流动、拆解、生成、对比——而不是只有结论</small></span><span class="how">机制</span></label><label class="ci"><input type="checkbox" aria-label="有没有一个「啊哈」时刻？"/><span class="box" aria-hidden="true"></span><span class="what">有没有一个<b>「啊哈」时刻</b>？<small>观众会在哪一秒「哦——原来是这样」</small></span><span class="how">转折</span></label><label class="ci"><input type="checkbox" aria-label="看完能一句话复述吗？"/><span class="box" aria-hidden="true"></span><span class="what">看完能<b>一句话复述</b>吗？<small>写下来，放进 script.md 第一行</small></span><span class="how">落点</span></label>
+  </div>
       <h3>按场景的钩子写法</h3>
       <div class="tblwrap"><table class="data"><thead><tr><th>场景</th><th>钩子写法</th><th>示例题</th></tr></thead><tbody>
         <tr><td>知识科普</td><td class="w">一个每天都在用、但没想明白的东西</td><td>信息熵、傅里叶变换</td></tr>
@@ -62,29 +76,47 @@
         <tr><td>政务科普</td><td class="w">一个真实案例 + 三步动作</td><td>反诈预警：三步识破</td></tr>
       </tbody></table></div>
       <div class="callout bad"><b>反例：</b>「XX 知识点汇总」「XX 的定义」「只有一个结论、没有变化过程」——它们做出来只会是带背景的字幕。</div>
-    </section>
+      <div class="cta-row"><a class="btn" href="prompts.html">没思路？去 60 题里挑一个 →</a></div>
 
-    <section class="gsec" id="beat">
-      <div class="gh"><span class="n">02</span><h2>结构：六段 beat</h2></div>
-      <p>所有时长都用同一套六段弧，只是缩放不同。<b>先定占比，再换算成秒</b>：</p>
-      <div class="beatbar">
+    <nav class="gnav" aria-label="小节导航">
+      <a class="gprev" href="#idea">← 00 先想清楚</a>
+      <a class="gup" href="#toc">↑ 目录</a>
+      <a class="gnext" href="#beat">02 六段 beat →</a>
+    </nav>
+  </section>
+<section class="gsec" id="beat">
+    <div class="gh"><span class="n">02</span><div class="ght"><h2>结构：六段 beat</h2><div class="gk">STEP 3 / 9 · 约 2 分钟</div></div></div>
+    
+      <p>所有时长都用同一套六段弧，只是缩放不同。<b>先定占比，再换算成秒</b>。选一个时长，下面的色带、边界与表格都会跟着变：</p>
+      <div class="beatbar" id="beatBar" aria-hidden="true">
         <div class="b b1">钩子<small>6%</small></div><div class="b b2">锚点<small>16%</small></div><div class="b b3">机制<small>33%</small></div><div class="b b4">转折<small>17%</small></div><div class="b b5">落点<small>16%</small></div><div class="b b6">引用<small>12%</small></div>
       </div>
-      <div class="beat-note"><span>0%</span><span>12%</span><span>28%</span><span>61%</span><span>78%</span><span>100%</span></div>
-      <div class="tblwrap"><table class="data"><thead><tr><th>段落</th><th>占比</th><th>任务</th><th>画面要发生什么</th><th>150s 版</th><th>45s 广告变体</th></tr></thead><tbody>
-        <tr><td>钩子</td><td class="m">0–6%</td><td>让人停下</td><td class="w">一个反常识问题 / 空白 / 数字冲击</td><td class="m">0:00–0:09</td><td class="m">0:00–0:03 悬念</td></tr>
-        <tr><td>锚点</td><td class="m">6–22%</td><td>建立可信</td><td class="w">真实文献 / 历史 / 日常场景</td><td class="m">0:09–0:33</td><td class="m">0:03–0:10 用户场景</td></tr>
-        <tr><td>机制</td><td class="m">22–55%</td><td>讲清原理</td><td class="w">核心动画：拆解、生长、流动</td><td class="m">0:33–1:22</td><td class="m">0:10–0:25 卖点 1–3</td></tr>
-        <tr><td>转折</td><td class="m">55–72%</td><td>制造意外</td><td class="w">对比、反转、「但是」</td><td class="m">1:22–1:48</td><td class="m">0:25–0:32 对比数据</td></tr>
-        <tr><td>落点</td><td class="m">72–88%</td><td>回到现实</td><td class="w">应用 / 案例 / 数字</td><td class="m">1:48–2:12</td><td class="m">0:32–0:40 情感落点</td></tr>
-        <tr><td>引用</td><td class="m">88–100%</td><td>收尾</td><td class="w">来源、延伸、署名</td><td class="m">2:12–2:30</td><td class="m">0:40–0:45 CTA</td></tr>
-      </tbody></table></div>
-      <p class="small">换算公式：每段起止 = 时长 × 占比。150s 的机制段是 33% ≈ 50 秒，45s 的机制段是 33% ≈ 15 秒——<b>占比不变，长度变</b>。</p>
-    </section>
+      <div class="beat-note" id="beatNote"><span>0:00</span><span>0:09</span><span>0:33</span><span>1:22.5</span><span>1:48</span><span>2:12</span><span>2:30</span></div>
+      <div class="beatcalc">
+        <div class="bc-head"><span class="bcl">换算成秒</span><div class="seg" id="bcSeg"><button class="tab" data-bd="45" type="button">45s</button><button class="tab" data-bd="60" type="button">60s</button><button class="tab" data-bd="90" type="button">90s</button><button class="tab" data-bd="120" type="button">120s</button><button class="tab on" data-bd="150" type="button">150s</button></div><span class="bcn" id="bcNote">150 秒 · 每段起止自动换算</span></div>
+        <div class="tblwrap"><table class="data" id="bcTable"><thead><tr><th>段落</th><th>占比</th><th>任务</th><th>画面要发生什么</th><th>起止时间</th></tr></thead><tbody>
+          <tr><td style="font-weight:600;white-space:nowrap">钩子</td><td class="m">0–6%</td><td>让人停下</td><td class="w">一个反常识问题 / 空白 / 数字冲击</td><td class="m bc-time" data-btime="0">—</td></tr><tr><td style="font-weight:600;white-space:nowrap">锚点</td><td class="m">6–22%</td><td>建立可信</td><td class="w">真实文献 / 历史 / 日常场景</td><td class="m bc-time" data-btime="1">—</td></tr><tr><td style="font-weight:600;white-space:nowrap">机制</td><td class="m">22–55%</td><td>讲清原理</td><td class="w">核心动画：拆解、生长、流动</td><td class="m bc-time" data-btime="2">—</td></tr><tr><td style="font-weight:600;white-space:nowrap">转折</td><td class="m">55–72%</td><td>制造意外</td><td class="w">对比、反转、「但是」</td><td class="m bc-time" data-btime="3">—</td></tr><tr><td style="font-weight:600;white-space:nowrap">落点</td><td class="m">72–88%</td><td>回到现实</td><td class="w">应用 / 案例 / 数字</td><td class="m bc-time" data-btime="4">—</td></tr><tr><td style="font-weight:600;white-space:nowrap">引用</td><td class="m">88–100%</td><td>收尾</td><td class="w">来源、延伸、署名</td><td class="m bc-time" data-btime="5">—</td></tr>
+        </tbody></table></div>
+      </div>
+      <p class="small">占比固定，长度变：150s 的机制段 ≈ 50 秒，45s 的 ≈ 15 秒。45 秒广告版把「落点 / 引用」换成 CTA。已经有剧本的，可以对着 <a href="storyboard.html">150s 分镜示例</a> 逐镜写。</p>
 
-    <section class="gsec" id="visual">
-      <div class="gh"><span class="n">03</span><h2>视觉语法：五区、三色、字号、运动</h2></div>
+    <nav class="gnav" aria-label="小节导航">
+      <a class="gprev" href="#topic">← 01 选题</a>
+      <a class="gup" href="#toc">↑ 目录</a>
+      <a class="gnext" href="#visual">03 视觉语法 →</a>
+    </nav>
+  </section>
+<section class="gsec" id="visual">
+    <div class="gh"><span class="n">03</span><div class="ght"><h2>视觉语法：五区、三色、字号、运动</h2><div class="gk">STEP 4 / 9 · 约 2 分钟</div></div></div>
+    
       <h3>五区布局（1920×1080 示例）</h3>
+      <div class="frame-demo" role="img" aria-label="五区布局示意：顶标签、中央演示区、注释带、双语字幕带、安全区">
+        <div class="fd-top">顶标签 · 章节 / 进度</div>
+        <div class="fd-stage"><span>中央演示区<br/><small>机制动画 · 图形 · 数据</small></span></div>
+        <div class="fd-note">注释带 · 一句话解释当前画面</div>
+        <div class="fd-sub">双语字幕带 · 中文 + English</div>
+        <span class="fd-safe">安全区 ≥ 5%</span>
+      </div>
       <ul>
         <li><b>安全区</b>：四边留 ≥ 5% 边距，重要信息不贴边。</li>
         <li><b>顶标签</b>：章节名 / 进度 / 时间码，建立「这是一条片子」的秩序感。</li>
@@ -106,18 +138,25 @@
         <li>积累-释放：<b>低 → 爬升 → 突增 → 回落</b>；钩子段密，机制段要「呼吸」。</li>
       </ul>
       <div class="callout"><b>数字是自检线，不是目标。</b> 为了凑「运动密度」而抖画面，比静止更难看。先讲清楚，再谈动。</div>
-    </section>
 
-    <section class="gsec" id="code">
-      <div class="gh"><span class="n">04</span><h2>写代码：三套栈 + 提示词</h2></div>
+    <nav class="gnav" aria-label="小节导航">
+      <a class="gprev" href="#beat">← 02 六段 beat</a>
+      <a class="gup" href="#toc">↑ 目录</a>
+      <a class="gnext" href="#code">04 写代码 →</a>
+    </nav>
+  </section>
+<section class="gsec" id="code">
+    <div class="gh"><span class="n">04</span><div class="ght"><h2>写代码：三套栈 + 提示词</h2><div class="gk">STEP 5 / 9 · 约 3 分钟</div></div></div>
+    
       <p>先选栈，再把提示词喂给 Agent。三套栈的分工（详见 <a href="tools.html" style="color:var(--amber)">工具页</a>）：</p>
       <div class="tblwrap"><table class="data"><thead><tr><th>栈</th><th>语言</th><th>适合</th><th>许可</th></tr></thead><tbody>
         <tr><td><b>S1 HyperFrames</b></td><td>HTML / CSS / JS + GSAP</td><td class="w">最快出片、单文件、LLM 最熟；本站主栈</td><td>Apache-2.0</td></tr>
         <tr><td><b>S2 Remotion</b></td><td>React / TypeScript</td><td class="w">组件复用、官方 8 个 Agent Skill；本站副栈</td><td>个人 / ≤3 人免费</td></tr>
         <tr><td><b>S3 Manim</b></td><td>Python</td><td class="w">数学公式、学术复现；本站仅 A / G 两类</td><td>MIT</td></tr>
       </tbody></table></div>
-      <h3>系统提示（所有模型完全一致）</h3>
-      <div class="code"><div class="code-h"><span>system prompt · raw 组</span><button class="copy" type="button">复制</button></div><pre>你是一名视频工程师。你只能通过写代码来产出视频：不得调用任何视频生成模型、
+      <div class="callout ok"><b>只想马上开工？</b> 用 <a href="starter.html">Starter</a> 的工程，把 <a href="prompts.html#how-use">60 题</a> 里的任务提示复制给 Agent——系统提示可以现成用，不必手打。</div>
+      <h3>提示词原文（点开可复制）</h3>
+      <details class="fold"><summary><span>系统提示 · 所有模型完全一致</span><span class="fold-hint">约 40 行 · 点开复制</span></summary><div class="code"><div class="code-h"><span>system prompt · raw 组</span><button class="copy" type="button">复制</button></div><pre>你是一名视频工程师。你只能通过写代码来产出视频：不得调用任何视频生成模型、
 不得下载现成素材、不得使用剪辑软件。所有画面必须由你的代码逐帧渲染出来。
 
 【交付契约】全部满足才算成功：
@@ -136,9 +175,8 @@
 - 每写完一版必须自己渲染一次，并检查：是否黑屏/纯色、是否超时、是否掉帧
 - 最多迭代 5 轮；超过就交付当前最好版本，并在 README 里说明缺什么
 - 结束时输出一行 JSON：
-  {&quot;rendered&quot;:true,&quot;mp4&quot;:&quot;&lt;相对路径&gt;&quot;,&quot;duration&quot;:&lt;秒&gt;,&quot;iterations&quot;:&lt;n&gt;,&quot;notes&quot;:&quot;&lt;一句话&gt;&quot;}</pre></div>
-      <h3>任务提示（每题、每栈逐字相同）</h3>
-      <div class="code"><div class="code-h"><span>task prompt</span><button class="copy" type="button">复制</button></div><pre>【主题】{{topic}}
+  {&quot;rendered&quot;:true,&quot;mp4&quot;:&quot;&lt;相对路径&gt;&quot;,&quot;duration&quot;:&lt;秒&gt;,&quot;iterations&quot;:&lt;n&gt;,&quot;notes&quot;:&quot;&lt;一句话&gt;&quot;}</pre></div></details>
+      <details class="fold"><summary><span>任务提示 · 每题、每栈逐字相同</span><span class="fold-hint">含 3–5 条「必须讲清」</span></summary><div class="code"><div class="code-h"><span>task prompt</span><button class="copy" type="button">复制</button></div><pre>【主题】{{topic}}
 【必须讲清（少一个即扣分）】
 {{must_cover}}   # 3–5 条
 【目标】{{duration_s}} 秒（±3s），1920x1080，30fps，无旁白，中英双语字幕
@@ -147,40 +185,51 @@
 {{ref_desc}}
 【渲染栈】{{stack_name}}（脚手架已在工作目录中初始化，不要更换技术栈）
 
-请开始：先写 3–6 句的分镜计划，然后写代码，然后渲染、自检、交付。</pre></div>
+请开始：先写 3–6 句的分镜计划，然后写代码，然后渲染、自检、交付。</pre></div></details>
       <div class="callout"><b>三条工程约束别漏：</b>① 固定 30fps；② 渲染必须确定性（固定随机种子，不读系统时间）；③ 中文用本地字体。这三条是后面所有自检的前提。</div>
-    </section>
 
-    <section class="gsec" id="check">
-      <div class="gh"><span class="n">05</span><h2>自检 10 条（发布前逐条过）</h2></div>
-      <p>本站的 10 个信号不是玄学：每一条都有可观察的测法。你可以用同样的方法自查。</p>
-      <div class="checklist">
-        <div class="ci"><span class="box"></span><span class="what">能出片：有 MP4，且可播放<small>跑不通就没有片子，不进审美比较</small></span><span class="how">ffprobe</span></div>
-        <div class="ci"><span class="box"></span><span class="what">规格：1920×1080 · 30fps · 时长 ±3s</span><span class="how">ffprobe</span></div>
-        <div class="ci"><span class="box"></span><span class="what">可重建：README 一条命令在干净目录能重跑</span><span class="how">重建测试</span></div>
-        <div class="ci"><span class="box"></span><span class="what">静止秒 &lt; 25% · 无死帧<small>逐秒帧差；黑屏/纯色帧直接判死</small></span><span class="how">逐秒帧差</span></div>
-        <div class="ci"><span class="box"></span><span class="what">字幕可读：OCR 覆盖 ≥ 95% · 对比 ≥ 4.5:1 · 最小字号 ≥ 屏高 3%<small>多尺度 OCR；超大字与竖排要单独处理</small></span><span class="how">OCR + 对比度</span></div>
-        <div class="ci"><span class="box"></span><span class="what">不是 PPT：文字像素占比 &lt; 70%<small>纯文字片 = 用字幕当画面</small></span><span class="how">像素统计</span></div>
-        <div class="ci"><span class="box"></span><span class="what">每个 beat 有对应的视觉主体<small>该段文案在讲什么，画面就要出现什么</small></span><span class="how">抽帧人工看</span></div>
-        <div class="ci"><span class="box"></span><span class="what">配色与排印：色相 ≤ 3–5 · 字体族 ≤ 2 · 层级 3–4<small>字重与大小建立层级，不是靠缩到 10px</small></span><span class="how">设计自查</span></div>
-        <div class="ci"><span class="box"></span><span class="what">构图：视觉重心、留白 20–40%、元素对齐</span><span class="how">看 5 帧条</span></div>
-        <div class="ci"><span class="box"></span><span class="what">合规：金融不承诺收益 · 健康不诊断 · 法律不替代律师 · 政务不错政策</span><span class="how">逐句核对</span></div>
-      </div>
+    <nav class="gnav" aria-label="小节导航">
+      <a class="gprev" href="#visual">← 03 视觉语法</a>
+      <a class="gup" href="#toc">↑ 目录</a>
+      <a class="gnext" href="#check">05 自检 10 条 →</a>
+    </nav>
+  </section>
+<section class="gsec" id="check">
+    <div class="gh"><span class="n">05</span><div class="ght"><h2>自检 10 条（发布前逐条过）</h2><div class="gk">STEP 6 / 9 · 约 1 分钟</div></div></div>
+    
+      <p>本站的 10 个信号不是玄学：每一条都有可观察的测法。你可以用同样的方法自查——<b>点方框打勾，进度自动存在本机</b>：</p>
+      <div class="checklist interactive" data-checklist="c2v-guide-check">
+    <div class="cl-head"><span class="cl-count">已勾选 <b data-cl-count>0</b> / 10</span><span class="cl-bar"><i data-cl-bar></i></span><span class="cl-hint">发布前逐条过</span><button class="cl-reset" type="button" data-cl-reset>重置</button></div>
+    <label class="ci"><input type="checkbox" aria-label="能出片：有 MP4，且可播放"/><span class="box" aria-hidden="true"></span><span class="what">能出片：有 MP4，且可播放<small>跑不通就没有片子，不进审美比较</small></span><span class="how">ffprobe</span></label><label class="ci"><input type="checkbox" aria-label="规格：1920×1080 · 30fps · 时长 ±3s"/><span class="box" aria-hidden="true"></span><span class="what">规格：1920×1080 · 30fps · 时长 ±3s</span><span class="how">ffprobe</span></label><label class="ci"><input type="checkbox" aria-label="可重建：README 一条命令在干净目录能重跑"/><span class="box" aria-hidden="true"></span><span class="what">可重建：README 一条命令在干净目录能重跑</span><span class="how">重建测试</span></label><label class="ci"><input type="checkbox" aria-label="静止秒 &amp;lt; 25% · 无死帧"/><span class="box" aria-hidden="true"></span><span class="what">静止秒 &lt; 25% · 无死帧<small>逐秒帧差；黑屏/纯色帧直接判死</small></span><span class="how">逐秒帧差</span></label><label class="ci"><input type="checkbox" aria-label="字幕可读：OCR 覆盖 ≥ 95% · 对比 ≥ 4.5:1 · 最小字号 ≥ 屏高 3%"/><span class="box" aria-hidden="true"></span><span class="what">字幕可读：OCR 覆盖 ≥ 95% · 对比 ≥ 4.5:1 · 最小字号 ≥ 屏高 3%<small>多尺度 OCR；超大字与竖排要单独处理</small></span><span class="how">OCR + 对比度</span></label><label class="ci"><input type="checkbox" aria-label="不是 PPT：文字像素占比 &amp;lt; 70%"/><span class="box" aria-hidden="true"></span><span class="what">不是 PPT：文字像素占比 &lt; 70%<small>纯文字片 = 用字幕当画面</small></span><span class="how">像素统计</span></label><label class="ci"><input type="checkbox" aria-label="每个 beat 有对应的视觉主体"/><span class="box" aria-hidden="true"></span><span class="what">每个 beat 有对应的视觉主体<small>该段文案在讲什么，画面就要出现什么</small></span><span class="how">抽帧人工看</span></label><label class="ci"><input type="checkbox" aria-label="配色与排印：色相 ≤ 3–5 · 字体族 ≤ 2 · 层级 3–4"/><span class="box" aria-hidden="true"></span><span class="what">配色与排印：色相 ≤ 3–5 · 字体族 ≤ 2 · 层级 3–4<small>字重与大小建立层级，不是靠缩到 10px</small></span><span class="how">设计自查</span></label><label class="ci"><input type="checkbox" aria-label="构图：视觉重心、留白 20–40%、元素对齐"/><span class="box" aria-hidden="true"></span><span class="what">构图：视觉重心、留白 20–40%、元素对齐</span><span class="how">看 5 帧条</span></label><label class="ci"><input type="checkbox" aria-label="合规：金融不承诺收益 · 健康不诊断 · 法律不替代律师 · 政务不错政策"/><span class="box" aria-hidden="true"></span><span class="what">合规：金融不承诺收益 · 健康不诊断 · 法律不替代律师 · 政务不错政策</span><span class="how">逐句核对</span></label>
+  </div>
+      <div class="cta-row"><a class="btn amber" href="submit.html">用自测脚本跑一遍 →</a><a class="btn" href="method.html">看 10 个信号的口径 →</a></div>
       <p class="small">对应本站信号：美观 A1–A4、表现力 E1–E3、张力 T1–T3，权重按场景不同（见 <a href="method.html" style="color:var(--amber)">方法页</a>）。</p>
-    </section>
 
-    <section class="gsec" id="publish">
-      <div class="gh"><span class="n">06</span><h2>发布：标题、封面、引用</h2></div>
+    <nav class="gnav" aria-label="小节导航">
+      <a class="gprev" href="#code">← 04 写代码</a>
+      <a class="gup" href="#toc">↑ 目录</a>
+      <a class="gnext" href="#publish">06 发布 →</a>
+    </nav>
+  </section>
+<section class="gsec" id="publish">
+    <div class="gh"><span class="n">06</span><div class="ght"><h2>发布：标题、封面、引用</h2><div class="gk">STEP 7 / 9 · 约 1 分钟</div></div></div>
+    
       <ul>
         <li><b>标题公式</b>：反直觉问题 + 具体承诺。少用「一个视频看懂…」，多用「为什么…」。</li>
         <li><b>封面</b>：抽 3 秒 / 30 秒 / 60 秒三帧，选信息量最大的一帧；加一行 6–10 字的标题。</li>
         <li><b>来源</b>：结尾列出引用；虚构数据必须在画面与简介里同时标注「虚构示例」。</li>
         <li><b>平台</b>：B站/YouTube 适合 16:9 长片；抖音/小红书竖屏或横屏（小红书把横屏播放列为核心指标）；同一条片子至少准备一横一竖两个版本。</li>
       </ul>
-    </section>
 
-    <section class="gsec" id="pitfall">
-      <div class="gh"><span class="n">07</span><h2>常见翻车</h2></div>
+    <nav class="gnav" aria-label="小节导航">
+      <a class="gprev" href="#check">← 05 自检 10 条</a>
+      <a class="gup" href="#toc">↑ 目录</a>
+      <a class="gnext" href="#pitfall">07 常见翻车 →</a>
+    </nav>
+  </section>
+<section class="gsec" id="pitfall">
+    <div class="gh"><span class="n">07</span><div class="ght"><h2>常见翻车</h2><div class="gk">STEP 8 / 9 · 约 1 分钟</div></div></div>
+    
       <div class="pitfalls">
         <div class="pf"><span class="x">01</span><div><div class="t">只有字幕在动</div><div class="d">文字像素占比 &gt; 70%，画面其实是一页 PPT。</div><div class="fix">→ 每个 beat 至少一个图形/示意/数据图。</div></div></div>
         <div class="pf"><span class="x">02</span><div><div class="t">每段都是同一张卡片</div><div class="d">视觉语法单调，两分钟后观众会疲劳。</div><div class="fix">→ 每 2 个 beat 换一次构图（左对齐/居中/网格/水印）。</div></div></div>
@@ -191,20 +240,65 @@
         <div class="pf"><span class="x">07</span><div><div class="t">编数据</div><div class="d">模型自己编一个数字，合规场景直接违规。</div><div class="fix">→ prompt 里给虚构但自洽的数据，并声明「虚构」。</div></div></div>
         <div class="pf"><span class="x">08</span><div><div class="t">画幅/时长搞错</div><div class="d">竖屏按横屏做，或 60 秒做成 2 分钟。</div><div class="fix">→ 发布前 ffprobe 一遍；规格写死在提示词里。</div></div></div>
       </div>
-    </section>
 
-    <section class="gsec" id="next">
-      <div class="gh"><span class="n">08</span><h2>下一步</h2></div>
+    <nav class="gnav" aria-label="小节导航">
+      <a class="gprev" href="#publish">← 06 发布</a>
+      <a class="gup" href="#toc">↑ 目录</a>
+      <a class="gnext" href="#next">08 下一步 →</a>
+    </nav>
+  </section>
+<section class="gsec" id="next">
+    <div class="gh"><span class="n">08</span><div class="ght"><h2>下一步</h2><div class="gk">STEP 9 / 9</div></div></div>
+    
       <div class="steps">
-        <a class="st" href="tools.html"><div class="k">01 · 选工具</div><h3>工具与方法论 →</h3><p>HyperFrames / Remotion / Manim / Agent 技能，含许可与坑。</p></a>
-        <a class="st" href="scenarios.html"><div class="k">02 · 看片子</div><h3>12 个场景 →</h3><p>每个场景 26 条片子并排；先自己看，再看分数。</p></a>
-        <a class="st" href="method.html"><div class="k">03 · 懂口径</div><h3>方法与打分 →</h3><p>10 个信号、场景权重、6 道证伪关卡。</p></a>
+        <a class="st" href="starter.html"><div class="k">01 · 先跑通</div><h3>5 分钟 Starter →</h3><p>下载就能跑出第一条 45 秒 MP4；4 条命令、三条路径、报错速查。</p></a>
+        <a class="st" href="prompts.html"><div class="k">02 · 有题可练</div><h3>60 道题 →</h3><p>12 场景 × 5 题：钩子、必须讲清、观感参考，复制即用。</p></a>
+        <a class="st" href="storyboard.html"><div class="k">03 · 有样可抄</div><h3>150s 分镜示例 →</h3><p>《傅里叶变换》17 镜逐镜分镜：时间、画面、字幕、运动、声音。</p></a>
+        <a class="st" href="submit.html"><div class="k">04 · 有分可测</div><h3>自测与提交 →</h3><p>R0 体检 + 提交清单 + GitHub issue 模板。</p></a>
+        <a class="st" href="tools.html"><div class="k">05 · 选工具</div><h3>工具与方法论 →</h3><p>HyperFrames / Remotion / Manim / Agent 技能，含许可与坑。</p></a>
+        <a class="st" href="scenarios.html"><div class="k">06 · 看片子</div><h3>12 个场景 →</h3><p>每个场景 26 条片子并排；先自己看，再看分数。</p></a>
       </div>
       <p class="small" style="margin-top:14px">方法论来源：Vibe 知识大赏风格规范（8 条原片 1091 帧逆向）、Code2Video 论文（ICML 2026）、FrontierVideo 的失败分析，以及本站在 MOCK 阶段前做的四栈实测。参考链接见 <a href="tools.html" style="color:var(--amber)">工具页</a>。</p>
-    </section>
+
+    <nav class="gnav" aria-label="小节导航">
+      <a class="gprev" href="#pitfall">← 07 常见翻车</a>
+      <a class="gup" href="#toc">↑ 目录</a>
+      <a class="gnext" href="submit.html">去自测提交 →</a>
+    </nav>
+  </section>
   </main>
 </div>
 </div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc-links a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var bar=document.getElementById('readbar');
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    if(bar) bar.style.width=(p*100).toFixed(1)+'%';
+    var idx=0;
+    for(var i=0;i<secs.length;i++){ if(secs[i] && secs[i].getBoundingClientRect().top<=140) idx=i; }
+    links.forEach(function(a,i){ a.classList.toggle('on', i===idx); a.classList.toggle('done', i<idx); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
+  var pb=document.getElementById('printBtn'); if(pb) pb.addEventListener('click',function(){window.print()});
+
+  var P=[6,16,33,17,16,12], B=[0];
+  for(var i=0;i<P.length;i++) B.push(B[i]+P[i]);
+  function bf(sec){ var m=Math.floor(sec/60+1e-9); var s=sec-m*60; if(s>59.95){m++;s=0;} var t=Math.abs(s-Math.round(s))<0.05?String(Math.round(s)):s.toFixed(1); if(t.length<2)t='0'+t; return m+':'+t; }
+  function setBeat(d){
+    for(var i=0;i<P.length;i++){ var c=document.querySelector('[data-btime="'+i+'"]'); if(c) c.textContent=bf(d*B[i]/100)+' – '+bf(d*B[i+1]/100); }
+    var mk=document.querySelectorAll('#beatNote span');
+    for(var j=0;j<mk.length;j++){ mk[j].textContent=bf(d*B[j]/100); }
+    document.querySelectorAll('#bcSeg [data-bd]').forEach(function(b){ b.classList.toggle('on', +b.dataset.bd===d); });
+    var n=document.getElementById('bcNote'); if(n) n.textContent=d+' 秒 · 每段起止自动换算';
+  }
+  document.querySelectorAll('#bcSeg [data-bd]').forEach(function(b){ b.addEventListener('click',function(){ setBeat(+b.dataset.bd); }); });
+  setBeat(150);
+})();
+</script>
 <footer><div class="wrap">
   <div class="fl"><span>Code Video Bench</span><span>·</span><span>代码生成视频的审美评测</span><span>·</span><span>MIT</span></div>
   <div class="fl"><a href="guide.html">教程</a><a href="starter.html">Starter</a><a href="prompts.html">60 题</a><a href="storyboard.html">分镜</a><a href="submit.html">自测 / 提交</a><a href="glossary.html">术语</a><a href="faq.html">FAQ</a><a href="inspiration.html">灵感</a><a href="estimate.html">成本估算</a><a href="data.html">数据</a><a href="changelog.html">更新</a><a href="tools.html">工具</a><a href="method.html">方法</a><span>MOCK · 2026-12</span></div>
@@ -212,6 +306,7 @@
 <button class="totop" id="totop" aria-label="回到顶部">↑</button>
 <script>
 (function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
-function c2vFallback(text,done){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}window.__copy=function(text,done){var fin=false;var ok=function(){if(fin)return;fin=true;done()};var fb=function(){if(fin)return;c2vFallback(text,ok)};if(navigator.clipboard&&navigator.clipboard.writeText){var p=null;try{p=navigator.clipboard.writeText(text)}catch(e){}if(p&&p.then){p.then(ok,fb);setTimeout(fb,400)}else{fb()}}else{fb()}};document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};window.__copy(code.innerText,done)});});
+function c2vFallback(text,done){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}window.__copy=function(text,done){var fin=false;var ok=function(){if(fin)return;fin=true;done()};var fb=function(){if(fin)return;c2vFallback(text,ok)};if(navigator.clipboard&&navigator.clipboard.writeText){var p=null;try{p=navigator.clipboard.writeText(text)}catch(e){}if(p&&p.then){p.then(ok,fb);setTimeout(fb,400)}else{fb()}}else{fb()}};document.querySelectorAll('.checklist[data-checklist]').forEach(function(list){var key=list.getAttribute('data-checklist');var boxes=list.querySelectorAll('input[type=checkbox]');var count=list.querySelector('[data-cl-count]');var bar=list.querySelector('[data-cl-bar]');var reset=list.querySelector('[data-cl-reset]');function sync(){var n=0;for(var i=0;i<boxes.length;i++){if(boxes[i].checked)n++}if(count)count.textContent=n;if(bar)bar.style.width=(boxes.length?(n/boxes.length*100):0)+'%';list.classList.toggle('all-done',n===boxes.length&&n>0)}var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}for(var i=0;i<boxes.length;i++){if(saved[i])boxes[i].checked=true}for(var i=0;i<boxes.length;i++){(function(b){b.addEventListener('change',function(){var st={};for(var j=0;j<boxes.length;j++)st[j]=boxes[j].checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}sync()})})(boxes[i])}if(reset)reset.addEventListener('click',function(){for(var j=0;j<boxes.length;j++)boxes[j].checked=false;try{localStorage.removeItem(key)}catch(e){}sync()});sync()});
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){var code=btn.closest('.code,.cmd').querySelector('pre,code');if(!code)return;var done=function(){btn.textContent='已复制';btn.classList.add('done');setTimeout(function(){btn.textContent='复制';btn.classList.remove('done')},1600)};window.__copy(code.innerText,done)});});
 </script>
 </body></html>
